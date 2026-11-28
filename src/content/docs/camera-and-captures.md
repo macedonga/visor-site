@@ -50,8 +50,8 @@ LiveVideoDecoder(surfaceView.holder.surface).use { video ->
 }
 ```
 
-`live` streams what the glasses' camera sees, from Visor's Live view over Wi-Fi Direct, so the phone's Wi-Fi must
-be on. Collecting starts the Live, and the glasses' capture light stays on while it runs. When the Live already
+`live` streams what the glasses' camera sees, from Visor's Live view over Wi-Fi, so the phone's Wi-Fi must be on.
+It runs on Wi-Fi Direct, or on the Wi-Fi network chosen in the Live view's settings. Collecting starts the Live, and the glasses' capture light stays on while it runs. When the Live already
 runs, for Visor's own Live view or another app, your app joins it as it is. When the last app stops collecting,
 the Live stops, unless the person started it in Visor.
 
