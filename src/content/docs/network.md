@@ -9,7 +9,8 @@ In Visor, open Settings, Apps, and find **Programs and agents**:
 
 1. Turn on **Let programs connect**. Visor listens on `127.0.0.1:7333`, so only programs on the phone itself reach it
    (Termux, for example).
-2. Turn on **From the local network** to let computers on the same Wi-Fi in too. The row shows the phone's address.
+2. Turn on **From the local network** to let computers on the same Wi-Fi in too. Visor asks first, because anyone on
+   that Wi-Fi then reaches the door, over plain HTTP. The row shows the phone's address.
 3. **Add a program**: give it a name and its scopes. Visor shows the program's token once; copy it then. Visor keeps
    only its hash.
 

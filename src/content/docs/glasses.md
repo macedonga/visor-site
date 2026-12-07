@@ -58,7 +58,7 @@ A `GlassesPair`:
 | `link` | `Link` | The active pair's link; the others read `disconnected`. |
 | `product` | `Int?` | Meta's product id of the model, such as 266 for Ray-Ban Meta (Gen 2). |
 | `display` | `Boolean?` | True for glasses with a display. |
-| `look` | `GlassesLook?` | Frame, colour and lenses from Meta's record of the serial: `style`, `styleName`, `color`, `colorName`, `lens`, `lensName`, `size`. |
+| `look` | `GlassesLook?` | Frame, colour and lenses from Meta's record of the serial: `style`, `styleName`, `color`, `colorName`, `lens`, `lensName`, `size`. The lenses are the wearer's own choice when they set them in Visor. |
 | `battery` | `Int?` | The battery when Visor last heard from the pair. |
 | `caseBattery` | `Int?` | The case's battery at that time. |
 | `lastSeen` | `Long?` | When Visor last heard from the pair, in milliseconds since 1970. |
