@@ -14,8 +14,8 @@ The VDK needs Android 8.0 (API 26) or later in your app. Visor itself runs on An
 
 ```kotlin
 dependencies {
-    implementation("com.macedonga.visor:kit:0.1.1")
-    testImplementation("com.macedonga.visor:kit-testing:0.1.1")
+    implementation("com.macedonga.visor:kit:0.1.3")
+    testImplementation("com.macedonga.visor:kit-testing:0.1.3")
 }
 ```
 
