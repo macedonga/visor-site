@@ -253,6 +253,10 @@ A device intent the Display understood but left to the server, in ev57 field 55,
 
 Firmware `72387580112400100` adds Meta's Muse assistant, also named Hatch. While Meta AI is the assistant, the glasses refuse a custom wake word with "to enable this feature, opt in to Muse in the Meta AI app", unless the setting `hatch_enabled` is true. See [Settings-and-RLDrive](Settings-and-RLDrive).
 
+ev57 field 59, `wakewordInfo`, says which phrase woke the glasses: 1 beginSampleIdx, 2 endSampleIdx, 3 confidence, 4 text. Visor sends a question whose field 4 is the wearer's own phrase, not Hey Meta, to a second model.
+
+Unconfirmed: the field is from the Display's schema. Whether the glasses fill it, and with what text for Hey Meta, is not yet seen in a capture.
+
 ## Attention states
 
 The glasses report an attention state through the svc28 device state, field `assistant_attention`, type 2037. The values are UNKNOWN, IDLE, WAKE, LISTENING, PROCESSING, RESPONDING and LONG_RUNNING_SESSION_ACTIVATED. The diagram covers the five turn states.
