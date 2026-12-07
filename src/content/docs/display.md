@@ -102,9 +102,9 @@ visor.display.layout.show(Layout {
 
 `clicks` brings a `LayoutClick` with the `id` of each button or box the wearer clicks, to the app that showed the
 layout only. `state` says whether the layout shows, and why it went: the wearer went `back` (as on DAT, back ends
-the layout), another app `replaced` it, the app `closed` it, or the glasses `failed` to draw it. `video` brings the
-video's `starting`, `playing`, `paused`, `ended` and `failed`, with an `error` such as `invalid_url`. `close()` empties
-the screen.
+the layout), another app `replaced` it (so does Visor's own card that asks the wearer to confirm a call or a text),
+the app `closed` it, or the glasses `failed` to draw it. `video` brings the video's `starting`, `playing`, `paused`,
+`ended` and `failed`, with an `error` such as `invalid_url`. `close()` empties the screen.
 
 The Display dims a layout after 20 seconds and sleeps after 25, as it does any screen. The layout stays until the
 wearer goes back.
