@@ -37,6 +37,7 @@ Once bonded, the glasses do not advertise openly. A filtered scan finds nothing.
 2. The bond attempt ends when the phone or the glasses refuse it.
 3. The bond is DUAL. It covers the LE keys and the Classic keys.
 4. The bond ends under the glasses' identity address, which can differ from the advertised one. The phone uses that address for both radios.
+5. The LE link the bond went over stays up under the advertised address. While it is up, an L2CAP channel asked for under the identity address never goes on the air: the phone waits on a second LE link that never comes up. Close the bond's link first. The next link comes up under the identity address. Some phones (a Moto G75 on Android 16) list the bond under the advertised address, so wait for the close whatever address the bond reports.
 
 ## LE link held while the glasses sleep
 
