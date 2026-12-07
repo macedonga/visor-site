@@ -15,6 +15,8 @@ People update Visor and your app at different times, so the VDK promises that ei
 
 - **Visor 3.0.0** is the first Visor with the VDK. With an older Visor, `Visor.connect` fails with `visor_too_old`,
   saying Visor has no VDK service, and the network door and `visor` command find nothing to talk to.
+- **Visor 3.5.0** reads a network client's token from the WebSocket subprotocol `visor-token.<token>`. Older ones
+  read only `Authorization: Bearer` and `?token=`, which the TypeScript client falls back to.
 - **Library versions** (`kit`, `kit-protocol`, `kit-testing`) follow semantic versioning.
 - **The protocol version** (`KitProtocol.VERSION`) is one number that each release adding a method, topic, feed or
   field raises by one. It only goes up. Each method, topic and feed records the version that added it in `since`.

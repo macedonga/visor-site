@@ -20,8 +20,10 @@ To reach the door from a computer without the local network, forward the port ov
 
 ## JSON-RPC over WebSocket
 
-`ws://<address>:7333/rpc`, with the token as `Authorization: Bearer <token>`, or as `?token=<token>` where a client
-cannot set headers, as in a browser. The messages are the same as on the adb socket: see [JSON-RPC](json-rpc.md).
+`ws://<address>:7333/rpc`, with the token as `Authorization: Bearer <token>`. Where a client cannot set headers, as
+in a browser, it asks for the subprotocols `visor-kit` and `visor-token.<token>`:
+`new WebSocket(url, ["visor-kit", "visor-token." + token])`. Visor answers with `visor-kit`. Keep the token out of
+the URL, where it ends up in histories and logs: `?token=<token>` still works, for clients made before Visor 3.5.0. The messages are the same as on the adb socket: see [JSON-RPC](json-rpc.md).
 The client holds only its own scopes, and the `shell.*` methods are not there.
 
 ## MCP for AI agents
