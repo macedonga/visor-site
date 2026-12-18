@@ -102,6 +102,7 @@ Most params apply at once. A few make the glasses' assistant restart, such as ch
 |---|---|---|
 | `assistant_on_sn.simplify_mwa_message_forwarding` | false. Meta serves true | Decides the order of the answer messages. See [Assistant-protocol](Assistant-protocol#the-answer-order) |
 | `assistant_on_sn.default_processing_timeout_s` | 20 | How long the glasses wait for an answer before "Open the Meta AI app". Applies live. Keep it under 60 |
+| `assistant_on_sn.mmai_onframe_killswitch` | true on some pairs | On one AirShield 16 pair every assistant photo question timed out while it was true. Set to false and with the glasses restarted, the photos came back. The glasses also report it in each StartInteraction, as `MMAI_ONFRAME_KILLSWITCH` in field 18.41 |
 | `wearables_robusta.demo_enabled` | false | Lets the phone take a photo with a capture intent. See [Device-state-and-build-info](Device-state-and-build-info#capture-intents) |
 | `wearables_ai_phone_call.session_centric_air_infra` | true on some pairs | Sends English turns down the session path. See [Assistant-voice-and-languages](Assistant-voice-and-languages) |
 | `quickclips_on_xn.enabled` | from Meta | Live photos. Without it photos come without a clip |
