@@ -92,7 +92,7 @@ The two tables go into one zip. The zip holds the directories `sessionless.data/
 
 The glasses' values come only in a bug report. The phone asks on svc7006 (`wearables_bug_reporter`), and the zip comes over airship namespace `bugreport`. The request's field 6 is `BugReportParams {1 mode, 2 flags}`. Mode 1 asks for a lite report: only the `mobileconfig/`, `ota/` and `settingsservice/` folders, about 355 KB in 10 seconds over Bluetooth. A full report is about 4 to 5 MB and takes minutes. AirShield 16 firmware ignores the mode and always sends the full report, with the MobileConfig files under `dumpstate/FS/data/misc/mobileconfig/`. Audio-only glasses answer svc7006 with `0xC001`.
 
-The params map and its names come in one of two layouts, both in the same format. Most firmware has `mobileconfig/maps/current/merged_params_map_v4_u0.txt` and `merged_params_names_v4_u0.txt`. AirShield 16 has them flat: `mobileconfig/params_map_v4_u0.txt` and `mobileconfig/params_names_v4_u0.txt`.
+The params map and its names come in one of two layouts, both in the same format. Earlier firmware has `mobileconfig/maps/current/merged_params_map_v4_u0.txt` and `mobileconfig/maps/current/merged_params_names_v4_u0.txt`. AirShield 16 has them flat: `mobileconfig/params_map_v4_u0.txt` and `mobileconfig/params_names_v4_u0.txt`.
 
 ## Params worth knowing
 
