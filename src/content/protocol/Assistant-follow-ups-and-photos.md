@@ -14,7 +14,7 @@ Each time the glasses open the microphone for an interaction, the phone listens.
 
 1. The glasses already sent ev57 for this interaction, and it is not answered yet. The phone does nothing. The glasses' own recognition handles the question.
 2. The interaction has an answer that was spoken. The utterance is a follow-up. The phone opens a new sub-interaction with a random id, sends ev71 with the start time, and answers that id.
-3. No ev57 came and no answer was spoken. The whole question was left to the phone. A wake word alone is ignored. Otherwise, once the microphone stream ends, the phone answers the utterance as the question.
+3. No ev57 came and no answer was spoken. The whole question was left to the phone. A wake word alone is ignored. Otherwise, once the microphone stream ends, the phone answers the utterance as the question. Some glasses keep the microphone open after the question, so the phone waits for the stream end only 4 s. With a 10 s wait, one Ray-Ban Meta audio-only pair timed out before the answer came (#170).
 
 A follow-up is answered only after the previous answer has reached the glasses. A follow-up that asks about the view can also ask for a photo.
 
