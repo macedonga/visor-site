@@ -26,7 +26,7 @@ A DATA frame is one header byte, an 8-byte tag, a one-byte block count and the c
 
 The SDU length of a DATA frame is 10 + 16 x n. The first byte and the block count at offset 9 give the length.
 
-A frame holds at most 256 blocks, so at most 4095 bytes of plaintext fit in one frame, because the padding always takes at least one byte. The limit is the same over Bluetooth and Wi-Fi.
+A frame holds at most 256 blocks. Visor puts at most 4095 bytes of plaintext in one frame, so a full frame ends in a 1-byte pad. The limit is the same over Bluetooth and Wi-Fi.
 
 Example: the sealed EndLinkSetup with a 46-byte plaintext:
 
@@ -88,13 +88,15 @@ A first byte in 0x00 to 0x3F cannot be framed, and the reader raises an error. T
 
 ## Padding
 
-The plaintext gets a modified PKCS#7 pad before encryption. The pad length is `16 - (n mod 16)`, so it runs from 1 to 16, and an aligned plaintext gains a whole block. Every pad byte holds `pad_len + 0xC0`:
+The plaintext gets a modified PKCS#7 pad before encryption. The pad length is `16 - (n mod 16)`, from 1 to 15. A block-aligned plaintext gets no pad. Every pad byte holds `pad_len + 0xC0`:
 
 | Plaintext length | Pad length | Pad bytes | Ciphertext length |
 |---|---|---|---|
 | 46 | 2 | `C2 C2` | 48 |
-| 32 | 16 | `D0` repeated 16 times | 48 |
+| 32 | 0 | none | 32 |
 | 8 | 8 | `C8` repeated 8 times | 16 |
+
+Up to 3.6.1, Visor added a whole block of `D0` to an aligned plaintext. A Ray-Ban Meta Gen 1 on firmware 109 sends stream 0 LOST about 0.3 s after such a frame, so long spoken answers were cut off.
 
 To read a pad, the decoder takes the last byte and computes `pad_len = last + 0x40`, modulo 256. The decoder checks that the pad length is in range and that every pad byte matches.
 

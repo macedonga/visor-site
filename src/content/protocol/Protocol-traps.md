@@ -15,6 +15,9 @@ Most of the protocol fails silently. A wrong byte does not get an error back: th
 > **Framing is `4 + length`, not `header_len + length`.** The DataX length already counts the extension tags. See [Transport-and-framing](Transport-and-framing#datax-sdu).
 
 > [!WARNING]
+> **A block-aligned frame gets no pad.** A whole block of `D0` after aligned data makes a Gen 1 on firmware 109 drop the link. If aligned data ends in bytes that read as a pad, its last byte goes in a frame of its own. See [AirShield-frames-and-ciphers](AirShield-frames-and-ciphers#padding).
+
+> [!WARNING]
 > **Strip each frame's pad before cutting messages.** The frames on a link are one stream once their pads are off. A walker that measures against the padded frame misreads a message that ends one byte short of the frame end. See [DataX-channels](DataX-channels#fragments-and-reassembly-across-frames).
 
 > [!WARNING]
