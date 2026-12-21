@@ -1,10 +1,13 @@
 name: Deploy
 
 # Builds the site and publishes it on GitHub Pages at visor.macedonga.com, on every push to main or by hand.
+# Once a day too: altstore.json is written from Visor's iPhone releases, and a new one starts nothing here.
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
 
 permissions:
   contents: read
@@ -29,8 +32,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Astro, then Pagefind's index; the build fails on a broken page.
+      # Astro, then Pagefind's index; the build fails on a broken page, or when GitHub does not list Visor's releases.
       - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
