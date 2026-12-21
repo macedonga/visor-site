@@ -37,15 +37,15 @@ The glasses identify as "Ray-Ban Meta (Gen 2)" or "Meta RB Display", manufacture
 | 84 | `com.meta.ar.wearable` | An AirShield session, as RFCOMM does |
 | 85 | `com.spotify.external-accessory.v1` | Not the phone app's link. Meta Ray-Ban Display only |
 
-Whether an app outside team `HXH6UQBHD4` can open protocol 80 or 84 is not known. Expect the LE link to be the only one.
+Meta's SDK for other makers' iPhone apps, the Wearables Device Access Toolkit 1.2.0, carries an External Accessory link. It asks for `com.meta.ar.wearable` in the app's `UISupportedExternalAccessoryProtocols`, which points to protocol 84 being open to apps outside team `HXH6UQBHD4`. Its sample apps do not list the protocol, and it is untried from an app that is not Meta's. Protocol 80 is not known. Build on the LE link.
 
 svc10 `SetBtcConnectionMode` (`0x1022`) with mode 2 adds a hold. While any hold remains, the glasses connect only iAP2 over Classic. Channels that hold get `0x1023` when iAP2 connects or disconnects, and on a second hold.
 
 ### Wi-Fi
 
-An iPhone cannot form a Wi-Fi Direct group. The glasses host a network instead: svc10 `CreateSoftApNetwork`, as in [Wi-Fi Direct](Wi-Fi-Direct). The phone joins it by SSID and password and opens TCP to the address and port the glasses return. The network has no internet.
+An iPhone cannot form a Wi-Fi Direct group. The glasses host a network instead: svc10 `CreateSoftApNetwork`, as in [Wi-Fi Direct](Wi-Fi-Direct). The phone joins it by SSID and password and opens TCP to the address and port the glasses return. The network has no internet. Meta's iPhone SDK joins it through `NEHotspotConfiguration`, each time a stream starts. That call needs Apple's Hotspot entitlement, which Apple gives to paid developer accounts only.
 
-The glasses also publish Wi-Fi Aware with pairing, through svc10 `0x1024` to `0x102f`. Bootstrapping is by PIN: the first 6 digits of an 8-digit key. Its use from an iPhone is untried.
+The glasses also publish Wi-Fi Aware with pairing, through svc10 `0x1024` to `0x102f`. Bootstrapping is by PIN: the first 6 digits of an 8-digit key. Meta's iPhone SDK uses it from iOS 26.5, on the service `_meta-datax._tcp`: the app shows the user a pairing code, then confirms the pairing. Without a pairing it falls back to the glasses' own network. It is untried from an app that is not Meta's.
 
 iAP2 Wi-Fi information sharing, iOS handing its own network to the glasses, is off. The phone sends Wi-Fi credentials over the glasses' protocol, as any phone does.
 
@@ -132,7 +132,7 @@ With platform 1:
 
 ## Open questions
 
-- Can an app outside team `HXH6UQBHD4` open External Accessory protocol 80 or 84?
+- Does iOS let an app outside team `HXH6UQBHD4` open External Accessory protocol 84, as Meta's SDK expects? Is 80 open too?
 - Is an External Accessory session framed as RFCOMM is, `4 + length`?
 - Does an unbonded L2CAP open on PSM 128 fail?
 - Does a pairing made over LE give the Classic bond iAP2 needs, or must the user pair in the iPhone's settings?
@@ -141,4 +141,4 @@ With platform 1:
 - With type 10 and no iAP2, MAP or ANCS link, do features fail or fall back to the phone app?
 - Can the phone set `sg_allow_mirrored_notifications`, which has no svc31 field?
 - Does the iPhone serve AVRCP cover art, and does Meta Ray-Ban Display show it after type 10?
-- Does Wi-Fi Aware pair with an iPhone, and which service name and port does it use?
+- Does Wi-Fi Aware on `_meta-datax._tcp` pair with an iPhone app that is not Meta's, and which port does it use?
