@@ -87,7 +87,7 @@ Visor instead, so the trade-offs differ:
 | Settings | No | Every setting the glasses keep, readable, and the everyday ones writable |
 | The assistant's history | No | Every question and answer, as they come and from the phone's history |
 | AI tools | A docs search over MCP; plugins and rules for coding assistants | A docs search over MCP; a plugin and guidance for coding assistants; and an MCP server on the phone, so an agent can use the glasses |
-| Other languages | Android and iOS | Android, JavaScript on the Display, and any language with WebSocket or HTTP, with clients for Python and TypeScript; no iOS, as Visor runs on Android |
+| Other languages | Android and iOS | Android, JavaScript on the Display, and any language with WebSocket or HTTP, with clients for Python and TypeScript; no iOS, as apps reach the glasses through Visor on Android |
 | From a computer | No | The `visor` command, through adb: call, watch, trace, simulate, record and replay |
 | Without the glasses | The Mock Device Kit in tests, with a camera from a video file and motion from a CSV; a Display simulator in Chrome | FakeVisor in tests, with the same feeds; `visor fake` on a computer for every language and MCP, with a Display simulator in any browser and a preview in the app; record and replay |
 
