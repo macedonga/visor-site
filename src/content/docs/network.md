@@ -3,6 +3,9 @@
 Visor can serve the kit over the network: JSON-RPC over a WebSocket for programs, and MCP for AI agents. It is off
 until the person turns it on, and every client needs a token the person made for it.
 
+On a computer with Visor for your computer, programs can use its door instead, on `127.0.0.1`: see
+[Visor on a computer](desktop.md).
+
 ## Turning it on
 
 In Visor, open Settings, Apps, and find **Programs and agents**:

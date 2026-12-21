@@ -5,12 +5,14 @@ import Search from "./Search.astro";
 interface Props { section: "visor" | "developers" | "docs" | "protocol" }
 const { section } = Astro.props;
 const RELEASES = "https://github.com/macedonga/visor/releases/latest";
-const link = "px-2.5 py-2 text-sm text-muted hover:text-ink aria-[current=page]:text-ink";
+// On a phone the links close up, and on the narrowest the mark stands for the name.
+const link = "px-2.5 py-2 text-sm text-muted hover:text-ink aria-[current=page]:text-ink max-sm:px-1.5 max-[22.5rem]:px-1";
+const here = Astro.url.pathname;
 ---
 <header class="sticky top-0 z-20 border-b border-line bg-bg">
-  <div class="mx-auto flex h-15 max-w-6xl items-center gap-4 px-4 sm:px-6">
+  <div class="mx-auto flex h-15 max-w-6xl items-center gap-4 px-4 max-sm:gap-3 sm:px-6">
     {section === "visor" ? (
-      <a class="flex items-center gap-2.5 font-semibold tracking-tight" href="/"><VMark variant="lit" class="size-5" />Visor</a>
+      <a class="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight" href="/"><VMark variant="lit" class="size-5" /><span class="max-[23rem]:sr-only">Visor</span></a>
     ) : (
       <a class="flex items-center gap-2.5 font-semibold tracking-tight" href="/developers/">
         <VMark variant="plain" class="size-5" />Visor <span class="-ml-1 font-normal text-muted">Developers</span>
@@ -21,8 +23,9 @@ const link = "px-2.5 py-2 text-sm text-muted hover:text-ink aria-[current=page]:
         <>
           <a class:list={[link, "max-sm:hidden"]} href="/#features">Features</a>
           <a class:list={[link, "max-sm:hidden"]} href="/#privacy">Privacy</a>
+          <a class={link} href="/desktop/" aria-current={here === "/desktop/" ? "page" : undefined}>Desktop</a>
           <a class={link} href="/developers/">Developers</a>
-          <a class="ml-2 inline-flex h-9 items-center rounded-full bg-white px-4 text-sm font-medium text-black transition-transform active:scale-97" href={RELEASES}>Download</a>
+          <a class="ml-2 inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-sm font-medium text-black transition-transform active:scale-97 max-sm:ml-1 max-sm:px-3.5 max-[22.5rem]:px-3" href={RELEASES}>Download</a>
         </>
       ) : (
         <Search />

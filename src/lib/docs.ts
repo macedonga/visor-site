@@ -10,7 +10,7 @@ const GROUPS: { title: string; pages: string[] }[] = [
     title: "Capabilities",
     pages: ["glasses", "camera-and-captures", "neural-band", "display", "briefing-cards", "web-apps", "voice-and-assistant", "settings"],
   },
-  { title: "Reference", pages: ["errors", "testing", "json-rpc", "network", "compatibility"] },
+  { title: "Reference", pages: ["errors", "testing", "json-rpc", "network", "desktop", "compatibility"] },
   { title: "More", pages: ["porting-from-dat", "ai-tools", "for-agents", "developer-mode"] },
 ];
 

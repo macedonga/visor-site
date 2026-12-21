@@ -23,6 +23,7 @@
 - [Testing](testing.md): the visor command, FakeVisor, visor fake and the Display simulator.
 - [JSON-RPC](json-rpc.md): the protocol, for any language.
 - [The network door](network.md): JSON-RPC and MCP over the network.
+- [Visor on a computer](desktop.md): JSON-RPC, events, MCP and the camera stream of Visor for your computer, on 127.0.0.1.
 - [Compatibility](compatibility.md): how apps and Visor stay compatible across versions.
 - [Porting from DAT](porting-from-dat.md): each part of Meta's DAT and its VDK equivalent.
 - [AI-assisted development](ai-tools.md): prompts for your agent, the docs search, its MCP server, and guidance for coding assistants.
