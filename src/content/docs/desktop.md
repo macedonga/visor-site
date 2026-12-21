@@ -107,5 +107,7 @@ While the camera is not live, it answers 503 with `Retry-After: 2`. The stream a
 address** on the Live page replaces it for both.
 
 On Windows, the Live page's **Webcam** switch adds a camera named Visor that other programs list, such as a video
-call. It has the picture, not the sound, and shows black while the camera is not live. Opening it does not start the
-glasses' camera.
+call. It is a DirectShow camera for your Windows account: 64-bit programs that list DirectShow cameras show it, and
+the Cameras page in Windows' Settings does not. It has the picture, not the sound, and shows black while the camera is
+not live. Opening it does not start the glasses' camera. When Windows does not take the camera, the row says
+**Unavailable**.
