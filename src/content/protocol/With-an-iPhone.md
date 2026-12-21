@@ -37,7 +37,7 @@ The glasses identify as "Ray-Ban Meta (Gen 2)" or "Meta RB Display", manufacture
 | 84 | `com.meta.ar.wearable` | An AirShield session, as RFCOMM does |
 | 85 | `com.spotify.external-accessory.v1` | Not the phone app's link. Meta Ray-Ban Display only |
 
-Meta's SDK for other makers' iPhone apps, the Wearables Device Access Toolkit 1.2.0, carries an External Accessory link. It asks for `com.meta.ar.wearable` in the app's `UISupportedExternalAccessoryProtocols`, which points to protocol 84 being open to apps outside team `HXH6UQBHD4`. Its sample apps do not list the protocol, and it is untried from an app that is not Meta's. Protocol 80 is not known. Build on the LE link.
+Meta's SDK for other makers' iPhone apps, the Wearables Device Access Toolkit 1.2.0, carries an External Accessory link. It asks for `com.meta.ar.wearable` in the app's `UISupportedExternalAccessoryProtocols`, which points to protocol 84 being open to apps outside team `HXH6UQBHD4`. Its sample apps do not list the protocol. Meta's own iPhone app lists `com.facebook.stella`, protocol 80. Build on the LE link.
 
 svc10 `SetBtcConnectionMode` (`0x1022`) with mode 2 adds a hold. While any hold remains, the glasses connect only iAP2 over Classic. Channels that hold get `0x1023` when iAP2 connects or disconnects, and on a second hold.
 
@@ -45,7 +45,11 @@ svc10 `SetBtcConnectionMode` (`0x1022`) with mode 2 adds a hold. While any hold 
 
 An iPhone cannot form a Wi-Fi Direct group. The glasses host a network instead: svc10 `CreateSoftApNetwork`, as in [Wi-Fi Direct](Wi-Fi-Direct). The phone joins it by SSID and password and opens TCP to the address and port the glasses return. The network has no internet. Meta's iPhone SDK joins it through `NEHotspotConfiguration`, each time a stream starts. That call needs Apple's Hotspot entitlement, which Apple gives to paid developer accounts only.
 
-The glasses also publish Wi-Fi Aware with pairing, through svc10 `0x1024` to `0x102f`. Bootstrapping is by PIN: the first 6 digits of an 8-digit key. Meta's iPhone SDK uses it from iOS 26.5, on the service `_meta-datax._tcp`: the app shows the user a pairing code, then confirms the pairing. Without a pairing it falls back to the glasses' own network. It is untried from an app that is not Meta's.
+Meta's iPhone app makes the network's password itself and keeps it, with the name, for each pair. It joins with `joinOnce` off, waits up to 15 s, and takes "already associated" as joined. For later imports it has a joiner that makes no iOS call and only waits for the phone's Wi-Fi address to change. It takes the phone to be on the network when that address changes, or when the glasses send svc10 `0x1017`. Then it opens TCP, secures that link with AirShield, and switches the session it holds over Bluetooth to it. Visor on Android opens a second session over Wi-Fi instead.
+
+The glasses can also join a network the phone is on, with svc10 JoinAccessPoint, and the phone then connects to the address in the answer. Meta's iPhone app does this for automatic import only. It needs no entitlement, only the Local Network permission.
+
+The glasses also publish Wi-Fi Aware with pairing, through svc10 `0x1024` to `0x102f`. Bootstrapping is by PIN: the first 6 digits of an 8-digit key. Meta's iPhone SDK uses it from iOS 26.5, and Meta's own app from iOS 26.3, on the service `_meta-datax._tcp`. The iPhone subscribes and the glasses publish. The publish request names port 20203, protocol 6 and the vendor "Meta". The pairing name is the glasses' Bluetooth name, a space, and the last four characters of the serial in upper case. The glasses make the PIN: the app asks for it on svc10 and shows it, and the user types it into the iPhone's pairing prompt. Without a pairing the app falls back to the glasses' own network. svc10 also has `0x1036` for how a pairing ended, and `0x1037` and `0x1038` for a status request and its answer.
 
 iAP2 Wi-Fi information sharing, iOS handing its own network to the glasses, is off. The phone sends Wi-Fi credentials over the glasses' protocol, as any phone does.
 
@@ -71,18 +75,24 @@ Answer every type 1 GET_INFO with type 2 AppInfo: 1 platform 1, 2 app version, 3
 
 ### svc15
 
-After the init response, send type 10 with the same body as type 11, `{1: "<epoch ms>-<uuid>"}`, then an empty type 1523. The glasses keep the paired type across a reboot. Type 11 also clears the stored bundle id, so an iPhone never sends it.
+After the init response, send type 10 with the same body as type 11, `{1: "<epoch ms>-<uuid>"}`. Meta's iPhone app then sends type 1015 with its bundle id, type 1512 with the four bytes `03 00 00 00`, and types 8000, 1523 and 1520, all empty, in that order. The glasses keep the paired type across a reboot. Type 11 also clears the stored bundle id, so an iPhone never sends it.
 
 | Type | Direction | Body |
 |---|---|---|
 | 10 | Phone to glasses | PairedDevice: the paired phone is an iPhone |
+| 1011 | Glasses to phone | An incoming text, as a MAP bMessage |
 | 1013 | Phone to glasses | An app's bundle id, bare UTF-8. The glasses ask iOS over iAP2 to launch it |
 | 1014 | Glasses to phone | Empty when the launch went through, else the error's name, such as `NotSupported` |
 | 1015 | Phone to glasses | The companion app's bundle id, bare UTF-8 |
+| 1034 | Phone to glasses | MapMessage: a text for the glasses to send over MAP |
+| 1510 | Phone to glasses | A Bluetooth profile to connect, as 8 bytes little-endian: 17 for PBAP, 18 for MAP |
+| 1512 | Phone to glasses | `03 00 00 00` |
 | 1520 | Phone to glasses | Empty. Starts the glasses' ANCS client |
-| 1521 | Glasses to phone | A notification the ANCS client received |
+| 1521 | Glasses to phone | A notification the ANCS client received, as JSON |
 | 1522 | Glasses to phone | A notification's message, once read |
-| 1523 | Phone to glasses | Empty. Phone state subscription |
+| 1523 | Both ways | From the phone, empty: phone state subscription. From the glasses: a call's state |
+| 1532 | Glasses to phone | The outcome of a 1034 |
+| 8000 | Phone to glasses | Empty |
 
 The glasses launch the 1015 app over iAP2 only once the assistant has disconnected, and retry while iAP2 is down. With type 10, assistant actions that open a phone app go over iAP2 too.
 
@@ -90,7 +100,7 @@ The glasses launch the 1015 app over iAP2 only once the assistant has disconnect
 
 The glasses read an iPhone's notifications themselves, over ANCS. The phone does not mirror them on svc46; it sends only its own. A notification that reaches both paths is dropped as a duplicate.
 
-The ANCS client stays quiet until one of three things turns it on: svc15 type 1520, svc81 type 1, or the setting `sg_allow_mirrored_notifications` turning on. iOS asks the user to allow it the first time.
+The ANCS client stays quiet until one of three things turns it on: svc15 type 1520, svc81 type 1, or the setting `sg_allow_mirrored_notifications` turning on. iOS asks the user to allow it the first time, and the switch stays in the iPhone's Bluetooth settings, on the glasses' page: **Share System Notifications**. Meta's iPhone app connects Bluetooth LE with the option `CBConnectPeripheralOptionRequiresANCS` and follows the ANCS authorization iOS reports for the glasses.
 
 Meta Ray-Ban Display filters more:
 
@@ -99,7 +109,9 @@ Meta Ray-Ban Display filters more:
 - It drops the Facebook, Messenger, Instagram and WhatsApp apps.
 - It skips notifications that were there before it connected.
 
-After 1520 the glasses relay what ANCS reads to the phone, 1521 for each new notification and 1522 for its message. The body's format is not yet known.
+After 1520 the glasses relay what ANCS reads to the phone, 1521 for each new notification and 1522 for its message. 1521 is a JSON object with the keys `identifier`, `app`, `title`, `subtitle`, `message`, `timestamp`, `positiveLabel`, `positive`, `negativeLabel` and `negative`. Meta's iPhone app reads 1521 and ignores 1522.
+
+The glasses get an iPhone app's icon from the phone. They ask on svc9000 with a RequestQuery whose url has the scheme `itunessiconlookup`. Meta's app looks the bundle id up at `https://itunes.apple.com/lookup` and answers with the artwork: see [Display internet](Display-internet).
 
 ### svc81, btc_profiles_activation
 
@@ -114,7 +126,8 @@ svc28 type 2025 reports the same links in DeviceState field 19: see [Device stat
 
 ## Texts, calls and music
 
-- **Texts** come over MAP, and reach the user only with the native provider on in the messaging settings. Meta Ray-Ban Display takes them only from MAP. On Ray-Ban Meta Gen 2, MAP and PBAP connect only while the iPhone's iAP2 link is up.
+- **Texts** come over MAP, and reach the user only with the native provider on in the messaging settings. Meta Ray-Ban Display takes them only from MAP. On Ray-Ban Meta Gen 2, MAP and PBAP connect only while the iPhone's iAP2 link is up. Meta's iPhone app asks the glasses to connect both with svc15 type 1510, PBAP first. The user allows them in the iPhone's Bluetooth settings, on the glasses' page: **Show Notifications** and **Sync Contacts**. iOS refuses the MAP link while another device with message notifications holds it.
+- **Sending a text**: the phone hands it to the glasses on svc15 type 1034. The glasses send it over MAP and answer on type 1532.
 - **Replies** to texts depend on the iPhone: the glasses ask the user to turn on iMessage, or Meta AI's notifications, in the iPhone's settings.
 - **Calls** use the glasses' HFP hands-free client, with any phone. The glasses report their battery with `AT+XAPL` and `AT+IPHONEACCEV`, so iOS shows it.
 - **Contacts and recent calls** come over PBAP, once the user lets the glasses sync contacts in the iPhone's Bluetooth settings. Answer svc11006 with field 4 = 2 and no call log, and svc70 type 11 with an empty list.
@@ -136,9 +149,13 @@ With platform 1:
 - Is an External Accessory session framed as RFCOMM is, `4 + length`?
 - Does an unbonded L2CAP open on PSM 128 fail?
 - Does a pairing made over LE give the Classic bond iAP2 needs, or must the user pair in the iPhone's settings?
-- What do 1521 and 1522 carry: a JSON object or a proto?
+- What does 1522 carry?
+- What do svc15 types 1512 and 8000 turn on?
+- Does type 1520 alone bring up the iPhone's prompt to share notifications?
+- Does Ray-Ban Meta Gen 2 act on type 1510?
 - Does iOS launch the 1015 app silently, with an alert, or not at all?
 - With type 10 and no iAP2, MAP or ANCS link, do features fail or fall back to the phone app?
-- Can the phone set `sg_allow_mirrored_notifications`, which has no svc31 field?
+- Which message sets `sg_allow_mirrored_notifications`? It has no svc31 field, and Meta's iPhone app does not write it on svc31.
 - Does the iPhone serve AVRCP cover art, and does Meta Ray-Ban Display show it after type 10?
-- Does Wi-Fi Aware on `_meta-datax._tcp` pair with an iPhone app that is not Meta's, and which port does it use?
+- Does Wi-Fi Aware on `_meta-datax._tcp` pair with an iPhone app that is not Meta's?
+- Does iOS rejoin the glasses' network by itself once it knows it?
