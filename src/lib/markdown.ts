@@ -35,7 +35,7 @@ export async function llmsIndex(): Promise<string> {
     "  import, the camera live, automations, the assistant's tools on the computer, and a local API with MCP.",
     "- [Download for Android](https://github.com/macedonga/visor/releases/latest): the APK, with a .sha256 file to check",
     "  it against. Needs Android 12 or later, a Meta account for setup, and an API key for the assistant.",
-    `- [Install on an iPhone](${SITE}/#iphone): add the source ${SITE}/altstore.json to AltStore Classic or SideStore.`,
+    `- [Install on an iPhone](${SITE}/iphone/): add the source ${SITE}/altstore.json to AltStore Classic or SideStore.`,
     "  Needs iOS 17 or later and a Meta account. The iPhone app does setup and the link to the glasses, with both",
     "  batteries, the model and the firmware.",
     "- [Source](https://github.com/macedonga/visor): Visor is AGPL-3.0, the VDK Apache-2.0.",

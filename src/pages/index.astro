@@ -1,14 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import VMark from "../components/VMark.astro";
-import { SOURCE, iphoneVersions } from "../lib/iphone";
 
 const RELEASES = "https://github.com/macedonga/visor/releases/latest";
 const REPO = "https://github.com/macedonga/visor";
 const SITE = "https://visor.macedonga.com/";
 const DESCRIPTION = "An open app for Ray-Ban Meta, Oakley Meta and the Meta Ray-Ban Display, on Android and iPhone. On Android, your photos stay on your phone and 'Hey Meta' answers with the model you choose.";
-// The newest IPA, for people who sign it themselves.
-const ipa = (await iphoneVersions())[0]?.downloadURL;
 
 const features = [
   ["Home", "Your pair in 3D, both batteries, storage and the latest photos."],
@@ -41,7 +38,6 @@ const pill = "inline-flex h-11 items-center rounded-full px-5 text-[15px] font-m
 const h3 = "scroll-mt-24 text-xl font-semibold tracking-tight";
 const steps = "mt-8 grid gap-8 sm:grid-cols-2";
 const step = "mb-3 block text-2xl font-semibold tracking-tight text-ink";
-const link = "text-ink underline decoration-white/30 hover:decoration-white";
 ---
 <Base
   title="Visor: Meta glasses without the Meta AI app"
@@ -106,7 +102,7 @@ const link = "text-ink underline decoration-white/30 hover:decoration-white";
 
   <section id="install" class={section} aria-labelledby="install-title">
     <h2 id="install-title" class={h2}>Install</h2>
-    <div class="mt-12 grid gap-x-16 gap-y-16 lg:grid-cols-2">
+    <div class="mt-12 grid gap-x-16 gap-y-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <div>
         <h3 id="android" class={h3}>Android</h3>
         <ol class={steps}>
@@ -129,27 +125,11 @@ SHA-256: F6:01:C7:FE:63:EF:04:E0:7F:66:8A:EC:BA:5A:2B:9C:
       </div>
       <div>
         <h3 id="iphone" class={h3}>iPhone</h3>
-        <ol class={steps}>
-          {[
-            <>Install <a class={link} href="https://altstore.io/">AltStore Classic</a> or <a class={link} href="https://docs.sidestore.io/docs/installation/prerequisites">SideStore</a>. The first time takes a computer.</>,
-            <>
-              Add Visor's source.
-              <span class="mt-4 flex flex-wrap gap-2">
-                <a class:list={[pill, "border border-line text-ink hover:border-white/40"]} href={`altstore-classic://source?url=${SOURCE}`}>Add to AltStore</a>
-                <a class:list={[pill, "border border-line text-ink hover:border-white/40"]} href={`sidestore://source?url=${SOURCE}`}>Add to SideStore</a>
-              </span>
-            </>,
-            <>Install Visor from the source.</>,
-            <>Open Visor and follow the setup.</>,
-          ].map((text, i) => (
-            <li class="text-muted"><span class={step}>{i + 1}</span>{text}</li>
-          ))}
-        </ol>
-        <p class="mt-10 text-muted">
-          Needs iOS 17 or later. With a free Apple account, the store signs Visor again every 7 days. The source is
-          {" "}<code class="text-ink">{SOURCE.replace("https://", "")}</code>.
-          {ipa && <>{" "}To sign Visor yourself, <a class={link} href={ipa}>download the IPA</a>.</>}
+        <p class="mt-8 text-muted">
+          Visor installs through AltStore Classic or SideStore. Needs iOS 17 or later. With a free Apple account, the
+          store signs Visor again every 7 days.
         </p>
+        <a class:list={[pill, "mt-6 bg-white text-black hover:bg-white/85"]} href="/iphone/">Install on iPhone</a>
       </div>
     </div>
     <p class="mt-12 max-w-2xl text-muted">
