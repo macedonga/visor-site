@@ -1,6 +1,6 @@
 # Overview
 
-The Visor Development Kit (VDK) is how other software uses Meta's glasses through Visor. Visor is an Android app that replaces the
+The Visor Development Kit (VDK) is how other software uses Meta's glasses through Visor on Android. Visor replaces the
 Meta AI app as the phone side of Ray-Ban Meta glasses, the Meta Ray-Ban Display and the Meta Neural Band: it
 holds their Bluetooth and Wi-Fi links and speaks their protocol. The VDK gives that link to your code.
 How that protocol works, down to the bytes, is in the [protocol reference](https://visor.macedonga.com/protocol/).

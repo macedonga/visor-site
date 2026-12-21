@@ -4,7 +4,6 @@ import Search from "./Search.astro";
 
 interface Props { section: "visor" | "developers" | "docs" | "protocol" }
 const { section } = Astro.props;
-const RELEASES = "https://github.com/macedonga/visor/releases/latest";
 // On a phone the links close up, and on the narrowest the mark stands for the name.
 const link = "px-2.5 py-2 text-sm text-muted hover:text-ink aria-[current=page]:text-ink max-sm:px-1.5 max-[22.5rem]:px-1";
 const here = Astro.url.pathname;
@@ -25,7 +24,7 @@ const here = Astro.url.pathname;
           <a class:list={[link, "max-sm:hidden"]} href="/#privacy">Privacy</a>
           <a class={link} href="/desktop/" aria-current={here === "/desktop/" ? "page" : undefined}>Desktop</a>
           <a class={link} href="/developers/">Developers</a>
-          <a class="ml-2 inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-sm font-medium text-black transition-transform active:scale-97 max-sm:ml-1 max-sm:px-3.5 max-[22.5rem]:px-3" href={RELEASES}>Download</a>
+          <a class="ml-2 inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-sm font-medium text-black transition-transform active:scale-97 max-sm:ml-1 max-sm:px-3.5 max-[22.5rem]:px-3" href="/#install">Download</a>
         </>
       ) : (
         <Search />
