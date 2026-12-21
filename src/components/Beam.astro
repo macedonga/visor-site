@@ -1,0 +1,11 @@
+---
+// The page's one light: a beam from above, behind the hero. The hero's section is relative and clips it.
+// "right" stands it over a picture in the right-hand column, from md up.
+interface Props { at?: "center" | "right" }
+const { at = "center" } = Astro.props;
+---
+<div aria-hidden="true" class:list={[
+  "pointer-events-none absolute inset-x-0 top-0 h-[48rem] max-md:bg-[radial-gradient(ellipse_75%_50%_at_50%_0%,rgb(255_255_255/0.14),rgb(255_255_255/0.04)_48%,transparent_78%)]",
+  at === "center" && "md:bg-[radial-gradient(ellipse_36%_60%_at_50%_0%,rgb(255_255_255/0.15),rgb(255_255_255/0.045)_48%,transparent_78%)]",
+  at === "right" && "md:bg-[radial-gradient(ellipse_30%_62%_at_74%_0%,rgb(255_255_255/0.15),rgb(255_255_255/0.045)_48%,transparent_78%)]",
+]}></div>

@@ -1,0 +1,15 @@
+---
+// A screen of the phone app, 1080 by 2400 and full bleed, in a phone's corners with a 1px edge.
+interface Props { src: string; alt: string; name?: string; line?: string; eager?: boolean }
+const { src, alt, name, line, eager = false } = Astro.props;
+---
+<figure>
+  <img src={src} width="720" height="1600" loading={eager ? "eager" : "lazy"} decoding="async" alt={alt}
+    class="block w-full rounded-[11%/4.95%] border border-line bg-black" />
+  {name && (
+    <figcaption class="mt-4 text-[15px] leading-snug">
+      <span class="block font-semibold">{name}</span>{" "}
+      {line && <span class="block text-muted">{line}</span>}
+    </figcaption>
+  )}
+</figure>

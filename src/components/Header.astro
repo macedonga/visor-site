@@ -20,8 +20,7 @@ const here = Astro.url.pathname;
     <nav class="ml-auto flex min-w-0 flex-1 items-center justify-end gap-0.5" aria-label="Site">
       {section === "visor" ? (
         <>
-          <a class:list={[link, "max-sm:hidden"]} href="/#features">Features</a>
-          <a class:list={[link, "max-sm:hidden"]} href="/#privacy">Privacy</a>
+          <a class:list={[link, "max-sm:hidden"]} href="/iphone/" aria-current={here === "/iphone/" ? "page" : undefined}>iPhone</a>
           <a class={link} href="/desktop/" aria-current={here === "/desktop/" ? "page" : undefined}>Desktop</a>
           <a class={link} href="/developers/">Developers</a>
           <a class="ml-2 inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-sm font-medium text-black transition-transform active:scale-97 max-sm:ml-1 max-sm:px-3.5 max-[22.5rem]:px-3" href="/#install">Download</a>

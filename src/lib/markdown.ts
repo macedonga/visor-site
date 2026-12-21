@@ -36,8 +36,7 @@ export async function llmsIndex(): Promise<string> {
     "- [Download for Android](https://github.com/macedonga/visor/releases/latest): the APK, with a .sha256 file to check",
     "  it against. Needs Android 12 or later, a Meta account for setup, and an API key for the assistant.",
     `- [Install on an iPhone](${SITE}/iphone/): add the source ${SITE}/altstore.json to AltStore Classic or SideStore.`,
-    "  Needs iOS 17 or later and a Meta account. The iPhone app does setup and the link to the glasses, with both",
-    "  batteries, the model and the firmware.",
+    "  Needs iOS 17 or later, a Meta account, and a computer to install the store.",
     "- [Source](https://github.com/macedonga/visor): Visor is AGPL-3.0, the VDK Apache-2.0.",
     "",
   ];

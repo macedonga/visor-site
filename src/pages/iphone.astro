@@ -1,6 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import Beam from "../components/Beam.astro";
+import Phone from "../components/Phone.astro";
 import { SOURCE, iphoneVersions } from "../lib/iphone";
+import { wrap, white, dark, link } from "../lib/ui";
 
 // The newest IPA, for people who sign it themselves.
 const ipa = (await iphoneVersions())[0]?.downloadURL;
@@ -10,50 +13,60 @@ const SIDESTORE = "https://docs.sidestore.io/docs/installation/prerequisites";
 // The source's address in two halves, so a narrow screen breaks it at the slash.
 const cut = SOURCE.lastIndexOf("/") + 1;
 
-const pill = "inline-flex h-11 items-center rounded-full border border-line px-5 text-[15px] font-medium text-ink transition-transform duration-100 hover:border-white/40 active:scale-97";
-const link = "text-ink underline decoration-white/30 hover:decoration-white";
-const number = "mb-3 block text-2xl font-semibold tracking-tight text-ink lg:mb-1";
+const step = "grid grid-cols-[2rem_minmax(0,1fr)] gap-x-2 border-t border-line py-5";
+const number = "text-lg font-semibold tabular-nums";
 ---
 <Base title="Install on iPhone | Visor" description="Add Visor's source to AltStore Classic or SideStore, or download the IPA to sign it yourself." world="night">
-  <section class="mx-auto max-w-6xl px-4 py-32 sm:px-6 md:py-48">
-    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-24">
+  <section class="relative overflow-hidden pt-16 pb-20 md:pt-28 md:pb-32">
+    <Beam at="right" />
+    <div class:list={[wrap, "relative grid items-start gap-x-16 gap-y-16 md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_20rem]"]}>
       <div>
-        <h1 class="text-5xl font-semibold tracking-[-0.04em] md:text-6xl">Install on iPhone</h1>
-        <p class="mt-5 text-lg text-muted">Needs iOS 17 or later and a Meta account.</p>
-        <ol class="mt-12 grid gap-8 lg:gap-6">
-          <li class="text-muted">
+        <h1 class="text-5xl leading-none font-semibold tracking-[-0.045em] md:text-7xl">Install on iPhone</h1>
+        <p class="mt-5 text-lg text-muted md:text-xl">iOS 17 or later, and a computer for the store.</p>
+
+        <ol class="mt-12 max-w-xl border-b border-line">
+          <li class={step}>
             <span class={number}>1</span>
-            With a computer, install AltStore Classic (<a class={link} href={`${ALTSTORE}macos`}>Mac</a>,{" "}
-            <a class={link} href={`${ALTSTORE}windows`}>Windows</a>) or <a class={link} href={SIDESTORE}>SideStore</a>.
+            <p>
+              Install AltStore Classic (<a class={link} href={`${ALTSTORE}macos`}>Mac</a>,{" "}
+              <a class={link} href={`${ALTSTORE}windows`}>Windows</a>) or <a class={link} href={SIDESTORE}>SideStore</a>.
+            </p>
           </li>
-          <li class="text-muted">
+          <li class={step}>
             <span class={number}>2</span>
-            Add Visor's source, with a button or by its address.
-            <span class="mt-4 flex flex-wrap gap-2">
-              <a class={pill} href={`altstore-classic://source?url=${SOURCE}`}>Add to AltStore</a>
-              <a class={pill} href={`sidestore://source?url=${SOURCE}`}>Add to SideStore</a>
-            </span>
-            <span class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <code id="source" class="font-mono text-sm text-ink select-all">{SOURCE.slice(0, cut)}<wbr />{SOURCE.slice(cut)}</code>
-              <button type="button" id="copy-source" class="rounded-sm border border-line px-2 py-0.5 text-xs text-muted hover:text-ink">Copy</button>
-            </span>
+            <div>
+              <p>Add Visor's source.</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <a class={white} href={`altstore-classic://source?url=${SOURCE}`}>Add to AltStore</a>
+                <a class={white} href={`sidestore://source?url=${SOURCE}`}>Add to SideStore</a>
+              </div>
+              <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <code id="source" class="font-mono text-sm text-muted select-all">{SOURCE.slice(0, cut)}<wbr />{SOURCE.slice(cut)}</code>
+                <button type="button" id="copy-source" class:list={[dark, "h-8 px-3.5 text-[13px]"]}>Copy</button>
+              </div>
+            </div>
           </li>
-          <li class="text-muted">
+          <li class={step}>
             <span class={number}>3</span>
-            Install Visor from the source.
+            <p>Install Visor from the source.</p>
           </li>
         </ol>
-        <p class="mt-10 max-w-lg text-muted">
-          On iPhone, Visor does setup and the link to your glasses, with both batteries, the model and the firmware.
+
+        <p class="mt-6 max-w-xl text-[15px] text-muted">
+          With a free Apple account, the store signs Visor again every 7 days.
           {ipa && <>{" "}To sign it yourself, <a class={link} href={ipa}>download the IPA</a>.</>}
-          {" "}<a class={link} href="/">More about Visor</a>
         </p>
+        <p class="mt-6"><a class={link} href="/">More about Visor</a></p>
       </div>
-      <!-- This page's address, for someone reading it on a computer. A phone has the buttons. -->
-      <figure class="hidden w-44 pointer-fine:block">
-        <img src="/iphone-qr.svg" width="176" height="176" class="rounded-xl" alt="A QR code that opens this page." />
-        <figcaption class="mt-4 text-sm text-muted">Open this page on your iPhone.</figcaption>
-      </figure>
+
+      <div class="mx-auto w-full max-w-64 md:max-w-none">
+        <Phone src="/shots/phone-home.webp" eager alt="Visor's Home: the glasses in 3D, both batteries at 82% and 64%, today's photos, free space and temperature." />
+        <!-- This page's address, for someone reading it on a computer. A phone has the buttons. -->
+        <figure class="mt-10 hidden items-center gap-4 pointer-fine:flex">
+          <img src="/iphone-qr.svg" width="112" height="112" class="size-28 rounded-lg" alt="A QR code that opens this page." />
+          <figcaption class="text-sm text-muted">Open this page on your iPhone.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 </Base>

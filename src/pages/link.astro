@@ -1,20 +1,31 @@
 ---
 import Base from "../layouts/Base.astro";
+import Beam from "../components/Beam.astro";
+import { wrap, white, plate } from "../lib/ui";
 ---
 <Base title="Link a computer | Visor" description="Link the Visor app on your phone to a computer, by scanning the code it shows." world="night" noindex>
-  <section class="mx-auto max-w-6xl px-4 py-32 sm:px-6 md:py-48">
-    <h1 class="text-5xl font-semibold tracking-[-0.04em] md:text-6xl">Link a computer</h1>
-    <ol class="mt-12 grid gap-8 sm:grid-cols-3">
-      {[
-        "Open Visor on your phone.",
-        "Go to Settings, then Computers, then Link a computer.",
-        "Point the camera at the code on your computer.",
-      ].map((step, i) => (
-        <li class="text-muted"><span class="mb-3 block text-2xl font-semibold tracking-tight text-ink">{i + 1}</span>{step}</li>
-      ))}
-    </ol>
-    <div class="mt-10 flex flex-wrap gap-3">
-      <a id="open-app" hidden class="inline-flex h-11 items-center rounded-full bg-white px-5 font-medium text-black active:scale-97">Open in Visor</a>
+  <section class="relative overflow-hidden pt-16 pb-20 md:pt-28 md:pb-32">
+    <Beam at="right" />
+    <div class:list={[wrap, "relative grid items-center gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]"]}>
+      <div>
+        <h1 class="text-5xl leading-none font-semibold tracking-[-0.045em] md:text-7xl">Link a computer</h1>
+        <ol class="mt-12 max-w-xl border-b border-line">
+          {[
+            "Open Visor on your phone.",
+            "Go to Settings, then Computers, then Link a computer.",
+            "Point the camera at the code on your computer.",
+          ].map((step, i) => (
+            <li class="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-2 border-t border-line py-5">
+              <span class="text-lg font-semibold tabular-nums">{i + 1}</span><p>{step}</p>
+            </li>
+          ))}
+        </ol>
+        <a id="open-app" hidden class:list={[white, "mt-8"]}>Open in Visor</a>
+      </div>
+      <span class={plate}>
+        <img src="/shots/desktop-pairing.webp" width="1120" height="760" class="w-full"
+          alt="Visor on a computer showing its code, with the three steps to link a phone beside it." />
+      </span>
     </div>
   </section>
 </Base>

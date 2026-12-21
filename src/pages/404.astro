@@ -1,12 +1,18 @@
 ---
 import Base from "../layouts/Base.astro";
+import Beam from "../components/Beam.astro";
+import { wrap, white, dark } from "../lib/ui";
 ---
 <Base title="Page not found | Visor" description="This page does not exist." world="night" noindex>
-  <section class="mx-auto max-w-6xl px-4 py-32 sm:px-6 md:py-48">
-    <h1 class="text-5xl font-semibold tracking-[-0.04em] md:text-6xl">This page is out of reach.</h1>
-    <div class="mt-10 flex flex-wrap gap-3">
-      <a class="inline-flex h-11 items-center rounded-full bg-white px-5 font-medium text-black active:scale-97" href="/">Visor</a>
-      <a class="inline-flex h-11 items-center rounded-full border border-line px-5 font-medium active:scale-97" href="/developers/docs/">Docs</a>
+  <section class="relative overflow-hidden pt-20 pb-20 text-center md:pt-32 md:pb-32">
+    <Beam />
+    <div class:list={[wrap, "relative flex flex-col items-center"]}>
+      <h1 class="text-5xl leading-[1.02] font-semibold tracking-[-0.045em] text-balance md:text-7xl">This page is out of reach.</h1>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a class={white} href="/">Visor</a>
+        <a class={dark} href="/developers/docs/">Docs</a>
+      </div>
+      <img src="/shots/pair.webp" width="1000" height="500" class="mt-6 w-full max-w-2xl mix-blend-lighten mask-[radial-gradient(ellipse_closest-side,black_78%,transparent)]" alt="The glasses in 3D, as Visor's Home shows them." />
     </div>
   </section>
 </Base>
