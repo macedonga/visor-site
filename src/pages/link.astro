@@ -23,8 +23,13 @@ import Base from "../layouts/Base.astro";
   // The code stays in the fragment: it is read here and written only into the button's address.
   const button = document.getElementById("open-app");
   const code = location.hash.slice(1);
-  if (button instanceof HTMLAnchorElement && code && /Android/.test(navigator.userAgent)) {
-    button.href = `intent://visor.macedonga.com/link/?c=${encodeURIComponent(code)}#Intent;scheme=https;package=com.macedonga.visor;end`;
-    button.hidden = false;
+  if (button instanceof HTMLAnchorElement && code) {
+    if (/Android/.test(navigator.userAgent)) {
+      button.href = `intent://visor.macedonga.com/link/?c=${encodeURIComponent(code)}#Intent;scheme=https;package=com.macedonga.visor;end`;
+      button.hidden = false;
+    } else if (/iPhone/.test(navigator.userAgent)) {
+      button.href = `visor://link/?c=${encodeURIComponent(code)}`;
+      button.hidden = false;
+    }
   }
 </script>

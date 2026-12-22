@@ -16,9 +16,11 @@ flowchart LR
 
 The glasses advertise service `0xFD5F` with manufacturer data for company 427, and nothing Apple-specific. The PSM characteristic `05acbe9f-6f61-4ca9-80bf-c8bbb52991c0` in that service is read and notify, and its value is `00 00`, then the PSM, little-endian. Ray-Ban Meta Gen 2 gives PSM 128.
 
-Reading the PSM characteristic needs an encrypted link. On an iPhone, the first read fails with insufficient encryption and iOS pairs. Open the L2CAP channel after the pairing.
+Reading the PSM characteristic needs an encrypted link. On an iPhone, the first read fails with insufficient encryption and iOS pairs. Read again until the value comes: 1.5 s apart, five times, is enough. Then open the L2CAP channel. While the link is still encrypting, the glasses can refuse the open too; open again 1.5 s later.
 
 A phone that subscribes to the PSM characteristic becomes the glasses' keep-alive device. When its L2CAP channel drops while LE stays up, the glasses notify on the characteristic every 10 s, until the channel is open again. Each notification is the phone's cue to reopen it.
+
+A keep-alive notification is one byte, `00`. It is not the PSM, which comes only from a read. A notification that arrives while a read waits is not the read's answer: take only a value of 4 bytes or more as the PSM. The glasses also send the byte when their own side asks for a ping (Nexus `FOA_GATT_PING`, 4296, with the all-zero UUID). An iPhone app woken in the background by it has a few seconds of run time. Ask iOS for more before the press's audio comes.
 
 The glasses do not check who made the phone. They read the phone's Device Information and PnP ID only to log them.
 
@@ -44,6 +46,8 @@ svc10 `SetBtcConnectionMode` (`0x1022`) with mode 2 adds a hold. While any hold 
 ### Wi-Fi
 
 An iPhone cannot form a Wi-Fi Direct group. The glasses host a network instead: svc10 `CreateSoftApNetwork`, as in [Wi-Fi Direct](Wi-Fi-Direct). The phone joins it by SSID and password and opens TCP to the address and port the glasses return. The network has no internet. Meta's iPhone SDK joins it through `NEHotspotConfiguration`, each time a stream starts. That call needs Apple's Hotspot entitlement, which Apple gives to paid developer accounts only.
+
+On iOS 18 an app with that entitlement can add the network once as an accessory with AccessorySetupKit, and later joins ask the user nothing. The app declares `NSAccessorySetupKitSupports` with `WiFi`, shows one picker for an `ASDiscoveryDescriptor` that names the SSID, and joins with `joinAccessoryHotspot(_:passphrase:)`. The SSID must stay the same for the pair.
 
 Meta's iPhone app makes the network's password itself and keeps it, with the name, for each pair. It joins with `joinOnce` off, waits up to 15 s, and takes "already associated" as joined. For later imports it has a joiner that makes no iOS call and only waits for the phone's Wi-Fi address to change. It takes the phone to be on the network when that address changes, or when the glasses send svc10 `0x1017`. Then it opens TCP, secures that link with AirShield, and switches the session it holds over Bluetooth to it. Visor on Android opens a second session over Wi-Fi instead.
 

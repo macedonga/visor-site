@@ -45,7 +45,7 @@ Each s0 chunk holds one or more Opus packets in one of three layouts. The phone 
 | Bare record | `[u32 BE len][opus]` | Italian questions, with no time |
 | Grouped record | `[u32 LE len][u32 LE ms][5 bytes]`, then `[u32 LE opus len][opus]` up to `len` | Audio-only glasses (orca) |
 
-Offsets in a timed record: the Opus length is at byte 8, the range at byte 12, and the packet starts at byte 16. A bare record starts its packet at byte 4.
+Offsets in a timed record: the Opus length is at byte 8, the range at byte 12, and the packet starts at byte 16. A bare record starts its packet at byte 4. One capture showed a bare record as `[u32 BE len][u32 range][opus]`, with `len` counting both: its packet starts at byte 8. A reader can try byte 4, then byte 8, and keep the offset that decodes.
 
 In a grouped record, `len` counts the bytes after itself. The five bytes after the time are `01 00 00 00 00` in every record seen and are not decoded. The first packet length is at byte 13. The packets seen from orca are 40 bytes long and start with TOC byte `0xb8`, 20 ms of CELT wideband audio. The phone takes a record as grouped when its byte 8, read as a timed record's Opus length, does not fit the chunk.
 
@@ -150,6 +150,7 @@ Reference code: [GlassesEars.kt](https://github.com/macedonga/visor/blob/main/co
 
 - Whether the second ev71 for a follow-up matters. The phone sends ev71 when it takes the utterance, then again in the answer preamble.
 - Whether Italian questions use the bare s0 layout on the glasses is not confirmed.
+- Whether a bare record carries a range before its packet, and on which firmware.
 - The meaning of the range field in the timed record is unknown.
 - The exact effect of the chatty follow-up switches and the Live AI switches is not known.
 - Which switches need a restart to take effect, and whether writes apply without one, is not known for each switch.
