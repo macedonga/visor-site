@@ -1,0 +1,85 @@
+---
+import Base from "../layouts/Base.astro";
+import Beam from "../components/Beam.astro";
+import Phone from "../components/Phone.astro";
+import { SOURCE, iphoneVersions } from "../lib/iphone";
+import { wrap, white, dark, link } from "../lib/ui";
+
+// The newest IPA, for people who sign it themselves.
+const ipa = (await iphoneVersions())[0]?.downloadURL;
+// The stores' own guides. AltStore has one for each system.
+const ALTSTORE = "https://faq.altstore.io/altstore-classic/how-to-install-altstore-";
+const SIDESTORE = "https://docs.sidestore.io/docs/installation/prerequisites";
+// The source's address in two halves, so a narrow screen breaks it at the slash.
+const cut = SOURCE.lastIndexOf("/") + 1;
+
+const step = "grid grid-cols-[2rem_minmax(0,1fr)] gap-x-2 border-t border-line py-5";
+const number = "text-lg font-semibold tabular-nums";
+---
+<Base title="Install on iPhone | Visor" description="Add Visor's source to AltStore Classic or SideStore, or download the IPA to sign it yourself." world="night">
+  <section class="relative overflow-hidden pt-16 pb-20 md:pt-28 md:pb-32">
+    <Beam at="right" />
+    <div class:list={[wrap, "relative grid items-start gap-x-16 gap-y-16 md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_20rem]"]}>
+      <div>
+        <h1 class="text-5xl leading-none font-semibold tracking-[-0.045em] md:text-7xl">Install on iPhone</h1>
+        <p class="mt-5 text-lg text-muted md:text-xl">iOS 17 or later, and a computer for the store.</p>
+
+        <ol class="mt-12 max-w-xl border-b border-line">
+          <li class={step}>
+            <span class={number}>1</span>
+            <p>
+              Install AltStore Classic (<a class={link} href={`${ALTSTORE}macos`}>Mac</a>,{" "}
+              <a class={link} href={`${ALTSTORE}windows`}>Windows</a>) or <a class={link} href={SIDESTORE}>SideStore</a>.
+            </p>
+          </li>
+          <li class={step}>
+            <span class={number}>2</span>
+            <div>
+              <p>Add Visor's source.</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <a class={white} href={`altstore-classic://source?url=${SOURCE}`}>Add to AltStore</a>
+                <a class={white} href={`sidestore://source?url=${SOURCE}`}>Add to SideStore</a>
+              </div>
+              <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <code id="source" class="font-mono text-sm text-muted select-all">{SOURCE.slice(0, cut)}<wbr />{SOURCE.slice(cut)}</code>
+                <button type="button" id="copy-source" class:list={[dark, "h-8 px-3.5 text-[13px]"]}>Copy</button>
+              </div>
+            </div>
+          </li>
+          <li class={step}>
+            <span class={number}>3</span>
+            <p>Install Visor from the source.</p>
+          </li>
+        </ol>
+
+        <p class="mt-6 max-w-xl text-[15px] text-muted">
+          With a free Apple account, the store signs Visor again every 7 days.
+          {ipa && <>{" "}To sign it yourself, <a class={link} href={ipa}>download the IPA</a>.</>}
+        </p>
+        <p class="mt-6"><a class={link} href="/">More about Visor</a></p>
+      </div>
+
+      <div class="mx-auto w-full max-w-64 md:max-w-none">
+        <Phone src="/shots/phone-home.webp" eager alt="Visor's Home: the glasses in 3D, both batteries at 82% and 64%, today's photos, free space and temperature." />
+        <!-- This page's address, for someone reading it on a computer. A phone has the buttons. -->
+        <figure class="mt-10 hidden items-center gap-4 pointer-fine:flex">
+          <img src="/iphone-qr.svg" width="112" height="112" class="size-28 rounded-lg" alt="A QR code that opens this page." />
+          <figcaption class="text-sm text-muted">Open this page on your iPhone.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const button = document.getElementById("copy-source");
+  button?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("source")?.textContent ?? "");
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    setTimeout(() => (button.textContent = "Copy"), 1600);
+  });
+</script>

@@ -21,6 +21,8 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
   --color-warm: #ffd2a1;
+  /* The one colour: an indicator's, never a button's. */
+  --color-signal: #ff5f34;
 }
 
 /* Each world sets these variables; the colour utilities (bg-bg, text-muted, border-line...) read them. */
@@ -37,10 +39,10 @@
 }
 
 @layer base {
-  /* Visor's night: black, white, and the warm light only in the mark. */
+  /* Visor's night: black, white, and the warm light only in the mark. Surfaces climb #000, #161617, #1d1d1f, #333336. */
   [data-world="night"] {
-    --bg: #000000; --surface: #111112; --line: rgb(255 255 255 / 0.1); --ink: #ffffff; --muted: #98989d;
-    --faint: #6e6e73; --accent: #ffffff; --accent-ink: #000000; --panel: #111112;
+    --bg: #000000; --surface: #161617; --line: #333336; --ink: #ffffff; --muted: #98989d;
+    --faint: #6e6e73; --accent: #ffffff; --accent-ink: #000000; --panel: #1d1d1f;
     color-scheme: dark;
   }
   /* The developers' drawing board: white, ink and one blue; navy when the system is dark. */

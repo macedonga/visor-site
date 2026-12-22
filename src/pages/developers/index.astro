@@ -1,6 +1,5 @@
 ---
 import Base from "../../layouts/Base.astro";
-import WaysIn from "../../components/WaysIn.astro";
 import CodeTabs from "../../components/CodeTabs.astro";
 import { Code } from "astro:components";
 import { allDocs, slugOf } from "../../lib/docs";
@@ -133,27 +132,22 @@ const button = "inline-flex h-10 items-center rounded px-4 text-[15px] font-medi
       <h1 class="max-w-3xl text-5xl leading-none font-semibold tracking-[-0.04em] text-balance md:text-7xl">Build apps for Meta glasses.</h1>
       <p class="mt-6 max-w-xl text-lg text-muted">Android, Python, TypeScript and web apps on the Display, with the wearer's consent.</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a class:list={[button, "bg-accent text-accent-ink hover:bg-accent/90"]} href={doc("getting-started")}>Get started</a>
-        <a class:list={[button, "border border-line bg-bg hover:border-faint"]} href="/developers/docs/">Docs</a>
+        <a class:list={[button, "bg-accent text-accent-ink"]} href={doc("getting-started")}>Get started</a>
+        <a class:list={[button, "border border-line bg-bg"]} href="/developers/docs/">Docs</a>
       </div>
       <!-- These lines, and the card they put on the Display, drawn by the VDK's simulator. -->
       <figure class="m-0 mt-14 grid items-center gap-6 md:mt-20 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div class="on-panel overflow-hidden rounded-md bg-panel shadow-xl ring-1 ring-white/10">
+        <div class="on-panel overflow-hidden rounded-md bg-panel ring-1 ring-white/10">
           <div class="border-b border-white/10 px-4 py-2.5 font-mono text-xs text-white/50">KitchenTimer.kt</div>
           <Code code={card.trim()} lang="kotlin" themes={themes} defaultColor={false} class="!p-5" />
         </div>
         <img src="/shots/briefing.webp" width="640" height="640" alt="The card on the Display's Briefing: Kitchen timer, 4:00, Pasta, and a progress bar."
-          class="aspect-square w-full rounded-[5.625%] shadow-xl max-lg:max-w-md" />
+          class="aspect-square w-full rounded-[5.625%] max-lg:max-w-md" />
       </figure>
     </div>
   </section>
 
-  <section class:list={[wrap, "py-20 md:py-28"]} aria-labelledby="ways-title">
-    <h2 id="ways-title" class:list={[h2, "mb-10"]}>Four ways in</h2>
-    <WaysIn />
-  </section>
-
-  <section class:list={[wrap, "pb-20 md:pb-28"]} aria-labelledby="lang-title">
+  <section class:list={[wrap, "py-20 md:py-28"]} aria-labelledby="lang-title">
     <h2 id="lang-title" class:list={[h2, "mb-8"]}>In your language</h2>
     <CodeTabs label="Code samples" tabs={tabs} />
   </section>
@@ -172,7 +166,7 @@ const button = "inline-flex h-10 items-center rounded px-4 text-[15px] font-medi
         {agentKit.map(([name, how, href]) => (
           <li class="border-b border-line">
             <a href={href} class="group grid gap-0.5 py-3">
-              <span class="font-medium group-hover:text-accent">{name}</span>
+              <span class="font-medium group-hover:underline">{name}</span>
               <code class="text-[13px] text-muted">{how}</code>
             </a>
           </li>
@@ -187,7 +181,7 @@ const button = "inline-flex h-10 items-center rounded px-4 text-[15px] font-medi
       {areas.map(([name, ns, slug, line]) => (
         <li class="border-b border-line">
           <a href={doc(slug)} class="group grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[10rem_1fr_auto] sm:items-baseline">
-            <strong class="font-semibold group-hover:text-accent">{name}</strong>
+            <strong class="font-semibold group-hover:underline">{name}</strong>
             <span class="text-muted">{line}</span>
             <code class="text-[13px] text-faint">{ns}</code>
           </a>
@@ -200,12 +194,12 @@ const button = "inline-flex h-10 items-center rounded px-4 text-[15px] font-medi
     <h2 id="testing-title" class:list={[h2, "mb-10"]}>Test without the glasses</h2>
     <!-- One command, and the simulator it serves: the real output and the real page. -->
     <div class="relative">
-      <figure class="m-0 overflow-hidden rounded-md bg-[#17181c] shadow-xl ring-1 ring-white/10 lg:ml-[24%]">
+      <figure class="m-0 overflow-hidden rounded-md bg-[#17181c] ring-1 ring-white/10 lg:ml-[24%]">
         <div class="border-b border-white/10 px-4 py-2.5 font-mono text-xs text-white/50">127.0.0.1:7333/display</div>
         <img src="/shots/simulator.webp" width="1600" height="1317" loading="lazy" class="block h-auto w-full"
           alt="The Display simulator from visor fake: the Briefing with the two cards, and controls for the touchpad, the band and the view." />
       </figure>
-      <div class="on-panel mt-4 overflow-hidden rounded-md bg-panel shadow-2xl ring-1 ring-white/10 lg:absolute lg:bottom-10 lg:left-0 lg:mt-0 lg:w-[44%]">
+      <div class="on-panel mt-4 overflow-hidden rounded-md bg-panel ring-1 ring-white/10 lg:absolute lg:bottom-10 lg:left-0 lg:mt-0 lg:w-[44%]">
         <div class="border-b border-white/10 px-4 py-2.5 font-mono text-xs text-white/50">Terminal</div>
         <Code code={fakeRun.trim()} lang="console" themes={themes} defaultColor={false} class="!p-5" />
       </div>
@@ -238,8 +232,8 @@ const button = "inline-flex h-10 items-center rounded px-4 text-[15px] font-medi
     <div class:list={[wrap, "flex flex-wrap items-center justify-between gap-6 py-14"]}>
       <h2 class={h2}>How the glasses work, down to the bytes.</h2>
       <div class="flex flex-wrap gap-3">
-        <a class:list={[button, "bg-accent text-accent-ink hover:bg-accent/90"]} href="/protocol/">The protocol</a>
-        <a class:list={[button, "border border-line bg-bg hover:border-faint"]} href={KIT}>The VDK on GitHub</a>
+        <a class:list={[button, "bg-accent text-accent-ink"]} href="/protocol/">The protocol</a>
+        <a class:list={[button, "border border-line bg-bg"]} href={KIT}>The VDK on GitHub</a>
       </div>
     </div>
   </section>

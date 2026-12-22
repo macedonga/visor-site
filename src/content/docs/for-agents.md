@@ -8,7 +8,7 @@ rules file at it. It tells a coding assistant how to build on the VDK. For any d
 ## What the VDK is
 
 The VDK lets an Android app, or a program on a computer, use Ray-Ban Meta glasses, the Meta Ray-Ban Display and the
-Meta Neural Band through Visor, the Android app that runs them. It is an alternative to Meta's Wearables Device
+Meta Neural Band through Visor on Android, the app that runs them. It is an alternative to Meta's Wearables Device
 Access Toolkit (DAT): no Meta AI app, no Meta account, no developer centre. Porting from DAT: read
 `porting-from-dat`.
 

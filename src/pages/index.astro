@@ -1,22 +1,28 @@
 ---
 import Base from "../layouts/Base.astro";
-import VMark from "../components/VMark.astro";
+import Beam from "../components/Beam.astro";
+import Phone from "../components/Phone.astro";
+import { wrap, section, h2, white, dark, link, plate, more } from "../lib/ui";
 
 const RELEASES = "https://github.com/macedonga/visor/releases/latest";
 const REPO = "https://github.com/macedonga/visor";
 const SITE = "https://visor.macedonga.com/";
-const DESCRIPTION = "An open Android app for Ray-Ban Meta, Oakley Meta and the Meta Ray-Ban Display. Your photos stay on your phone, and 'Hey Meta' answers with the model you choose.";
+const DESCRIPTION = "An open app for Ray-Ban Meta, Oakley Meta and the Meta Ray-Ban Display, on Android and iPhone. Your photos stay on your phone, and 'Hey Meta' answers with the model you choose.";
 
-const features = [
-  ["Home", "Your pair in 3D, both batteries, storage and the latest photos."],
-  ["Gallery", "Photos and videos import over Wi-Fi while the glasses charge."],
-  ["Live view", "The camera on your phone. Record, replay, broadcast."],
-  ["Assistant", "\"Hey Meta\" answers with Claude, ChatGPT, Gemini, Grok or any OpenAI-compatible model, and can search the web."],
-  ["Notifications", "Messages on the glasses, with the names from your contacts."],
-  ["Settings", "Every setting the glasses have, the advanced ones too."],
-  ["Meta Ray-Ban Display", "Captions, translation, a teleprompter and your apps' cards."],
-  ["Neural Band", "Gestures and vibration, shared with the apps on your phone."],
-  ["More than one pair", "Every pair on one phone. Swipe between them."],
+const screens = [
+  ["home", "Home", "Both batteries and the latest photos.", "Visor's Home: the glasses in 3D, both batteries at 82% and 64%, today's photos, free space and temperature."],
+  ["gallery", "Gallery", "Imports over Wi-Fi while the glasses charge.", "The Gallery: a sunset at sea, and today's photos and videos below it."],
+  ["live", "Live view", "Record, replay, broadcast.", "The Live view at 3:12: a canal at dusk, with Broadcast, Listen and the shutter."],
+  ["assistant", "Assistant", "\"Hey Meta\" with the model you choose.", "The assistant: a photo of a curry, the question What dish is this, and the answer, matar paneer."],
+];
+
+const also = [
+  ["Notifications", "Messages on the glasses, with your contacts' names."],
+  ["Settings", "Every setting, the advanced ones too."],
+  ["Meta Ray-Ban Display", "Captions, translation, a teleprompter, your apps' cards."],
+  ["Neural Band", "Gestures and vibration."],
+  ["More than one pair", "Every pair on one phone."],
+  ["Outside the app", "A widget, a Quick Settings tile, shortcuts."],
 ];
 
 const hosts = [
@@ -30,10 +36,7 @@ const hosts = [
   ["GitHub", "api.github.com", "Twice a day, to check for a new release. You can turn it off."],
 ];
 
-// The rule above each section spans the text, not the gutters.
-const section = "mx-auto w-[calc(100%-2rem)] border-t border-line py-16 sm:w-[min(69rem,calc(100%-3rem))] md:py-28";
-const h2 = "text-3xl font-semibold tracking-tight md:text-4xl";
-const pill = "inline-flex h-11 items-center rounded-full px-5 text-[15px] font-medium transition-transform duration-100 active:scale-97";
+const row = "flex flex-wrap items-center justify-between gap-x-6 gap-y-4";
 ---
 <Base
   title="Visor: Meta glasses without the Meta AI app"
@@ -43,44 +46,50 @@ const pill = "inline-flex h-11 items-center rounded-full px-5 text-[15px] font-m
     { "@type": "WebSite", name: "Visor", url: SITE },
     {
       "@type": "SoftwareApplication", name: "Visor", description: DESCRIPTION, url: SITE, applicationCategory: "UtilitiesApplication",
-      operatingSystem: "Android 12 or later", downloadUrl: RELEASES, license: "https://www.gnu.org/licenses/agpl-3.0.html",
+      operatingSystem: "Android 12 or later, iOS 17 or later", installUrl: `${SITE}#install`, license: "https://www.gnu.org/licenses/agpl-3.0.html",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
   ]}
 >
-  <section class="relative overflow-hidden px-4 pt-24 pb-28 text-center md:pt-40 md:pb-44">
-    <!-- One beam from above, as on Visor's banner. -->
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(42%_60%_at_50%_0%,rgb(255_241_226/0.13),rgb(255_210_161/0.04)_55%,transparent_80%)]"></div>
-    <div class="relative mx-auto flex max-w-4xl flex-col items-center">
-      <VMark variant="lit" class="w-20 drop-shadow-[0_0_40px_rgb(255_210_161/0.25)] md:w-28" />
-      <h1 class="mt-10 text-5xl leading-none font-semibold tracking-[-0.045em] text-balance md:text-7xl lg:text-8xl">
+  <section class="relative overflow-hidden pt-20 text-center md:pt-32">
+    <Beam />
+    <div class:list={[wrap, "relative flex flex-col items-center"]}>
+      <h1 class="max-w-4xl text-5xl leading-[1.02] font-semibold tracking-[-0.045em] text-balance md:text-7xl lg:text-[5.5rem]">
         Meta glasses, without the Meta&nbsp;AI&nbsp;app.
       </h1>
-      <div class="mt-11 flex flex-wrap justify-center gap-3">
-        <a class:list={[pill, "bg-white text-black hover:bg-white/85"]} href={RELEASES}>Download for Android</a>
-        <a class:list={[pill, "border border-line hover:border-white/40"]} href={REPO}>View on GitHub</a>
+      <p class="mt-6 max-w-xl text-lg text-balance text-muted md:text-xl">
+        An open app for Ray-Ban Meta, Oakley Meta and the Meta Ray-Ban Display.
+      </p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a class={white} href="#install">Download</a>
+        <a class={dark} href={REPO}>GitHub</a>
       </div>
+      <img src="/shots/pair.webp" width="1000" height="500" fetchpriority="high" class="mt-6 w-full max-w-3xl mix-blend-lighten mask-[radial-gradient(ellipse_closest-side,black_78%,transparent)]"
+        alt="The glasses in 3D, as Visor's Home shows them." />
     </div>
   </section>
 
-  <section id="features" class={section} aria-labelledby="features-title">
+  <section id="features" class:list={[section, "scroll-mt-16"]} aria-labelledby="features-title">
     <h2 id="features-title" class={h2}>What it does</h2>
-    <dl class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-      {features.map(([name, line]) => (
-        <div>
-          <dt class="text-[17px] font-semibold tracking-tight">{name}</dt>
-          <dd class="mt-1.5 max-w-xs text-muted">{line}</dd>
+    <div class="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:mt-16 md:grid-cols-4 md:gap-x-6">
+      {screens.map(([file, name, line, alt]) => <Phone src={`/shots/phone-${file}.webp`} {name} {line} {alt} />)}
+    </div>
+    <dl class="mt-16 grid grid-cols-2 gap-x-4 md:mt-20 md:gap-x-6 lg:grid-cols-3">
+      {also.map(([name, line]) => (
+        <div class="border-t border-line py-5 text-[15px] leading-snug">
+          <dt class="font-semibold">{name}</dt>{" "}
+          <dd class="mt-1 text-muted">{line}</dd>
         </div>
       ))}
     </dl>
   </section>
 
-  <section id="privacy" class={section} aria-labelledby="privacy-title">
+  <section id="privacy" class:list={[section, "scroll-mt-16"]} aria-labelledby="privacy-title">
     <h2 id="privacy-title" class="max-w-3xl text-4xl leading-[1.02] font-semibold tracking-[-0.045em] text-balance md:text-6xl lg:text-7xl">
       No server. No analytics. No&nbsp;crash&nbsp;reports.
     </h2>
-    <details class="group mt-10">
-      <summary class="w-fit cursor-pointer font-medium text-muted hover:text-ink">Every place Visor connects to</summary>
+    <details class="mt-10">
+      <summary class={more}>Every place Visor connects to</summary>
       <table class="mt-5 w-full text-[15px]">
         <tbody>
           {hosts.map(([to, names, what]) => (
@@ -96,55 +105,59 @@ const pill = "inline-flex h-11 items-center rounded-full px-5 text-[15px] font-m
     </details>
   </section>
 
-  <section id="install" class={section} aria-labelledby="install-title">
+  <section id="install" class:list={[section, "scroll-mt-16"]} aria-labelledby="install-title">
     <h2 id="install-title" class={h2}>Install</h2>
-    <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      {[
-        <>Download the APK from the <a class="text-ink underline decoration-white/30 hover:decoration-white" href={RELEASES}>latest release</a>.</>,
-        <>Check its SHA-256 against the <code class="text-ink">.sha256</code> file beside it.</>,
-        <>Install it. Android asks to allow installs from your browser.</>,
-        <>Open Visor and follow the setup.</>,
-      ].map((step, i) => (
-        <li class="text-muted"><span class="mb-3 block text-2xl font-semibold tracking-tight text-ink">{i + 1}</span>{step}</li>
-      ))}
-    </ol>
-    <p class="mt-12 max-w-2xl text-muted">
-      Needs Android 12 or later, a Meta account for setup, and an API key for the assistant. The glasses take one
-      session at a time, so Visor and the Meta AI app replace each other.
-    </p>
-    <details class="mt-5">
-      <summary class="w-fit cursor-pointer font-medium text-muted hover:text-ink">Release signing certificate</summary>
-      <pre class="mt-3 rounded-xl bg-surface p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap break-all">CN=Visor
+    <ul class="mt-12 border-b border-line">
+      <li id="android" class="scroll-mt-20 border-t border-line py-6">
+        <div class={row}>
+          <div>
+            <h3 class="text-xl font-semibold tracking-tight">Android</h3>
+            <p class="mt-0.5 text-muted">Android 12 or later</p>
+          </div>
+          <a class={white} href={RELEASES}>Download the APK</a>
+        </div>
+        <details class="mt-4">
+          <summary class={more}>Check the APK</summary>
+          <p class="mt-3 max-w-xl text-[15px] text-muted">
+            Check its SHA-256 against the <code class="text-ink">.sha256</code> file beside it. Android asks to allow installs from your browser.
+          </p>
+          <pre class="mt-4 max-w-xl rounded-xl bg-surface p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap break-all">Release signing certificate
+CN=Visor
 SHA-256: F6:01:C7:FE:63:EF:04:E0:7F:66:8A:EC:BA:5A:2B:9C:
          23:90:C4:C0:22:B5:2B:5F:B0:F6:D3:04:22:7C:B9:C7</pre>
-    </details>
+        </details>
+      </li>
+      <li id="iphone" class="scroll-mt-20 border-t border-line py-6">
+        <div class={row}>
+          <div>
+            <h3 class="text-xl font-semibold tracking-tight">iPhone</h3>
+            <p class="mt-0.5 text-muted">iOS 17 or later</p>
+          </div>
+          <a class={white} href="/iphone/">Install on iPhone</a>
+        </div>
+      </li>
+    </ul>
+    <p class="mt-8 max-w-2xl text-[15px] text-muted">
+      Setup needs a Meta account, and the assistant an API key. Visor and the Meta AI app replace each other on the glasses.
+    </p>
   </section>
 
-  <!-- Visor on a computer: its Home, rising out of the card's foot as on its page. -->
-  <section class="mx-auto w-[calc(100%-2rem)] pb-6 sm:w-[min(69rem,calc(100%-3rem))] md:pb-8" aria-labelledby="desktop-title">
-    <a href="/desktop/" class="group block overflow-hidden rounded-[28px] bg-surface px-8 pt-8 text-center md:px-14 md:pt-14">
-      <h2 id="desktop-title" class="text-3xl font-semibold tracking-tight md:text-5xl">On your computer too</h2>
-      <p class="mx-auto mt-4 max-w-md text-lg text-muted">Your photos, the camera live, automations and the assistant, on Windows, macOS and Linux.</p>
-      <span class="mt-7 inline-block font-medium underline decoration-white/30 group-hover:decoration-white">Visor for your computer</span>
-      <div class="mx-auto mt-10 aspect-[16/6] max-w-3xl overflow-hidden rounded-t-xl ring-1 ring-white/12 md:mt-14">
-        <img src="/shots/desktop-home.webp" width="1600" height="1000" loading="lazy" class="w-full"
+  <section class:list={[wrap, "grid gap-x-6 gap-y-14 pt-8 pb-16 md:grid-cols-2 md:pb-24"]} aria-label="More of Visor">
+    <a href="/desktop/" class="group block">
+      <span class:list={[plate, "aspect-[4/3]"]}>
+        <img src="/shots/desktop-home.webp" width="1600" height="1000" loading="lazy" class="size-full object-cover object-left"
           alt="Visor's Home on a computer: the glasses in 3D, with the pages down the left." />
-      </div>
+      </span>
+      <span class="mt-5 block text-xl font-semibold tracking-tight underline decoration-white/25 underline-offset-4 group-hover:decoration-white">Visor for your computer</span>{" "}
+      <span class="mt-1 block text-muted">Windows, macOS and Linux</span>
     </a>
-  </section>
-
-  <!-- A window onto the developers' drawing board, white whatever the system's scheme. -->
-  <section class="mx-auto w-[calc(100%-2rem)] pb-16 sm:w-[min(69rem,calc(100%-3rem))] md:pb-28" aria-labelledby="dev-title">
-    <a href="/developers/" data-world="paper"
-      class="grid-paper group grid items-center gap-10 overflow-hidden rounded-[28px] bg-bg p-8 text-ink md:grid-cols-[1fr_auto] md:p-14">
-      <div>
-        <h2 id="dev-title" class="text-3xl font-semibold tracking-tight md:text-5xl">Build for the glasses</h2>
-        <p class="mt-4 max-w-md text-lg text-muted">Your apps, scripts and AI agents, on the camera, the Display and the band.</p>
-        <span class="mt-7 inline-block font-medium text-accent underline decoration-accent/40 group-hover:decoration-accent">Visor for developers</span>
-      </div>
-      <img src="/shots/briefing.webp" width="640" height="640" loading="lazy"
-        class="w-full max-w-xs rounded-[5.625%] shadow-2xl md:w-80"
-        alt="The Display's Briefing with two cards from an app: a kitchen timer at 4:00 and a morning run of 5.2 km." />
+    <a href="/developers/" class="group block">
+      <span data-world="paper" class="grid-paper flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-bg md:rounded-[28px]">
+        <img src="/shots/briefing.webp" width="640" height="640" loading="lazy" class="w-3/5 rounded-[5.625%]"
+          alt="The Display's Briefing with two cards from an app: a kitchen timer at 4:00 and a morning run of 5.2 km." />
+      </span>
+      <span class="mt-5 block text-xl font-semibold tracking-tight underline decoration-white/25 underline-offset-4 group-hover:decoration-white">Build for the glasses</span>{" "}
+      <span class="mt-1 block text-muted">The Visor Development Kit</span>
     </a>
   </section>
 </Base>

@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import VMark from "../components/VMark.astro";
+import Beam from "../components/Beam.astro";
+import { wrap, section, h2, white, dark, link, plate, more } from "../lib/ui";
 
 // Turn on with the first release whose installers are signed: it takes away the note under the buttons.
 const SIGNED = false;
@@ -10,19 +11,24 @@ const REPO = "https://github.com/macedonga/visor";
 const SITE = "https://visor.macedonga.com/desktop/";
 const DESCRIPTION = "Visor for Windows, macOS and Linux. Links to Visor on your phone, and brings your Meta glasses' photos, camera and settings to the computer, with automations, the assistant and an API for AI agents.";
 
-const features = [
-  ["Home", "Your glasses, both batteries, and what is new on the phone."],
-  ["Gallery", "Every photo and video on the phone, by day. Videos play, and live photos move while you hold them."],
-  ["Import", "Into Pictures, Visor, a folder per day, or wherever you choose. Each file comes once, by hand or as you take it."],
-  ["Live", "The glasses' camera as a stream other programs open, up to 1080 × 1920 at 30 frames a second."],
-  ["Settings", "The glasses' settings, laid out as on the phone, with a search over all of them."],
-  ["Automations", "When something happens on the glasses, the phone or the computer, Visor does what you set."],
-  ["Assistant", "\"Hey Meta\" can open, find, type and play things on the computer."],
-  ["API", "JSON-RPC, events and MCP on this computer, for your scripts and AI agents."],
-  ["More than one pair", "Switch glasses from the top of the side bar."],
-  ["In the background", "Closing the window leaves Visor running, with its icon by the clock. It can open at login, without a window."],
-  ["Seven languages", "English, Spanish, Italian, Korean, Russian, Vietnamese and Chinese."],
-  ["Diagnostics", "Logs that cut out secrets, and a file for bug reports with names and serials taken out."],
+const chapters = [
+  ["live", "The glasses' camera in other programs, and as a webcam on Windows.", 1536, 768,
+    "The Live page: quality 720 × 1280, 30 frames a second, microphones off, the stream's address and the webcam switch."],
+  ["automations", "When something happens, Visor does what you set.", 1536, 768,
+    "The Automations page: new photo or video to import, saved on this computer to run a program, battery below 20% to a notification, and two more."],
+  ["assistant", "\"Hey Meta\" opens, finds, types and plays things on the computer.", 1536, 920,
+    "The assistant's switches in Preferences: open links, apps and files; music and volume; type and copy text; show and import photos; live camera; lock and sleep; read the clipboard, off."],
+  ["api", "JSON-RPC, events and MCP, for your scripts and AI agents.", 1536, 768,
+    "The API page: the address and the token, hidden but its last four characters, and the MCP configuration for an AI agent."],
+] as const;
+
+const also = [
+  ["Gallery", "Every photo and video on the phone, by day."],
+  ["Import", "Into Pictures, a folder per day, or wherever you choose."],
+  ["Settings", "Laid out as on the phone, with a search."],
+  ["More than one pair", "Switch glasses from the side bar."],
+  ["In the background", "By the clock, and at login if you want."],
+  ["Seven languages", "English, Spanish, Italian, Korean, Russian, Vietnamese, Chinese."],
 ];
 
 const hosts = [
@@ -33,13 +39,9 @@ const hosts = [
   ["This computer", "127.0.0.1", "The API and the camera stream. Nothing outside the computer reaches them."],
 ];
 
-const section = "mx-auto w-[calc(100%-2rem)] border-t border-line py-16 sm:w-[min(69rem,calc(100%-3rem))] md:py-28";
-const h2 = "text-3xl font-semibold tracking-tight md:text-4xl";
-const pill = "inline-flex h-11 items-center rounded-full px-5 text-[15px] font-medium transition-transform duration-100 active:scale-97";
-const a = "text-ink underline decoration-white/30 hover:decoration-white";
-// A section with its words on the left and a picture of the app on the right, one over the other on a phone.
-const split = "mt-10 grid items-start gap-10 lg:mt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14";
-const shot = "w-full rounded-xl ring-1 ring-white/12";
+const step = "grid grid-cols-[2rem_minmax(0,1fr)] gap-x-2 border-t border-line py-5";
+const fold = "border-t border-line py-6";
+const foldTitle = "w-fit cursor-pointer text-xl font-semibold tracking-tight marker:text-faint";
 ---
 <Base
   title="Visor for your computer: Meta glasses on Windows, macOS and Linux"
@@ -52,208 +54,139 @@ const shot = "w-full rounded-xl ring-1 ring-white/12";
     downloadUrl: RELEASES, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   }]}
 >
-  <section class="relative overflow-hidden px-4 pt-20 text-center md:pt-32">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(42%_60%_at_50%_0%,rgb(255_241_226/0.13),rgb(255_210_161/0.04)_55%,transparent_80%)]"></div>
-    <div class="relative mx-auto flex max-w-4xl flex-col items-center">
-      <VMark variant="lit" class="w-16 drop-shadow-[0_0_40px_rgb(255_210_161/0.25)] md:w-20" />
-      <h1 class="mt-9 text-5xl leading-none font-semibold tracking-[-0.045em] text-balance md:text-7xl">Visor for your&nbsp;computer.</h1>
-      <p class="mt-6 max-w-xl text-lg text-balance text-muted">
+  <section class="relative overflow-hidden pt-20 text-center md:pt-32">
+    <Beam />
+    <div class:list={[wrap, "relative flex flex-col items-center"]}>
+      <h1 class="text-5xl leading-[1.02] font-semibold tracking-[-0.045em] text-balance md:text-7xl lg:text-[5.5rem]">Visor for your&nbsp;computer.</h1>
+      <p class="mt-6 max-w-xl text-lg text-balance text-muted md:text-xl">
         Your glasses' photos, camera and settings on Windows, macOS and Linux, through Visor on your phone.
       </p>
-      <div class="mt-10 flex flex-wrap justify-center gap-3">
-        <a class:list={[pill, "bg-white text-black hover:bg-white/85"]} href={RELEASES}>Download</a>
-        <a class:list={[pill, "border border-line hover:border-white/40"]} href={REPO}>View on GitHub</a>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a class={white} href={RELEASES}>Download</a>
+        <a class={dark} href={REPO}>GitHub</a>
       </div>
       {!SIGNED && (
-        <p class="mt-5 max-w-xl text-sm text-balance text-faint">
+        <p class="mt-5 max-w-md text-sm text-balance text-faint">
           The installers are not signed yet, so Windows and macOS warn before opening Visor.
         </p>
       )}
-    </div>
-    <!-- The window rises out of the page, as on the README's banner. -->
-    <div class="relative mx-auto mt-16 aspect-[16/7] max-w-5xl overflow-hidden rounded-t-xl ring-1 ring-white/12 md:mt-20">
-      <img src="/shots/desktop-home.webp" width="1600" height="1000" class="w-full"
-        alt="Visor's Home on a computer: the glasses in 3D, named My glasses and ready, with the pages down the left." />
-      <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-b from-transparent to-bg"></div>
+      <span class:list={[plate, "mt-14 md:mt-20"]}>
+        <img src="/shots/desktop-home.webp" width="1600" height="1000" fetchpriority="high" class="w-full"
+          alt="Visor's Home on a computer: the glasses in 3D, named My glasses and ready, with the pages down the left." />
+      </span>
     </div>
   </section>
 
-  <section id="link" class={section} aria-labelledby="link-title">
-    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_28rem]">
+  <section id="link" class:list={[section, "scroll-mt-16"]} aria-labelledby="link-title">
+    <div class="grid items-center gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
       <div>
         <h2 id="link-title" class={h2}>Link your phone</h2>
-        <ol class="mt-10 grid gap-8 sm:grid-cols-3 lg:grid-cols-1 lg:gap-6">
+        <ol class="mt-10 border-b border-line">
           {[
             "Open Visor on the computer. It shows a code.",
-            "On the phone, open Visor and go to Settings, then Computers, then Link a computer.",
+            "On the phone, open Visor, then Settings, Computers, Link a computer.",
             "Point the phone at the code, and tap Link.",
-          ].map((step, i) => (
-            <li class="text-muted"><span class="mb-3 block text-2xl font-semibold tracking-tight text-ink lg:mb-1">{i + 1}</span>{step}</li>
+          ].map((text, i) => (
+            <li class={step}><span class="text-lg font-semibold tabular-nums">{i + 1}</span><p>{text}</p></li>
           ))}
         </ol>
-        <p class="mt-10 max-w-lg text-muted">
-          The phone keeps the glasses, and the computer reaches them through it, so the two stay on the same Wi-Fi.
-          To take the computer's access back, unlink it on the phone, under Computers.
-        </p>
+        <p class="mt-6 text-[15px] text-muted">Both stay on the same Wi-Fi. Unlink the computer on the phone, under Computers.</p>
       </div>
-      <img src="/shots/desktop-pairing.webp" width="1120" height="760" loading="lazy" class={shot}
-        alt="Visor on a computer showing its code, with the three steps to link a phone beside it." />
+      <span class={plate}>
+        <img src="/shots/desktop-pairing.webp" width="1120" height="760" loading="lazy" class="w-full"
+          alt="Visor on a computer showing its code, with the three steps to link a phone beside it." />
+      </span>
     </div>
   </section>
 
-  <section id="features" class={section} aria-labelledby="features-title">
+  <section id="features" class:list={[section, "scroll-mt-16"]} aria-labelledby="features-title">
     <h2 id="features-title" class={h2}>What it does</h2>
-    <dl class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-      {features.map(([name, line]) => (
-        <div>
-          <dt class="text-[17px] font-semibold tracking-tight">{name}</dt>
-          <dd class="mt-1.5 max-w-xs text-muted">{line}</dd>
+    <div class="mt-12 grid gap-x-6 gap-y-14 md:mt-16 md:grid-cols-2">
+      {chapters.map(([file, line, w, h, alt]) => (
+        <figure id={file} class="scroll-mt-20">
+          <span class:list={[plate, "aspect-[2/1]"]}>
+            <img src={`/shots/desktop-${file}.webp`} width={w} height={h} loading="lazy" class="size-full object-cover object-top" {alt} />
+          </span>
+          <!-- The picture carries the page's own title: the caption says what it does. -->
+          <figcaption class="mt-4 text-[17px] leading-snug text-muted">
+            {file === "api" ? <><a class={link} href="/developers/docs/desktop/">JSON-RPC, events and MCP</a>, for your scripts and AI agents.</> : line}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <dl class="mt-16 grid grid-cols-2 gap-x-4 md:mt-20 md:gap-x-6 lg:grid-cols-3">
+      {also.map(([name, line]) => (
+        <div class="border-t border-line py-5 text-[15px] leading-snug">
+          <dt class="font-semibold">{name}</dt>{" "}
+          <dd class="mt-1 text-muted">{line}</dd>
         </div>
       ))}
     </dl>
   </section>
 
-  <section id="live" class={section} aria-labelledby="live-title">
-    <h2 id="live-title" class={h2}>Live</h2>
-    <div class={split}>
-      <div class="max-w-lg space-y-4 text-muted">
-        <p>
-          Start Live, and the glasses' camera is on the computer: an address any player or recorder opens, and on
-          Windows a webcam named Visor that video calls can pick.
-        </p>
-        <p>
-          Upright, from 360 × 640 to 1080 × 1920, at 2 to 30 frames a second, with the glasses' microphones if you
-          want them. The capture light is on while it runs.
-        </p>
-      </div>
-      <img src="/shots/desktop-live.webp" width="1536" height="768" loading="lazy" class={shot}
-        alt="The Live page: quality 720 × 1280, 30 frames a second, microphones off, the stream's address and the webcam switch." />
-    </div>
+  <section id="privacy" class:list={[section, "scroll-mt-16"]} aria-labelledby="privacy-title">
+    <h2 id="privacy-title" class="max-w-3xl text-4xl leading-[1.02] font-semibold tracking-[-0.045em] text-balance md:text-6xl lg:text-7xl">
+      No server. No analytics. No&nbsp;crash&nbsp;reports.
+    </h2>
+    <details class="mt-10">
+      <summary class={more}>Every place Visor connects to</summary>
+      <table class="mt-5 w-full text-[15px]">
+        <tbody>
+          {hosts.map(([to, names, what]) => (
+            <tr class="border-t border-line max-sm:block max-sm:py-3">
+              <th scope="row" class="w-5/12 py-3.5 pr-6 text-left align-top font-medium max-sm:block max-sm:w-auto max-sm:py-0">
+                {to}{names && <code class="mt-1 block text-xs font-normal break-words text-faint">{names}</code>}
+              </th>
+              <td class="py-3.5 align-top text-muted max-sm:block max-sm:pt-1.5 max-sm:pb-0">{what}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-6 max-w-2xl text-[15px] text-muted">
+        The code you scan is an address on this site, so a phone without Visor opens a page that says what to do. The
+        part that links stays on the phone, after the <code class="text-ink">#</code>.
+      </p>
+    </details>
   </section>
 
-  <section id="automations" class={section} aria-labelledby="automations-title">
-    <h2 id="automations-title" class={h2}>Automations</h2>
-    <div class={split}>
-      <dl class="max-w-lg space-y-6">
-        <div>
-          <dt class="font-semibold tracking-tight">When</dt>
-          <dd class="mt-1.5 text-muted">
-            A new photo or video, a file saved here or on the phone, the glasses put on, taken off, folded or charging,
-            the battery low, a setting changed, Live started, the phone back, a time of day, every few minutes, or the
-            assistant asking.
-          </dd>
-        </div>
-        <div>
-          <dt class="font-semibold tracking-tight">Do</dt>
-          <dd class="mt-1.5 text-muted">
-            Take a photo, start a video or Live, change a setting, import, move or rename the file, run a program, open
-            a file or an address, show a notification, copy text, play a sound, or send a web request.
-          </dd>
-        </div>
-        <div>
-          <dt class="font-semibold tracking-tight">Only if</dt>
-          <dd class="mt-1.5 text-muted">The glasses worn or folded, a time of day, a day of the week, the battery, a setting, or any value the trigger brings.</dd>
-        </div>
-      </dl>
-      <img src="/shots/desktop-automations.webp" width="1536" height="768" loading="lazy" class={shot}
-        alt="The Automations page: new photo or video to import, saved on this computer to run a program, battery below 20% to a notification, and two more." />
-    </div>
-  </section>
-
-  <section id="assistant" class={section} aria-labelledby="assistant-title">
-    <h2 id="assistant-title" class={h2}>The assistant, on this computer</h2>
-    <div class={split}>
-      <div class="max-w-lg space-y-4 text-muted">
-        <p>
-          With the computer linked, the model you chose in Visor can use it while it answers. It opens a link, an app,
-          or a file from your Desktop, Documents, Downloads or Pictures. It plays, pauses and sets the volume, types and
-          copies text, shows and imports your photos, starts Live, locks the computer or puts it to sleep, and runs the
-          automations you made for it.
+  <section class:list={[wrap, "pb-16 md:pb-24"]} aria-label="Help and source">
+    <div class="border-b border-line">
+      <details id="problems" class={fold}>
+        <summary class={foldTitle}>When something goes wrong</summary>
+        <dl class="mt-6 grid gap-x-6 gap-y-5 text-[15px] leading-snug sm:grid-cols-3">
+          <div>
+            <dt class="font-semibold">Report a problem</dt>
+            <dd class="mt-1 text-muted">Under Preferences. It opens the bug form on GitHub with the versions filled in. Nothing goes until you send it.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Diagnostics file</dt>
+            <dd class="mt-1 text-muted">A text file in your Downloads, with names, serials and your home folder taken out. Attach it to the report.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Detailed logging</dt>
+            <dd class="mt-1 text-muted">More in the logs for a day, then off by itself.</dd>
+          </div>
+        </dl>
+        <p class="mt-6 max-w-2xl text-[15px] text-muted">
+          Logs and settings are in <code class="break-all text-ink">%APPDATA%\Visor</code> on Windows,{" "}
+          <code class="break-all text-ink">~/Library/Application Support/Visor</code> on a Mac and{" "}
+          <code class="break-all text-ink">~/.config/visor</code> on Linux. Preferences opens the folder.
         </p>
-        <p>
-          Each kind has its own switch, and reading the clipboard starts off. It never runs a program or a script it
-          finds as a file, and Recent actions lists what it did, without the text it typed or copied. On a Mac it sets
-          the volume, but does not play or pause.
+      </details>
+      <details id="build" class={fold}>
+        <summary class={foldTitle}>Build from source</summary>
+        <p class="mt-6 max-w-2xl text-[15px] text-muted">
+          You need <a class={link} href={REPO}>the source</a>, JDK 21 and the Android SDK with platform 37, as for the phone
+          app. Run it from a clone, or make an installer, each on the system it is for:
         </p>
-      </div>
-      <img src="/shots/desktop-assistant.webp" width="1536" height="920" loading="lazy" class={shot}
-        alt="The assistant's switches in Preferences: open links, apps and files; music and volume; type and copy text; show and import photos; live camera; lock and sleep; read the clipboard, off." />
-    </div>
-  </section>
-
-  <section id="api" class={section} aria-labelledby="api-title">
-    <h2 id="api-title" class={h2}>For your scripts and AI agents</h2>
-    <div class={split}>
-      <div class="max-w-lg space-y-4 text-muted">
-        <p>
-          Turn on Local server under API. Visor answers on <code class="text-ink">127.0.0.1</code> alone, with a token:
-          JSON-RPC, server-sent events, and MCP for an AI agent, which the page gives you ready to paste.
-        </p>
-        <p>
-          It serves the glasses' status, camera, captures and settings, the photos and videos on the phone, imports and
-          Live. The assistant's conversations stay out of it.
-        </p>
-        <p><a class={a} href="/developers/docs/desktop/">The API in the docs</a></p>
-      </div>
-      <img src="/shots/desktop-api.webp" width="1536" height="768" loading="lazy" class={shot}
-        alt="The API page: the address and the token, hidden but its last four characters, and the MCP configuration for an AI agent." />
-    </div>
-  </section>
-
-  <section id="privacy" class={section} aria-labelledby="privacy-title">
-    <h2 id="privacy-title" class={h2}>What goes over the network</h2>
-    <table class="mt-10 w-full text-[15px]">
-      <tbody>
-        {hosts.map(([to, names, what]) => (
-          <tr class="border-t border-line max-sm:block max-sm:py-3">
-            <th scope="row" class="w-5/12 py-3.5 pr-6 text-left align-top font-medium max-sm:block max-sm:w-auto max-sm:py-0">
-              {to}{names && <code class="mt-1 block text-xs font-normal break-words text-faint">{names}</code>}
-            </th>
-            <td class="py-3.5 align-top text-muted max-sm:block max-sm:pt-1.5 max-sm:pb-0">{what}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-    <p class="mt-10 max-w-2xl text-muted">
-      No server, no analytics, no crash reports. The code you scan is an address on this site, so a phone without Visor
-      opens a page that says what to do; the part that links stays on the phone, after the <code class="text-ink">#</code>.
-    </p>
-  </section>
-
-  <section id="problems" class={section} aria-labelledby="problems-title">
-    <h2 id="problems-title" class={h2}>When something goes wrong</h2>
-    <dl class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-      <div>
-        <dt class="text-[17px] font-semibold tracking-tight">Report a problem</dt>
-        <dd class="mt-1.5 text-muted">Under Preferences. It opens the bug form on GitHub with the versions filled in. Nothing goes until you send it.</dd>
-      </div>
-      <div>
-        <dt class="text-[17px] font-semibold tracking-tight">Diagnostics file</dt>
-        <dd class="mt-1.5 text-muted">A text file in your Downloads, with names, serials and your home folder taken out. Attach it to the report.</dd>
-      </div>
-      <div>
-        <dt class="text-[17px] font-semibold tracking-tight">Detailed logging</dt>
-        <dd class="mt-1.5 text-muted">More in the logs for a day, then off by itself.</dd>
-      </div>
-    </dl>
-    <p class="mt-12 max-w-2xl text-muted">
-      Visor keeps its logs and settings in <code class="text-ink">%APPDATA%\Visor</code> on Windows, in <code class="text-ink">~/Library/Application Support/Visor</code> on a Mac,
-      and in <code class="text-ink">~/.config/visor</code> on Linux. Preferences opens the folder.
-    </p>
-  </section>
-
-  <section id="build" class={section} aria-labelledby="build-title">
-    <h2 id="build-title" class={h2}>Build from source</h2>
-    <p class="mt-6 max-w-2xl text-muted">
-      You need <a class={a} href={REPO}>the source</a>, JDK 21 and the Android SDK with platform 37, as for the phone
-      app. Run it from a clone, or make an installer, each on the system it is for:
-    </p>
-    <pre class="mt-6 max-w-2xl rounded-xl bg-surface p-5 font-mono text-xs leading-relaxed whitespace-pre-wrap md:text-[13px]">./gradlew :desktop:run
+        <pre class="mt-4 max-w-2xl rounded-xl bg-surface p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap md:text-[13px]">./gradlew :desktop:run
 ./gradlew :desktop:packageExe  # Windows
 ./gradlew :desktop:packageDmg  # macOS
 ./gradlew :desktop:packageDeb  # Linux</pre>
-    <p class="mt-6 max-w-2xl text-muted">
-      When one side is too old for the other, Visor on the computer says which one to update.
-    </p>
+        <p class="mt-4 max-w-2xl text-[15px] text-muted">
+          When one side is too old for the other, Visor on the computer says which one to update.
+        </p>
+      </details>
+    </div>
   </section>
 </Base>

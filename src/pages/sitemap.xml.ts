@@ -7,6 +7,7 @@ import { SITE, text } from "../lib/markdown";
 export const GET = async () => {
   const entries: { href: string; lastmod?: string }[] = [
     { href: "/" },
+    { href: "/iphone/" },
     { href: "/desktop/" },
     { href: "/privacy/" },
     { href: "/code-signing/" },
