@@ -97,7 +97,7 @@ Each step in order:
 
 1. The glasses open their microphone stream for the turn. The stream header is type 5002, with the glasses' interaction id in field 2.
 2. The glasses send their state as ev339. The phone acks the envelope and mirrors the state as ev333 at once.
-3. The glasses send ev57 in a 9000 envelope. The phone acks it. A request that arrives before both channels are registered is dropped. The glasses send it again once they are.
+3. The glasses send ev57 in a 9000 envelope. The phone acks it. A request that arrives before both channels are registered is dropped. The glasses send it again once they are. While the microphone is still open, the glasses can send an early ev57 with a guess at the words, then another for the same interaction with the final words once the microphone stream ends. Answer the newest one after the stream ends.
 4. The phone reads the transcript, the intent and the slots, and decides what to answer. A turn that the glasses fulfill themselves, or a wake word with nothing after it, gets no answer. See the ev57 table below.
 5. While the answer is being made, the phone sends ev392 with `AwaitingResponse` and a counter, so the glasses keep waiting.
 6. The preamble comes first: ev71, then ev52 and ev342 at tagged type 0.
@@ -292,3 +292,4 @@ Reference code: [Assistant.kt](https://github.com/macedonga/visor/blob/main/core
 - Whether a second turn on the same link works in every case.
 - Whether an event over 1 KB sent whole is lost, or only slower.
 - Why some firmware sends svc15 events without the 9000 envelope.
+- Which firmware sends an early ev57 while the microphone is open, and whether it depends on the phone's OS.
