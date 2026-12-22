@@ -177,7 +177,7 @@ Either way the phone then sends message type 1, an `OpaqueMessage`, or type 2, a
 
 Stream 3 goes to the service's gesture call with finger, action and derived action. Other streams go in whole with their stream id and encoding. Both flags are demo flags, off by default, so Visor uses the relay above.
 
-Reference code: [Band.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Band.kt), [GlassesSession.kt](https://github.com/macedonga/visor/blob/main/core/session/src/main/kotlin/com/macedonga/visor/core/session/GlassesSession.kt)
+Reference code: [Band.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Band.kt), [GlassesSession.kt](https://github.com/macedonga/visor/blob/main/core/session/src/commonMain/kotlin/com/macedonga/visor/core/session/GlassesSession.kt)
 
 ## Open questions
 

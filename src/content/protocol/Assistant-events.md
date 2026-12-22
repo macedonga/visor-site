@@ -75,7 +75,7 @@ The DataX message types below ride on the svc15 channels. The full enum has 102 
 | 9000 | MESSAGE_ENVELOPE | from glasses | Fields 1 seq, 2 inner type, 3 payload. How most firmware wraps what it sends |
 | 9001 | MESSAGE_ACK | to glasses | Field 1 seq. Acks every envelope. Unacked envelopes repeat for minutes |
 
-Reference code: [events.tsv](https://github.com/macedonga/visor/blob/main/core/assistant/src/main/resources/com/macedonga/visor/core/assistant/events.tsv), [Assistant.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/main/kotlin/com/macedonga/visor/core/assistant/Assistant.kt)
+Reference code: [events.tsv](https://github.com/macedonga/visor/blob/main/core/assistant/src/commonMain/resources/com/macedonga/visor/core/assistant/events.tsv), [Assistant.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/commonMain/kotlin/com/macedonga/visor/core/assistant/Assistant.kt)
 
 ## Open questions
 

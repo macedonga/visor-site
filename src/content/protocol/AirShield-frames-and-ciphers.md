@@ -130,7 +130,7 @@ A relay joins two devices through a third, the phone.
 - A command at 0x80 or above has a payload: `[0x80 | id][code][b1][b2][payload]`, where the payload length minus one is `((b1 & 3) << 8) | b2`, up to 1024 bytes. Bit 6 of the code marks a command a device may ignore.
 - Frames on a sub-stream are sent and read as they are. The link the relay shares with each device does not seal them. Type 00 frames carry the inner link setup in plaintext: `[stream][n][n + 1 bytes]` (libairshield `Substreams::frameSize`). A reader that knows only DATA and COMMAND frames breaks on the first one.
 
-So the two devices run a whole link inside, with its own handshake and keys, and the relay passes the frames without reading them. Visor's [SubstreamRelay.kt](https://github.com/macedonga/visor/blob/main/core/session/src/main/kotlin/com/macedonga/visor/core/session/SubstreamRelay.kt) does this for the Display and the band.
+So the two devices run a whole link inside, with its own handshake and keys, and the relay passes the frames without reading them. Visor's [SubstreamRelay.kt](https://github.com/macedonga/visor/blob/main/core/session/src/commonMain/kotlin/com/macedonga/visor/core/session/SubstreamRelay.kt) does this for the Display and the band.
 
 > [!WARNING]
 > The send path takes a lock, so the IV and the sequence move in step. Two writers at once would corrupt every later frame in both directions, with no error.
@@ -189,7 +189,7 @@ A bad frame ends the link attempt, and the phone makes new keys on the next one.
 
 Because the MAC covers the sequence and the IV chains, one lost or changed frame makes every later frame fail.
 
-Reference code: [Cipher.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Cipher.kt), [SecureLink.kt](https://github.com/macedonga/visor/blob/main/core/session/src/main/kotlin/com/macedonga/visor/core/session/SecureLink.kt), [Framing.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Framing.kt), [SduStream.kt](https://github.com/macedonga/visor/blob/main/core/transport/src/main/kotlin/com/macedonga/visor/core/transport/SduStream.kt)
+Reference code: [Cipher.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Cipher.kt), [SecureLink.kt](https://github.com/macedonga/visor/blob/main/core/session/src/commonMain/kotlin/com/macedonga/visor/core/session/SecureLink.kt), [Framing.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Framing.kt), [SduStream.kt](https://github.com/macedonga/visor/blob/main/core/transport/src/main/kotlin/com/macedonga/visor/core/transport/SduStream.kt)
 
 ## Open questions
 

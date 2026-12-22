@@ -129,7 +129,7 @@ sequenceDiagram
     Glasses-->>Phone: assistant language 1026 on next start
 ```
 
-Reference code: [Assistant.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/main/kotlin/com/macedonga/visor/core/assistant/Assistant.kt), [Oxide.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/main/kotlin/com/macedonga/visor/core/assistant/Oxide.kt), [Voice.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/main/kotlin/com/macedonga/visor/core/assistant/Voice.kt), [LanguagePacks.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/main/kotlin/com/macedonga/visor/core/identity/language/LanguagePacks.kt)
+Reference code: [Assistant.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/commonMain/kotlin/com/macedonga/visor/core/assistant/Assistant.kt), [Oxide.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/commonMain/kotlin/com/macedonga/visor/core/assistant/Oxide.kt), [Voice.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/androidMain/kotlin/com/macedonga/visor/core/assistant/Voice.kt), [LanguagePacks.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/commonMain/kotlin/com/macedonga/visor/core/identity/language/LanguagePacks.kt)
 
 ## The Italian pack
 

@@ -127,7 +127,7 @@ So the phone pauses the Bluetooth session while a Wi-Fi import or live view runs
 
 ## Reference code
 
-Reference code: [BluetoothLeTransport.kt](https://github.com/macedonga/visor/blob/main/core/transport/src/main/kotlin/com/macedonga/visor/core/transport/BluetoothLeTransport.kt), [BluetoothRfcommTransport.kt](https://github.com/macedonga/visor/blob/main/core/transport/src/main/kotlin/com/macedonga/visor/core/transport/BluetoothRfcommTransport.kt), [TcpTransport.kt](https://github.com/macedonga/visor/blob/main/core/transport/src/main/kotlin/com/macedonga/visor/core/transport/TcpTransport.kt), [Constants.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Constants.kt)
+Reference code: [BluetoothLeTransport.kt](https://github.com/macedonga/visor/blob/main/core/transport/src/main/kotlin/com/macedonga/visor/core/transport/BluetoothLeTransport.kt), [BluetoothRfcommTransport.kt](https://github.com/macedonga/visor/blob/main/core/transport/src/main/kotlin/com/macedonga/visor/core/transport/BluetoothRfcommTransport.kt), [TcpTransport.kt](https://github.com/macedonga/visor/blob/main/core/transport/src/main/kotlin/com/macedonga/visor/core/transport/TcpTransport.kt), [Constants.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Constants.kt)
 
 ## Open questions
 

@@ -172,7 +172,7 @@ sequenceDiagram
     Glasses-->>Phone: "svc33 objects, the written key among them"
 ```
 
-Reference code: [RlDrive.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/main/kotlin/com/macedonga/visor/core/settings/RlDrive.kt), [GlassesSettings.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/main/kotlin/com/macedonga/visor/core/settings/GlassesSettings.kt)
+Reference code: [RlDrive.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/commonMain/kotlin/com/macedonga/visor/core/settings/RlDrive.kt), [GlassesSettings.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/commonMain/kotlin/com/macedonga/visor/core/settings/GlassesSettings.kt)
 
 ## Open questions
 

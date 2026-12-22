@@ -102,7 +102,7 @@ sequenceDiagram
 
 The diagram shows one import over Wi-Fi Direct. The phone sends the preview and delivered-asset requests before it joins the group, because the glasses leave Bluetooth once they join.
 
-Reference code: [Captures.kt](https://github.com/macedonga/visor/blob/main/core/media/src/main/kotlin/com/macedonga/visor/core/media/Captures.kt), [MediaImport.kt](https://github.com/macedonga/visor/blob/main/core/media/src/main/kotlin/com/macedonga/visor/core/media/MediaImport.kt)
+Reference code: [Captures.kt](https://github.com/macedonga/visor/blob/main/core/media/src/commonMain/kotlin/com/macedonga/visor/core/media/Captures.kt), [MediaImport.kt](https://github.com/macedonga/visor/blob/main/core/media/src/androidMain/kotlin/com/macedonga/visor/core/media/MediaImport.kt)
 
 ## Open questions
 

@@ -172,7 +172,7 @@ The diagram shows the phone as receiver. The state after a complete is Idle even
 > - Only the opening frame of a message carries the service id and type. A chunk larger than one AirShield frame spans frames, and its continuations report 0. See [Transport-and-framing](Transport-and-framing).
 > - A 4096-byte chunk is 4104 bytes with its header and tag, so it does not fit one 4096-byte AirShield frame. A receiver that rejects the overrun loses the rest of the stream.
 
-Reference code: [Airship.kt](https://github.com/macedonga/visor/blob/main/core/media/src/main/kotlin/com/macedonga/visor/core/media/Airship.kt)
+Reference code: [Airship.kt](https://github.com/macedonga/visor/blob/main/core/media/src/commonMain/kotlin/com/macedonga/visor/core/media/Airship.kt)
 
 ## Open questions
 

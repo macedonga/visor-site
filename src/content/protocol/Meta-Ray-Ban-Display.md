@@ -98,7 +98,7 @@ A card's actions do not reach the phone. The Display logs a tapped action and dr
 
 The health and workout relays answer `0xC001` (service not found) on Display firmware `69951180085500080`: svc23471, svc23472 and svc23478. The image has no app that reads them.
 
-Reference code: [GlassesSession.kt](https://github.com/macedonga/visor/blob/main/core/session/src/main/kotlin/com/macedonga/visor/core/session/GlassesSession.kt), [PeerAppInfo.kt](https://github.com/macedonga/visor/blob/main/app/src/main/kotlin/com/macedonga/visor/connection/PeerAppInfo.kt), [InternetSwitch.kt](https://github.com/macedonga/visor/blob/main/app/src/main/kotlin/com/macedonga/visor/connection/InternetSwitch.kt), [MotionActivity.kt](https://github.com/macedonga/visor/blob/main/app/src/main/kotlin/com/macedonga/visor/connection/MotionActivity.kt), [CaptionPacks.kt](https://github.com/macedonga/visor/blob/main/app/src/main/kotlin/com/macedonga/visor/display/CaptionPacks.kt)
+Reference code: [GlassesSession.kt](https://github.com/macedonga/visor/blob/main/core/session/src/commonMain/kotlin/com/macedonga/visor/core/session/GlassesSession.kt), [PeerAppInfo.kt](https://github.com/macedonga/visor/blob/main/app/src/main/kotlin/com/macedonga/visor/connection/PeerAppInfo.kt), [InternetSwitch.kt](https://github.com/macedonga/visor/blob/main/app/src/main/kotlin/com/macedonga/visor/connection/InternetSwitch.kt), [MotionActivity.kt](https://github.com/macedonga/visor/blob/main/app/src/main/kotlin/com/macedonga/visor/connection/MotionActivity.kt), [CaptionPackInstall.kt](https://github.com/macedonga/visor/blob/main/shared/src/commonMain/kotlin/com/macedonga/visor/display/CaptionPackInstall.kt)
 
 ## Open questions
 

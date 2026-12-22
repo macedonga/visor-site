@@ -242,7 +242,7 @@ A new group from the phone keeps the same SSID and the phone's BSSID. The glasse
 > [!TIP]
 > A phone with one Wi-Fi radio time-shares between its own 5 GHz network and a 2.4 GHz group. A moving pair then loses frames. Leaving the phone's own Wi-Fi, or using the glasses' own network, avoids it.
 
-Reference code: [Wifi.kt](https://github.com/macedonga/visor/blob/main/core/media/src/main/kotlin/com/macedonga/visor/core/media/Wifi.kt)
+Reference code: [PhoneWifi.kt](https://github.com/macedonga/visor/blob/main/core/media/src/androidMain/kotlin/com/macedonga/visor/core/media/PhoneWifi.kt)
 
 ## Open questions
 

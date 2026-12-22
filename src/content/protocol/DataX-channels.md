@@ -205,7 +205,7 @@ The glasses also push a type 4096 message of about 551 bytes on their own channe
 
 After the trust exchange, the phone waits for the glasses' EndLinkSetup on channel `0x8001`. It answers with success on `0x0001`. The phone does not need a fixed settle delay after that. Unconfirmed: whether the glasses need one.
 
-Reference code: [Header.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Header.kt), [DataXConnection.kt](https://github.com/macedonga/visor/blob/main/core/session/src/main/kotlin/com/macedonga/visor/core/session/DataXConnection.kt), [ChannelRegistry.kt](https://github.com/macedonga/visor/blob/main/core/session/src/main/kotlin/com/macedonga/visor/core/session/ChannelRegistry.kt)
+Reference code: [Header.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Header.kt), [DataXConnection.kt](https://github.com/macedonga/visor/blob/main/core/session/src/commonMain/kotlin/com/macedonga/visor/core/session/DataXConnection.kt), [ChannelRegistry.kt](https://github.com/macedonga/visor/blob/main/core/session/src/commonMain/kotlin/com/macedonga/visor/core/session/ChannelRegistry.kt)
 
 ## Open questions
 

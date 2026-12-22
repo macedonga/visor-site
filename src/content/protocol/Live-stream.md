@@ -217,7 +217,7 @@ Live AI runs the glasses' MMAI_LIVE app over the Bluetooth session, not over Wi-
 
 The Live stream runs over Wi-Fi, because Bluetooth is too slow for video. See [Wi-Fi-Direct](Wi-Fi-Direct).
 
-Reference code: [StreamProto.kt](https://github.com/macedonga/visor/blob/main/core/media/src/main/kotlin/com/macedonga/visor/core/media/StreamProto.kt), [LiveStream.kt](https://github.com/macedonga/visor/blob/main/core/media/src/main/kotlin/com/macedonga/visor/core/media/LiveStream.kt), [Playout.kt](https://github.com/macedonga/visor/blob/main/core/media/src/main/kotlin/com/macedonga/visor/core/media/Playout.kt)
+Reference code: [StreamProto.kt](https://github.com/macedonga/visor/blob/main/core/media/src/commonMain/kotlin/com/macedonga/visor/core/media/StreamProto.kt), [LiveStream.kt](https://github.com/macedonga/visor/blob/main/core/media/src/commonMain/kotlin/com/macedonga/visor/core/media/LiveStream.kt), [Playout.kt](https://github.com/macedonga/visor/blob/main/core/media/src/commonMain/kotlin/com/macedonga/visor/core/media/Playout.kt)
 
 ## Open questions
 

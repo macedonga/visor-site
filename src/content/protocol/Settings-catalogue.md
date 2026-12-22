@@ -453,7 +453,7 @@ The phone reads the connected product from the build fingerprint. The fingerprin
 
 "Any" means the row has no allow list.
 
-Reference code: [settings.tsv](https://github.com/macedonga/visor/blob/main/core/settings/src/main/resources/com/macedonga/visor/core/settings/settings.tsv), [settings_ui.json](https://github.com/macedonga/visor/blob/main/core/settings/src/main/resources/com/macedonga/visor/core/settings/settings_ui.json), [SettingSpec.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/main/kotlin/com/macedonga/visor/core/settings/SettingSpec.kt)
+Reference code: [settings.tsv](https://github.com/macedonga/visor/blob/main/core/settings/src/commonMain/resources/com/macedonga/visor/core/settings/settings.tsv), [settings_ui.json](https://github.com/macedonga/visor/blob/main/core/settings/src/commonMain/resources/com/macedonga/visor/core/settings/settings_ui.json), [SettingSpec.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/commonMain/kotlin/com/macedonga/visor/core/settings/SettingSpec.kt)
 
 ## Open questions
 

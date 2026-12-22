@@ -88,7 +88,7 @@ The order matters. The glasses assign a scope to the phone only after trust, so 
 | Trust (svc36) | [Identity-and-trust](Identity-and-trust) |
 | Service payloads and ids | [Service-catalogue](Service-catalogue) |
 
-Reference code: [Header.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Header.kt), [Framing.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Framing.kt), [Wire.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Wire.kt), [Constants.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Constants.kt)
+Reference code: [Header.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Header.kt), [Framing.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Framing.kt), [Wire.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Wire.kt), [Constants.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Constants.kt)
 
 ## Open questions
 

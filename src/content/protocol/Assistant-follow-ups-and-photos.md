@@ -144,7 +144,7 @@ The glasses hold Meta's switches for these features in MobileConfig. See [Mobile
 
 Some switches apply only after the glasses restart.
 
-Reference code: [GlassesEars.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/main/kotlin/com/macedonga/visor/core/assistant/GlassesEars.kt), [GlassesPhotos.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/main/kotlin/com/macedonga/visor/core/assistant/GlassesPhotos.kt), [LiveAi.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/main/kotlin/com/macedonga/visor/core/assistant/LiveAi.kt), [Assistant.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/main/kotlin/com/macedonga/visor/core/assistant/Assistant.kt)
+Reference code: [GlassesEars.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/androidMain/kotlin/com/macedonga/visor/core/assistant/GlassesEars.kt), [GlassesPhotos.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/commonMain/kotlin/com/macedonga/visor/core/assistant/GlassesPhotos.kt), [LiveAi.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/commonMain/kotlin/com/macedonga/visor/core/assistant/LiveAi.kt), [Assistant.kt](https://github.com/macedonga/visor/blob/main/core/assistant/src/commonMain/kotlin/com/macedonga/visor/core/assistant/Assistant.kt)
 
 ## Open questions
 

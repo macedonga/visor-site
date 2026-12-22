@@ -93,7 +93,7 @@ The field names are inferred from the data.
 
 Type 3076 is a capture with one asset of kind 9, between 0.15 and 28 MB. It has no still and no video, so it is not a photo, a video or a live photo. Kind 9 is not one of the asset kinds 1 to 4 listed above. What it holds is unknown.
 
-Reference code: [MediaImport.kt](https://github.com/macedonga/visor/blob/main/core/media/src/main/kotlin/com/macedonga/visor/core/media/MediaImport.kt), [Sensors.kt](https://github.com/macedonga/visor/blob/main/core/media/src/main/kotlin/com/macedonga/visor/core/media/Sensors.kt), [Develop.kt](https://github.com/macedonga/visor/blob/main/core/media/src/main/kotlin/com/macedonga/visor/core/media/Develop.kt)
+Reference code: [MediaImport.kt](https://github.com/macedonga/visor/blob/main/core/media/src/androidMain/kotlin/com/macedonga/visor/core/media/MediaImport.kt), [Sensors.kt](https://github.com/macedonga/visor/blob/main/core/media/src/androidMain/kotlin/com/macedonga/visor/core/media/Sensors.kt), [Develop.kt](https://github.com/macedonga/visor/blob/main/core/media/src/androidMain/kotlin/com/macedonga/visor/core/media/Develop.kt)
 
 ## Open questions
 

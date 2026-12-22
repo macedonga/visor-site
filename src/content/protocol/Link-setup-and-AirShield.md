@@ -278,7 +278,7 @@ Times count from the first handshake message.
 | EndLinkSetup sent before trust | The phone sends trust first | Stream-0 LOST, then silence, or `service_not_found` on every service |
 | Status answer to their EndLinkSetup missing | The phone must send it | The glasses emit stream-0 LOST about 1 ms later |
 
-Reference code: [SecureLink.kt](https://github.com/macedonga/visor/blob/main/core/session/src/main/kotlin/com/macedonga/visor/core/session/SecureLink.kt), [Messages.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Messages.kt), [Kdf.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Kdf.kt), [Binding.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Binding.kt)
+Reference code: [SecureLink.kt](https://github.com/macedonga/visor/blob/main/core/session/src/commonMain/kotlin/com/macedonga/visor/core/session/SecureLink.kt), [Messages.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Messages.kt), [Kdf.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Kdf.kt), [Binding.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Binding.kt)
 
 ## Open questions
 

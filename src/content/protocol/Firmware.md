@@ -70,7 +70,7 @@ Feature flags that the firmware holds are covered in [MobileConfig](MobileConfig
 
 ## Reference code
 
-Reference code: [Constants.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Constants.kt), [SettingSpec.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/main/kotlin/com/macedonga/visor/core/settings/SettingSpec.kt)
+Reference code: [Constants.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Constants.kt), [SettingSpec.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/commonMain/kotlin/com/macedonga/visor/core/settings/SettingSpec.kt)
 
 ## Open questions
 

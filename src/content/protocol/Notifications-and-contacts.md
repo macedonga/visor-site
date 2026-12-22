@@ -135,7 +135,7 @@ The glasses join the slices by id before they decode the message. Without the sp
 
 Unconfirmed: whether the glasses accept an explicit index 0 on the first slice. Their own first slice carries no index.
 
-Reference code: [GlassesNotification.kt](https://github.com/macedonga/visor/blob/main/app/src/main/kotlin/com/macedonga/visor/notify/GlassesNotification.kt), [Contacts.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/main/kotlin/com/macedonga/visor/core/settings/Contacts.kt), [RlDrive.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/main/kotlin/com/macedonga/visor/core/settings/RlDrive.kt)
+Reference code: [GlassesNotification.kt](https://github.com/macedonga/visor/blob/main/app/src/main/kotlin/com/macedonga/visor/notify/GlassesNotification.kt), [Contacts.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/jvmMain/kotlin/com/macedonga/visor/core/settings/Contacts.kt), [RlDrive.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/commonMain/kotlin/com/macedonga/visor/core/settings/RlDrive.kt)
 
 ## What the glasses do with the messages
 

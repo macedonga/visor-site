@@ -152,4 +152,4 @@ The manifest is `{1 signature, 2 0, 3 body}`. The signature is over SHA-256 of t
 - The meaning of field 1 and the other fields of the type 4097 push is unknown.
 - What the glasses use the device entries' addresses and the group id for.
 
-Reference code: [Trust.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/main/kotlin/com/macedonga/visor/core/identity/Trust.kt), [Binding.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Binding.kt), [Constants.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Constants.kt)
+Reference code: [Trust.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/commonMain/kotlin/com/macedonga/visor/core/identity/Trust.kt), [Binding.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Binding.kt), [Constants.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Constants.kt)

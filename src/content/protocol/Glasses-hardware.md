@@ -168,7 +168,7 @@ flowchart LR
 
 ## Reference code
 
-Reference code: [Status.kt](https://github.com/macedonga/visor/blob/main/core/connection/src/main/kotlin/com/macedonga/visor/core/connection/Status.kt), [SettingSpec.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/main/kotlin/com/macedonga/visor/core/settings/SettingSpec.kt), [Constants.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/main/kotlin/com/macedonga/visor/core/protocol/Constants.kt), [GlassesLook.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/main/kotlin/com/macedonga/visor/core/identity/look/GlassesLook.kt)
+Reference code: [Status.kt](https://github.com/macedonga/visor/blob/main/core/connection/src/commonMain/kotlin/com/macedonga/visor/core/connection/Status.kt), [SettingSpec.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/commonMain/kotlin/com/macedonga/visor/core/settings/SettingSpec.kt), [Constants.kt](https://github.com/macedonga/visor/blob/main/core/protocol/src/commonMain/kotlin/com/macedonga/visor/core/protocol/Constants.kt), [GlassesLook.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/commonMain/kotlin/com/macedonga/visor/core/identity/look/GlassesLook.kt)
 
 ## Open questions
 

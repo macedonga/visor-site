@@ -114,13 +114,15 @@ Meta sees the account login, the glasses' certificate and serial number, and the
 | Login, once per sign-in | `accounts.meta.com/oidc/`, then `api.accounts.meta.com/native/oidc/token-exchange/` | The typed login on Meta's page, the fixed app id, the state, the code, the redirect URI and a fixed user agent that names the Meta AI Android app |
 | Once per run, and after an OAuth 190 | `ar.graph.meta.com/login` | The AR app token, the FRLA, two new random UUIDs and the session and analytics flags |
 | Lookups | `ar-genai.graph.meta.com/graphql` | The ARAe and the serial number, or no serial for the pre-pairing pictures |
-| Setup, at the pair request | `graph.facebook-hardware.com/pair_request` | The device certificate, the serial number, the device nonce, the owner public key and the ARAe |
-| Setup, at the pair | `graph.facebook-hardware.com/pair` | The device pending receipt and its signature |
+| Setup, at the pair request | `graph.facebook-hardware.com/pair_request` | The device certificate, the serial number, the device nonce, the owner public key, the ARAe and an Android user agent |
+| Setup, at the pair | `graph.facebook-hardware.com/pair` | The device pending receipt, its signature and an Android user agent |
 | After setup | None on the connection path | Nothing. The connection path makes no Meta call |
+
+Meta answers `pair` with an empty HTTP 403 when the user agent is the CFNetwork one an iPhone adds by default, before it checks the token. An Android `Dalvik/2.1.0` user agent passes, so both pairing calls send one.
 
 What Meta keeps, and for how long, is not known.
 
-Reference code: [WebLogin.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/main/kotlin/com/macedonga/visor/core/identity/token/WebLogin.kt), [Frla.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/main/kotlin/com/macedonga/visor/core/identity/token/Frla.kt), [Provision.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/main/kotlin/com/macedonga/visor/core/identity/provision/Provision.kt), [ProvisionSession.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/main/kotlin/com/macedonga/visor/core/identity/provision/ProvisionSession.kt)
+Reference code: [WebLogin.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/commonMain/kotlin/com/macedonga/visor/core/identity/token/WebLogin.kt), [Frla.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/commonMain/kotlin/com/macedonga/visor/core/identity/token/Frla.kt), [Provision.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/commonMain/kotlin/com/macedonga/visor/core/identity/provision/Provision.kt), [ProvisionSession.kt](https://github.com/macedonga/visor/blob/main/core/identity/src/commonMain/kotlin/com/macedonga/visor/core/identity/provision/ProvisionSession.kt)
 
 ## Open questions
 

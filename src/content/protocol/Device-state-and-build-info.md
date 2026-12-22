@@ -262,7 +262,7 @@ stateDiagram-v2
 
 The diagram shows the start and stop pairs. The order between recording kinds is unknown, so the diagram has one recording state.
 
-Reference code: [Status.kt](https://github.com/macedonga/visor/blob/main/core/connection/src/main/kotlin/com/macedonga/visor/core/connection/Status.kt), [DeviceInfo.kt](https://github.com/macedonga/visor/blob/main/core/connection/src/main/kotlin/com/macedonga/visor/core/connection/DeviceInfo.kt), [GlassesConnection.kt](https://github.com/macedonga/visor/blob/main/core/connection/src/main/kotlin/com/macedonga/visor/core/connection/GlassesConnection.kt), [LiveStream.kt](https://github.com/macedonga/visor/blob/main/core/media/src/main/kotlin/com/macedonga/visor/core/media/LiveStream.kt)
+Reference code: [Status.kt](https://github.com/macedonga/visor/blob/main/core/connection/src/commonMain/kotlin/com/macedonga/visor/core/connection/Status.kt), [DeviceInfo.kt](https://github.com/macedonga/visor/blob/main/core/connection/src/commonMain/kotlin/com/macedonga/visor/core/connection/DeviceInfo.kt), [GlassesConnection.kt](https://github.com/macedonga/visor/blob/main/core/connection/src/commonMain/kotlin/com/macedonga/visor/core/connection/GlassesConnection.kt), [LiveStream.kt](https://github.com/macedonga/visor/blob/main/core/media/src/commonMain/kotlin/com/macedonga/visor/core/media/LiveStream.kt)
 
 ## Open questions
 
