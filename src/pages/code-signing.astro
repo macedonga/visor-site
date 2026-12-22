@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+
+const REPO = "https://github.com/macedonga/visor";
+const UPDATED = "22 December 2026";
+
+const roles = [
+  ["Committers and reviewers", "macedonga", "Write Visor's code, and review every change from anyone else before it is merged."],
+  ["Approvers", "macedonga", "Approve each signing request, one release at a time."],
+];
+
+const section = "mx-auto w-[calc(100%-2rem)] border-t border-line py-14 sm:w-[min(69rem,calc(100%-3rem))] md:py-20";
+const h2 = "text-2xl font-semibold tracking-tight md:text-3xl";
+const p = "mt-6 max-w-2xl text-muted";
+const a = "text-ink underline decoration-white/30 hover:decoration-white";
+const row = "border-t border-line max-sm:block max-sm:py-3";
+const th = "w-3/12 py-3.5 pr-6 text-left align-top font-medium max-sm:block max-sm:w-auto max-sm:py-0";
+const td = "py-3.5 pr-6 align-top text-muted max-sm:block max-sm:pt-1.5 max-sm:pb-0";
+---
+<Base title="Code signing policy | Visor" description="How Visor for Windows is signed, by whom, and from what." world="night">
+  <section class="mx-auto w-[calc(100%-2rem)] pt-20 pb-14 sm:w-[min(69rem,calc(100%-3rem))] md:pt-32 md:pb-20">
+    <h1 class="text-5xl font-semibold tracking-[-0.04em] md:text-6xl">Code signing policy</h1>
+    <p class="mt-6 text-faint">Updated {UPDATED}</p>
+    <p class={p}>
+      Free code signing provided by <a class={a} href="https://signpath.io">SignPath.io</a>, certificate by{" "}
+      <a class={a} href="https://signpath.org">SignPath Foundation</a>.
+    </p>
+  </section>
+
+  <section id="what" class={section} aria-labelledby="what-title">
+    <h2 id="what-title" class={h2}>What is signed</h2>
+    <p class={p}>
+      Visor for Windows: its installer, an MSI, and Visor.exe inside it. Both are built from{" "}
+      <a class={a} href={REPO}>Visor's source on GitHub</a> by GitHub Actions, on GitHub's own machines, and are signed
+      only after an approver accepts the signing request. The Java runtime in the installer is not Visor's own, and stays
+      as its makers ship it.
+    </p>
+  </section>
+
+  <section id="team" class={section} aria-labelledby="team-title">
+    <h2 id="team-title" class={h2}>Team roles</h2>
+    <table class="mt-8 w-full max-w-3xl border-b border-line text-sm md:text-base">
+      <tbody>
+        {roles.map(([role, who, what]) => (
+          <tr class={row}>
+            <th scope="row" class={th}>{role}</th>
+            <td class={td}><a class={a} href={`https://github.com/${who}`}>{who}</a></td>
+            <td class={td}>{what}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section id="privacy" class={section} aria-labelledby="privacy-title">
+    <h2 id="privacy-title" class={h2}>Privacy</h2>
+    <p class={p}>
+      What Visor sends, to whom and why is on the <a class={a} href="/privacy/">privacy page</a>. Its developer collects
+      nothing.
+    </p>
+  </section>
+</Base>

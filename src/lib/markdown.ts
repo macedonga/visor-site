@@ -33,6 +33,7 @@ export async function llmsIndex(): Promise<string> {
     `- [Visor for your computer](${SITE}/desktop/): the app for Windows, macOS and Linux that links to Visor on the phone:`,
     "  import, the camera live, automations, the assistant's tools on the computer, and a local API with MCP.",
     `- [Privacy](${SITE}/privacy/): what Visor sends, to whom and why; its developer collects nothing.`,
+    `- [Code signing policy](${SITE}/code-signing/): free code signing provided by SignPath.io, certificate by SignPath Foundation.`,
     "- [Download](https://github.com/macedonga/visor/releases/latest): the APK, with a .sha256 file to check it against.",
     "  Needs Android 12 or later, a Meta account for setup, and an API key for the assistant.",
     "- [Source](https://github.com/macedonga/visor): Visor is AGPL-3.0, the VDK Apache-2.0.",

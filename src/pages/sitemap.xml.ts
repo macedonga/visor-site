@@ -9,6 +9,7 @@ export const GET = async () => {
     { href: "/" },
     { href: "/desktop/" },
     { href: "/privacy/" },
+    { href: "/code-signing/" },
     { href: "/developers/" },
     ...(await allDocs()).map((d) => ({ href: hrefOf(slugOf(d)), lastmod: modified(d.filePath) })),
     ...(await pages()).map((p) => ({ href: hrefOfPage(nameOf(p)), lastmod: modified(p.filePath) })),
