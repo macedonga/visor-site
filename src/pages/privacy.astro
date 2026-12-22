@@ -1,0 +1,287 @@
+---
+import Base from "../layouts/Base.astro";
+
+const REPO = "https://github.com/macedonga/visor";
+const UPDATED = "22 December 2026";
+
+const meta = [
+  ["Sign-in", "accounts.meta.com, api.accounts.meta.com, meta.graph.meta.com, ar.graph.meta.com",
+    "Your login details go to Meta's sign-in. Visor keeps the token Meta gives back, on the phone."],
+  ["Setup", "graph.facebook-hardware.com",
+    "The glasses' identity, for the receipt that makes Visor their owner app under your account."],
+  ["Your pair", "ar-genai.graph.meta.com, Meta's file servers",
+    "The glasses' serial number, for their frame and lens colours and their picture. Their model and software, for the assistant's language packs."],
+  ["Linked accounts", "ar-genai.graph.meta.com, graph.facebook.com, i.instagram.com",
+    "When you link Facebook, Instagram or Threads in Settings, Accounts: their tokens, which Visor passes to the glasses."],
+  ["The Display's screens", "ar-genai.graph.meta.com",
+    "When the Meta Ray-Ban Display shows Meta's weather, sports or stocks: the request the Display makes, with your sign-in."],
+];
+
+const others = [
+  ["Weather", "Open-Meteo", "api.open-meteo.com, geocoding-api.open-meteo.com",
+    "When you ask for the weather: the town you name, or where you are, rounded to about a kilometre. No key and no account."],
+  ["Maps on the Display", "OpenStreetMap", "nominatim.openstreetmap.org, routing.openstreetmap.de",
+    "What you search for, and the start and end of a route."],
+  ["Place names", "Apple or Google", "",
+    "The phone's own geocoder turns a position into a place name, for a photo or for the assistant: Apple's on an iPhone, Google's on most Android phones."],
+  ["Speech recognition", "Apple or Google", "",
+    "Visor hears follow-up questions with the phone's own speech recognition. It runs on the phone when the phone has the language. Otherwise the phone sends the sound to its speech service: Apple's on an iPhone, the one set in Android, usually Google's."],
+  ["App icons", "Apple", "itunes.apple.com",
+    "The id of an app whose icon the Display asks for, looked up in the App Store."],
+  ["Other apps", "", "",
+    "When the assistant opens directions, music, a call or a text, the place, song, number or words go to the app that opens it."],
+  ["The Display's apps", "", "",
+    "When the Display's own apps reach the internet through the phone, Visor carries their requests to the addresses they name and keeps nothing of them."],
+];
+
+const permissions = [
+  ["Bluetooth", "To talk to your glasses."],
+  ["Local network", "To bring photos and videos from your glasses over Wi-Fi, and to let the computers you link connect."],
+  ["Microphone", "For follow-up questions and Live AI."],
+  ["Speech recognition", "To understand follow-ups, Live AI and what you say to the assistant."],
+  ["Contacts", "So the glasses can say who a message is from, and the assistant can call or text the people you name."],
+  ["Calendar", "So the assistant can tell you what is on your calendar."],
+  ["Location", "To note where the glasses took each photo, and so the assistant can answer questions about where you are. Always, so the place is noted with Visor closed too."],
+  ["Camera", "To read the code your computer shows when you link it."],
+  ["Photos, add only", "To save photos and videos from your glasses to Photos."],
+  ["Notifications", "For imports, the Live view and the link, and for calls and texts that wait for your tap."],
+];
+
+const section = "mx-auto w-[calc(100%-2rem)] border-t border-line py-14 sm:w-[min(69rem,calc(100%-3rem))] md:py-20";
+const h2 = "text-2xl font-semibold tracking-tight md:text-3xl";
+const p = "mt-6 max-w-2xl text-muted";
+const list = "mt-6 max-w-2xl list-disc space-y-2 pl-5 text-muted marker:text-faint";
+const a = "text-ink underline decoration-white/30 hover:decoration-white";
+const row = "border-t border-line max-sm:block max-sm:py-3";
+const th = "w-5/12 py-3.5 pr-6 text-left align-top font-medium max-sm:block max-sm:w-auto max-sm:py-0";
+const td = "py-3.5 align-top text-muted max-sm:block max-sm:pt-1.5 max-sm:pb-0";
+---
+<Base title="Privacy | Visor" description="What Visor sends, to whom and why. Visor's developer collects nothing." world="night">
+  <section class="mx-auto w-[calc(100%-2rem)] pt-20 pb-14 sm:w-[min(69rem,calc(100%-3rem))] md:pt-32 md:pb-20">
+    <h1 class="text-5xl font-semibold tracking-[-0.04em] md:text-6xl">Privacy</h1>
+    <p class="mt-6 text-faint">Updated {UPDATED}</p>
+  </section>
+
+  <section id="maker" class={section} aria-labelledby="maker-title">
+    <h2 id="maker-title" class={h2}>Who makes Visor</h2>
+    <p class={p}>
+      Visor is an independent, open-source app that runs Ray-Ban Meta, Oakley Meta and Meta Ray-Ban Display glasses
+      from an Android phone or an iPhone. Its developer publishes it as macedonga on GitHub, and{" "}
+      <a class={a} href={REPO}>its code</a> is open to read, under the AGPL-3.0.
+    </p>
+    <p class={p}>
+      Visor is not made by, affiliated with, endorsed or sponsored by Meta Platforms or EssilorLuxottica.
+    </p>
+  </section>
+
+  <section id="nothing" class={section} aria-labelledby="nothing-title">
+    <h2 id="nothing-title" class={h2}>Visor's developer collects nothing</h2>
+    <p class={p}>
+      Visor has no account with its developer, no server of its own, no analytics, no ads and no crash reports. Nothing
+      you do in Visor reaches its developer.
+    </p>
+    <p class={p}>
+      Visor talks to your glasses and to the services on this page. Each one gets what its job needs, straight from
+      your phone, and its own privacy policy covers what it receives.
+    </p>
+  </section>
+
+  <section id="meta" class={section} aria-labelledby="meta-title">
+    <h2 id="meta-title" class={h2}>Meta</h2>
+    <p class={p}>
+      Your glasses belong to a Meta account. Visor signs in to Meta to set them up, and to fetch what the glasses need
+      from Meta. Meta's Privacy Policy covers what Meta receives.
+    </p>
+    <table class="mt-8 w-full text-[15px]">
+      <tbody>
+        {meta.map(([what, hosts, line]) => (
+          <tr class={row}>
+            <th scope="row" class={th}>{what}<code class="mt-1 block text-xs font-normal break-words text-faint">{hosts}</code></th>
+            <td class={td}>{line}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class={p}>
+      Visor sends Meta none of your questions to the assistant, your photos and videos, your contacts or your messages.
+      It turns down the usage logs the glasses offer to send.
+    </p>
+  </section>
+
+  <section id="assistant" class={section} aria-labelledby="assistant-title">
+    <h2 id="assistant-title" class={h2}>The assistant's model</h2>
+    <p class={p}>
+      When you ask the assistant on your glasses something, Visor answers with the model you chose, from your own
+      account with its provider: Anthropic, OpenAI, Google, xAI, OpenRouter, Groq, or any server you name, on your
+      network or on the internet. That provider's privacy policy and terms apply, and what it keeps depends on your
+      account with it. Your key or sign-in stays on the phone.
+    </p>
+    <p class={p}>With each question, Visor sends the provider:</p>
+    <ul class={list}>
+      <li>The question's words, or its recording when the model takes sound.</li>
+      <li>The photo the glasses took for it, when the question needs one.</li>
+      <li>Your recent exchanges, and the facts you asked the assistant to remember.</li>
+      <li>The date and time, the glasses' language, and your own instructions.</li>
+      <li>
+        What a tool found for the answer: events from your calendar, where you are, the contact it calls or texts, the
+        messages you ask it to read, the weather, what is playing, or an answer from your servers.
+      </li>
+    </ul>
+    <p class={p}>
+      Live AI sends the sound from the glasses' microphones and frames from their camera to the model while it runs. To
+      write the diary, the day's exchanges go to the model once more. With ChatGPT, you sign in at OpenAI{" "}
+      (<code class="text-ink">auth.openai.com</code>), and your plan pays for the answers. If you set a voice service,
+      the answer's words go to it to be spoken.
+    </p>
+  </section>
+
+  <section id="yours" class={section} aria-labelledby="yours-title">
+    <h2 id="yours-title" class={h2}>Servers and services you add</h2>
+    <ul class={list}>
+      <li>
+        <span class="text-ink">MCP servers.</span> What the model sends their tools, and the sign-in you give them. Visor
+        also fetches a server's icon from its website.
+      </li>
+      <li>
+        <span class="text-ink">The Live.</span> While you broadcast, video and sound from the glasses go to the RTMP
+        server you enter, such as YouTube, Twitch or your own.
+      </li>
+      <li>
+        <span class="text-ink">Spotify.</span> With your own Spotify app keys, the song you ask for goes to Spotify's
+        search.
+      </li>
+      <li>
+        <span class="text-ink">Programs you let connect.</span> Each gets what you allow it, with its own token, and its
+        events at the address you give it.
+      </li>
+    </ul>
+  </section>
+
+  <section id="services" class={section} aria-labelledby="services-title">
+    <h2 id="services-title" class={h2}>Other services Visor asks for you</h2>
+    <table class="mt-8 w-full text-[15px]">
+      <tbody>
+        {others.map(([what, who, hosts, line]) => (
+          <tr class={row}>
+            <th scope="row" class={th}>
+              {what}{who && <span class="block font-normal text-muted">{who}</span>}
+              {hosts && <code class="mt-1 block text-xs font-normal break-words text-faint">{hosts}</code>}
+            </th>
+            <td class={td}>{line}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section id="updates" class={section} aria-labelledby="updates-title">
+    <h2 id="updates-title" class={h2}>The update check</h2>
+    <p class={p}>
+      Visor for Android, and the iPhone build from Visor's GitHub releases, ask GitHub{" "}
+      (<code class="text-ink">api.github.com</code>) twice a day for the newest release. GitHub sees what any website
+      sees of a visit, such as the phone's IP address. You can turn the check off in Visor's settings. Visor for your
+      computer asks the same way, every six hours.
+    </p>
+    <p class={p}>The App Store version has no update check: the App Store updates it.</p>
+  </section>
+
+  <section id="computers" class={section} aria-labelledby="computers-title">
+    <h2 id="computers-title" class={h2}>Computers you link</h2>
+    <p class={p}>
+      Visor for Windows, macOS and Linux links to the phone over your own network, after you scan the code it shows.
+      The two talk over TLS 1.3, each end pinned to the other's key. The computer gets your photos and videos, the
+      glasses' camera live, their state and settings, and the assistant's requests for the computer. None of it goes
+      through Visor's developer.
+    </p>
+    <p class={p}>To take a computer's access back, unlink it on the phone, in Settings, Computers.</p>
+  </section>
+
+  <section id="phone" class={section} aria-labelledby="phone-title">
+    <h2 id="phone-title" class={h2}>What stays on the phone</h2>
+    <ul class={list}>
+      <li>
+        Photos and videos from the glasses, each with the place it was taken. They leave the phone only when you share
+        them, save them to Photos, or a linked computer imports them.
+      </li>
+      <li>Your contacts' names and numbers, which go to the glasses so they can say who is calling or writing.</li>
+      <li>Your location, which goes to the glasses so each photo notes where it was taken.</li>
+      <li>Your notifications, which go to the glasses, and to your model only when you ask the assistant to read your messages.</li>
+      <li>The assistant's conversations, diary and memories. Recent ones go to your model with each question.</li>
+      <li>The event log, until you share it yourself.</li>
+      <li>
+        The glasses' owner key, the Meta sign-in, your API keys and server sign-ins. On an iPhone, the keys are in the
+        Keychain.
+      </li>
+      <li>Backups, saved where you choose. A backup with your keys in it is encrypted with a passphrase you choose.</li>
+    </ul>
+  </section>
+
+  <section id="permissions" class={section} aria-labelledby="permissions-title">
+    <h2 id="permissions-title" class={h2}>Permissions</h2>
+    <table class="mt-8 w-full text-[15px]">
+      <tbody>
+        {permissions.map(([name, why]) => (
+          <tr class={row}>
+            <th scope="row" class={th}>{name}</th>
+            <td class={td}>{why}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class={p}>
+      Android names some of these Nearby devices and Nearby Wi-Fi. It also asks for notification access, text
+      messages, call history, calls and companion device, each with its reason in Settings, Phone access. You can
+      change every permission in the phone's settings. Without one, the features that need it stop.
+    </p>
+  </section>
+
+  <section id="delete" class={section} aria-labelledby="delete-title">
+    <h2 id="delete-title" class={h2}>Delete everything</h2>
+    <ul class={list}>
+      <li>In Settings, Computers, unlink each computer. What a computer imported stays on it, in its own folder.</li>
+      <li>In each pair's settings, forget the glasses, and log out of Meta.</li>
+      <li>
+        Delete Visor from the phone. That removes what it keeps: captures in its own storage, conversations, memories,
+        the log and your keys. Photos and videos saved to the phone's gallery stay there. An iPhone can keep Keychain
+        items after an app is gone, so forget the glasses and log out first.
+      </li>
+      <li>Your Meta account and what Meta holds are Meta's to delete, in Meta's Accounts Center.</li>
+      <li>What your model's provider and the other services keep, delete under your account with each of them.</li>
+    </ul>
+    <p class={p}>Visor's developer holds nothing about you, so there is nothing to ask the developer to delete.</p>
+  </section>
+
+  <section id="children" class={section} aria-labelledby="children-title">
+    <h2 id="children-title" class={h2}>Children</h2>
+    <p class={p}>
+      Visor is not made for children. Meta's accounts and glasses need you to be at least 13, or older where the law
+      says so. Visor's developer collects nothing from anyone, children included.
+    </p>
+  </section>
+
+  <section id="site" class={section} aria-labelledby="site-title">
+    <h2 id="site-title" class={h2}>This website</h2>
+    <p class={p}>
+      This site sets no cookies and runs no analytics. GitHub Pages serves it and sees your IP address, as any web host
+      does.
+    </p>
+  </section>
+
+  <section id="changes" class={section} aria-labelledby="changes-title">
+    <h2 id="changes-title" class={h2}>Changes</h2>
+    <p class={p}>
+      When Visor starts to send something new, or to somewhere new, this page changes with the release that does it,
+      and its date changes too. Every earlier version is in{" "}
+      <a class={a} href="https://github.com/macedonga/visor-site/commits/main/src/pages/privacy.astro">the site's history on GitHub</a>.
+    </p>
+  </section>
+
+  <section id="contact" class={section} aria-labelledby="contact-title">
+    <h2 id="contact-title" class={h2}>Contact</h2>
+    <p class={p}>
+      For a question about this policy, open an issue at{" "}
+      <a class={a} href={`${REPO}/issues`}>github.com/macedonga/visor/issues</a>. Issues are public. For a security
+      problem, follow <a class={a} href={`${REPO}/blob/main/SECURITY.md`}>SECURITY.md</a>.
+    </p>
+  </section>
+</Base>
