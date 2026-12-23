@@ -1,4 +1,4 @@
-This page collects what is not known about the protocol. The first section lists the gaps that matter most. The rest copies the open questions of every page, 199 in all.
+This page collects what is not known about the protocol. The first section lists the gaps that matter most. The rest copies the open questions of every page, 200 in all.
 
 > [!NOTE]
 > Each page keeps its own list at its end. This page is rebuilt from those lists, so edit the page, not this one.
@@ -214,6 +214,7 @@ This page collects what is not known about the protocol. The first section lists
 - Unconfirmed: which params need a restart, and which need a reboot, for every param.
 - Unconfirmed: whether the glasses apply every value in a sent pair of tables. The next bug report shows the values they hold.
 - Unknown: which gates protect other people or follow regional rules. The flag names are the only evidence.
+- Unknown: whether newer firmware reads the conversation focus floor `cf_min_<device>_soc_version` or its string twin `cf_min_<device>_soc_version_string`. On one lager pair, with the number at 0 and the string at "-1", focus was refused as an invalid device.
 
 ### [Notifications and contacts](Notifications-and-contacts)
 
