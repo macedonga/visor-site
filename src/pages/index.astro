@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Beam from "../components/Beam.astro";
 import Phone from "../components/Phone.astro";
 import { wrap, section, h2, white, dark, link, plate, more } from "../lib/ui";
+import { APP_STORE } from "../lib/iphone";
 
 const RELEASES = "https://github.com/macedonga/visor/releases/latest";
 const REPO = "https://github.com/macedonga/visor";
@@ -133,7 +134,10 @@ SHA-256: F6:01:C7:FE:63:EF:04:E0:7F:66:8A:EC:BA:5A:2B:9C:
             <h3 class="text-xl font-semibold tracking-tight">iPhone</h3>
             <p class="mt-0.5 text-muted">iOS 17 or later</p>
           </div>
-          <a class={white} href="/iphone/">Install on iPhone</a>
+          <div class="flex flex-wrap gap-3">
+            <a class={white} href={APP_STORE}>Download on the App Store</a>
+            <a class={dark} href="/iphone/">Other ways</a>
+          </div>
         </div>
       </li>
     </ul>

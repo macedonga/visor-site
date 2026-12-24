@@ -1,11 +1,13 @@
-// Visor for iPhone's releases, read from GitHub when the site builds. Visor's release workflow publishes each as
-// ios-vX.Y.Z: the unsigned IPA, and a .ipa.json that says what AltStore checks the IPA against.
+// Visor for iPhone's releases, read from GitHub when the site builds. From 4.0.0 each of Visor's releases carries the
+// unsigned IPA, and a .ipa.json that says what AltStore checks the IPA against.
 import { SITE } from "./markdown";
 
 const RELEASES = "https://api.github.com/repos/macedonga/visor/releases";
 export const BUNDLE_ID = "com.macedonga.visor";
 /** The source's address. People add it to AltStore once, so it never moves. */
 export const SOURCE = `${SITE}/altstore.json`;
+/** Visor on the App Store, in the visitor's own country's store. */
+export const APP_STORE = "https://apps.apple.com/app/id6850585532";
 
 interface Asset { name: string; browser_download_url: string }
 interface Release { tag_name: string; draft: boolean; prerelease: boolean; published_at: string; body: string | null; assets: Asset[] }
@@ -50,11 +52,12 @@ async function load(): Promise<IphoneVersion[]> {
   }
   const versions = await Promise.all(
     releases
-      .filter((r) => r.tag_name.startsWith("ios-v") && !r.draft && !r.prerelease)
+      // The releases before 4.0.0 were the Android app's alone.
+      .filter((r) => r.assets.some((a) => a.name.endsWith(".ipa")) && !r.draft && !r.prerelease)
       .map(async (r) => {
         const ipa = r.assets.find((a) => a.name.endsWith(".ipa"));
         const built = r.assets.find((a) => a.name.endsWith(".ipa.json"));
-        if (!ipa || !built) throw new Error(`${r.tag_name} has no IPA or no .ipa.json`);
+        if (!ipa || !built) throw new Error(`${r.tag_name} has no .ipa.json next to its IPA`);
         return { ...(await json<Built>(built.browser_download_url)), date: r.published_at, notes: plain(r.body ?? ""), downloadURL: ipa.browser_download_url };
       }),
   );

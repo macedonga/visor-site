@@ -3,8 +3,8 @@ import Base from "../layouts/Base.astro";
 import Beam from "../components/Beam.astro";
 import { wrap, section, h2, white, dark, link, plate, more } from "../lib/ui";
 
-// Turn on with the first release whose installers are signed: it takes away the note under the buttons.
-const SIGNED = false;
+// Turn on with the first release whose Windows installer is signed: it takes away the note under the buttons.
+const WINDOWS_SIGNED = false;
 
 const RELEASES = "https://github.com/macedonga/visor/releases/latest";
 const REPO = "https://github.com/macedonga/visor";
@@ -65,9 +65,9 @@ const foldTitle = "w-fit cursor-pointer text-xl font-semibold tracking-tight mar
         <a class={white} href={RELEASES}>Download</a>
         <a class={dark} href={REPO}>GitHub</a>
       </div>
-      {!SIGNED && (
+      {!WINDOWS_SIGNED && (
         <p class="mt-5 max-w-md text-sm text-balance text-faint">
-          The installers are not signed yet, so Windows and macOS warn before opening Visor.
+          The Windows installer is not signed yet, so Windows warns before opening Visor.
         </p>
       )}
       <span class:list={[plate, "mt-14 md:mt-20"]}>

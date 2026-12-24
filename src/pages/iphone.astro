@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Beam from "../components/Beam.astro";
 import Phone from "../components/Phone.astro";
-import { SOURCE, iphoneVersions } from "../lib/iphone";
+import { APP_STORE, SOURCE, iphoneVersions } from "../lib/iphone";
 import { wrap, white, dark, link } from "../lib/ui";
 
 // The newest IPA, for people who sign it themselves.
@@ -16,15 +16,20 @@ const cut = SOURCE.lastIndexOf("/") + 1;
 const step = "grid grid-cols-[2rem_minmax(0,1fr)] gap-x-2 border-t border-line py-5";
 const number = "text-lg font-semibold tabular-nums";
 ---
-<Base title="Install on iPhone | Visor" description="Add Visor's source to AltStore Classic or SideStore, or download the IPA to sign it yourself." world="night">
+<Base title="Install on iPhone | Visor" description="Download Visor on the App Store, or add its source to AltStore Classic or SideStore, or download the IPA to sign it yourself." world="night">
   <section class="relative overflow-hidden pt-16 pb-20 md:pt-28 md:pb-32">
     <Beam at="right" />
     <div class:list={[wrap, "relative grid items-start gap-x-16 gap-y-16 md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_20rem]"]}>
       <div>
         <h1 class="text-5xl leading-none font-semibold tracking-[-0.045em] md:text-7xl">Install on iPhone</h1>
-        <p class="mt-5 text-lg text-muted md:text-xl">iOS 17 or later, and a computer for the store.</p>
+        <p class="mt-5 text-lg text-muted md:text-xl">iOS 17 or later.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class={white} href={APP_STORE}>Download on the App Store</a>
+        </div>
 
-        <ol class="mt-12 max-w-xl border-b border-line">
+        <h2 class="mt-16 text-2xl font-semibold tracking-tight">Or sign it yourself</h2>
+        <p class="mt-2 text-muted">With AltStore Classic or SideStore, and a computer.</p>
+        <ol class="mt-8 max-w-xl border-b border-line">
           <li class={step}>
             <span class={number}>1</span>
             <p>
