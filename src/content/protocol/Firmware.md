@@ -30,6 +30,7 @@ Part 3 ends in `14`. In Android's fingerprint format this is the Android release
 | `70523680060800100` | The build string on svc100 on Ray-Ban Meta Gen 2 | An earlier build |
 | `72387580077200100` | The build string on Ray-Ban Meta Gen 2 after an update | Installed by an automatic update that started from `70523680060800100` |
 | `72387580112400100` | The update query for Ray-Ban Meta Gen 2, build name `129.2` | Adds Meta's Muse assistant. Custom wake words need the setting `hatch_enabled`. See [Assistant-protocol](Assistant-protocol) |
+| `75528080071300100` | The update query for Ray-Ban Meta Gen 2, build name `131.0` | Gives Hey Meta to Muse's own app while Muse is on. See [Assistant-protocol](Assistant-protocol#custom-wake-words-and-muse) |
 | `13440460044101290` | The build string on Ray-Ban Meta Optics (`zebra`) | A separate line for that model |
 | `69951180085500080` | The build string on Meta Ray-Ban Display, build name `129` | Device type `ota.greatwhite.user` |
 | `1054928927` | The Neural Band | Device type `ota.ceres.user` |

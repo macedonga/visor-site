@@ -31,7 +31,7 @@ This page defines the terms these pages use. Each term has one meaning on every 
 | COMMAND frame | A two-byte cleartext control frame, such as stream 0 LOST. |
 | block count | Byte 9 of a DATA frame: the number of 16-byte ciphertext blocks, minus one. |
 | pad | The modified PKCS#7 tail on AirShield plaintext. Each pad byte is the pad length plus `0xC0`. |
-| parameters | The encryption parameter bits each side offers in link setup. Glasses offer 31, the band 27. See [Link-setup-and-AirShield](Link-setup-and-AirShield#parameters). |
+| parameters | The encryption parameter bits each side offers in link setup. Glasses offer 31, or 5 on firmware from 2024, and the band 27. See [Link-setup-and-AirShield](Link-setup-and-AirShield#parameters). |
 | Multikey | Parameter bit 0x04: separate AES and HMAC keys for a direction. |
 | quirks, QCS7 | The quirks mode in link setup. QCS7 (1) changes the HKDF info and the MAC word. See [Link-setup-and-AirShield](Link-setup-and-AirShield#quirks). |
 | MAC word | The 4 bytes ahead of the sequence in every frame MAC: `02 02 00 q`, with `q` the quirks mode. |

@@ -231,6 +231,7 @@ Each row gives the key, its svc31 field, its kind, its wire type, its namespace 
 | `handwriting_enabled` | 164 | bool | varint | individual_device_settings | no |
 | `has_unmigrated_threads` | none | bool | none | individual_device_settings | no |
 | `hatch_enabled` | 193 | bool | varint | individual_device_settings | yes |
+| `hatchling_enabled` | none | bool | none | individual_device_settings | no |
 | `he_enabled` | 44 | bool | varint | individual_device_settings | yes |
 | `head_nod_controls_enabled` | 255 | bool | varint | none, no firmware schema | no |
 | `hearing_boost_expiration_time` | 114 | int | varint | individual_device_settings | yes |

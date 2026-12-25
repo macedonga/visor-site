@@ -255,6 +255,14 @@ Firmware `72387580112400100` adds Meta's Muse assistant, also named Hatch. While
 
 With `hatch_enabled` true, the glasses ask the server to voice each notification they read out. They start an interaction (field 5 is 10) and send ev15 TtsRequest: 1 text, 2 an id, 4 the voice, 5 the speed, 8 `hatch_async`. With no answer, they read the notification out late, and the interaction completes with status 12 about 23 s after it started. Seen in one log of firmware `74410780093900100`. Visor does not answer ev15.
 
+Firmware `75528080071300100` has a separate app for Muse, named Hatchling. Hey Meta, the touch gesture and custom wake words go to it when all three of these are on:
+
+- the setting `hatch_enabled`, off by default
+- the setting `hatchling_enabled`, on by default
+- the MobileConfig parameter `wearables_project_hatchling.enabled`
+
+Hatchling opens svc55080 for control and svc55081 for audio, and svc15 gets nothing for the question. With `hatchling_enabled` false, the question goes to svc15 as before, and custom wake words still have the `hatch_enabled` they need. Visor turns `hatchling_enabled` off while it is the assistant and Muse is on. This comes from the firmware's code and is not yet confirmed on glasses.
+
 ev57 field 59, `wakewordInfo`, says which phrase woke the glasses: 1 beginSampleIdx, 2 endSampleIdx, 3 confidence, 4 text. Visor sends a question whose field 4 is the wearer's own phrase, not Hey Meta, to a second model.
 
 Unconfirmed: the field is from the Display's schema. Whether the glasses fill it, and with what text for Hey Meta, is not yet seen in a capture.

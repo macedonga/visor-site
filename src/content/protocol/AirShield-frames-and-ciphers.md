@@ -2,7 +2,7 @@ AirShield seals every DataX message after link setup. This page covers the frame
 
 ## The frame header byte
 
-Every frame after the handshake starts with one byte. The top two bits give the frame type and the low six bits give the stream id.
+Every frame after the handshake starts with one byte, except on [firmware from 2024](#frames-on-firmware-from-2024). The top two bits give the frame type and the low six bits give the stream id.
 
 | Bits | Byte range | Type | Body |
 |---|---|---|---|
@@ -53,6 +53,12 @@ The tag covers a MAC word, the sequence, the block count and the ciphertext. The
 The MAC word comes from link setup. Its first two bytes are 2 and 2 on every link seen, with parameter bit 0x08 agreed. Its last byte is the quirks mode: `02 02 00 00` normally and `02 02 00 01` with the QCS7 quirk. A word of four zero bytes is left out of the MAC input. See [Link-setup-and-AirShield](Link-setup-and-AirShield#quirks).
 
 The HMAC key is the direction's HMAC key, or its AES key without Multikey. The tag is the first 8 bytes of the output. For sequence 0x00001234 the first 8 bytes of the input are `02 02 00 00 34 12 00 00`, or `02 02 00 01 34 12 00 00` with QCS7.
+
+### Frames on firmware from 2024
+
+Glasses that offer parameters 5 use a DATA frame with no header byte. The tag is at offset 0, the block count at offset 8 and the ciphertext at offset 9, so the SDU length is 9 + 16 x n. The first byte is part of the tag and can have any value, bit 7 included. There are no COMMAND frames or sub-streams to tell apart.
+
+The MAC input starts at the sequence, with no MAC word. See [Link-setup-and-AirShield](Link-setup-and-AirShield#firmware-from-2024).
 
 ## DATA and COMMAND frames
 

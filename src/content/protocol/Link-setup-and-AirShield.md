@@ -56,7 +56,7 @@ The messages use protobuf field numbers. Varints use wire type 0, and length-del
 | 6 | varint | omitted | Quirks, omitted when zero, see [Quirks](#quirks) |
 | 7 | varint | 16 | AirShield version, see open questions |
 
-In the glasses' RequestEncryption, field 5 holds one key hint and field 7 is 17. The glasses send the same public key in both of their messages.
+In the glasses' RequestEncryption, field 5 holds one key hint and field 7 is 17. Firmware from 2024 leaves out fields 5, 6 and 7. See [Firmware from 2024](#firmware-from-2024). The glasses send the same public key in both of their messages.
 
 ### EnableEncryption (message type 2, channel 0x0001)
 
@@ -160,14 +160,38 @@ RequestEncryption field 4 and EnableEncryption field 5 hold a bit set of encrypt
 |---|---|
 | Glasses | 31 |
 | Neural Band, Ray-Ban Meta Burbank Audio | 27 |
+| Glasses on firmware from 2024, such as `52320470040500100` | 5 |
 
 | Bit | Name | Effect |
 |---|---|---|
 | 0x04 | Multikey | A separate HMAC key from the `hmac_derive` salt. Without it, one HKDF key is both the AES key and the HMAC key |
 | 0x08 | | Sets the first two bytes of the MAC word. See [AirShield-frames-and-ciphers](AirShield-frames-and-ciphers#the-mac-input) |
-| 0x01, 0x02, 0x10 | | Set by every peer seen. With them off the key schedule changes, and this page does not cover that case |
+| 0x02 | HkdfDirectSharedSecret | The key schedule takes `S` itself. Without it, it takes the SHA-256 of `S`. See [Firmware from 2024](#firmware-from-2024) |
+| 0x01, 0x10 | | 0x01 is set by every peer seen. 0x10 is off on firmware from 2024 |
 
 A phone that keeps two keys against a peer that offers 27 fails at the first frame with a MAC error.
+
+## Firmware from 2024
+
+Glasses on this firmware offer parameters 5 and send no AirShield version. They finish the handshake with a phone that announces 31 and version 16, and then stay silent. The phone must announce 5 and leave out field 7. About 1 s after such a handshake, the glasses send their first sealed frames.
+
+The keys use the hash of the shared secret, which also goes into both salts:
+
+```
+ikm       = SHA-256(S)
+salt_aes  = SHA-256(ikm || nonce || seed)
+salt_hmac = SHA-256(seed || nonce || "hmac_derive" || ikm)
+aes_key   = HKDF(ikm, salt_aes,  "AirShield")
+hmac_key  = HKDF(ikm, salt_hmac, "AirShield")
+```
+
+The frames differ too: no header byte and no MAC word. See [AirShield-frames-and-ciphers](AirShield-frames-and-ciphers#frames-on-firmware-from-2024). The nonces, seeds, IVs, sequences, padding and cipher are the same.
+
+A phone learns the parameters only from the handshake. Visor announces 31 first, closes the link when the glasses offer 5 with no version, and connects again in the old format.
+
+On this firmware, svc100 answers 0xC001 and svc18 lists every asset with a size of 0. The Airship offer has the real size.
+
+Visor's implementation agrees with a separate one in both directions. It is not yet confirmed on glasses.
 
 ## Quirks
 
@@ -271,6 +295,7 @@ Times count from the first handshake message.
 |---|---|---|
 | The glasses send no handshake reply, or stop answering | The phone ends the attempt | The phone's two messages, then nothing |
 | Peer key or IV has the wrong length | The phone ends the attempt | The glasses' two messages, then the phone closes the link |
+| Parameters 31 announced to firmware from 2024 | The phone connects again and announces 5 | The handshake completes, then nothing from the glasses |
 | Parameters or quirks not followed | The phone ends the attempt | The handshake completes, then the first sealed frame fails its MAC check |
 | Trust verdict incomplete | The phone goes on to the ready phase | The glasses decide. Services answer `service_not_found` |
 | The glasses send no EndLinkSetup after the phone's | The phone ends the attempt | The phone's EndLinkSetup, then silence |

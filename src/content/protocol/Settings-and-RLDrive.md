@@ -110,6 +110,7 @@ A read returns only the keys somebody has set. For every other key, the glasses 
 | Setting | Effect |
 |---|---|
 | `cloud_ai_understanding_enabled`, `camera_use_enabled` | Both must be true, or the glasses refuse every question about the view. Meta's "Camera use" switch is the first one |
+| `hatchling_enabled` | Gives Hey Meta to Muse's own app on firmware `75528080071300100` while `hatch_enabled` is true. It has no svc31 field. See [Assistant-protocol](Assistant-protocol#custom-wake-words-and-muse) |
 | `hatch_enabled` | Must be true for a custom wake word on firmware `72387580112400100` while Meta AI is the assistant. See [Assistant-protocol](Assistant-protocol#custom-wake-words-and-muse) |
 | `capture_aspect_ratio` | 1 marks captures as landscape. The glasses keep the portrait frame, and the phone crops. Applies live |
 | `current_media_provider` | The package of the media app that is playing. See [Notifications-and-contacts](Notifications-and-contacts#the-media-provider-setting) |
