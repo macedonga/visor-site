@@ -338,7 +338,7 @@ A pause also ends the stream. The same session id comes again when the note goes
 The glasses offer voice notes only with `voice_notes_eap_enabled` or `assistant_on_sn.voice_memos_enabled` on, and with `wear_detection_enabled` on. While `voice_memo.enable_consents` is on, they also need `live_notes_user_consented`.
 
 > [!NOTE]
-> This section comes from the firmware's code and is not yet confirmed on glasses.
+> This section comes from the firmware's code. A Ray-Ban Meta Gen 2 with `voice_notes_eap_enabled` on sends the start request (type 4), then asks the wearer to agree in the Meta AI app. No note has been recorded on glasses yet.
 
 ## Attention states
 
@@ -376,5 +376,5 @@ Reference code: [Assistant.kt](https://github.com/macedonga/visor/blob/main/core
 - Whether the glasses take a VARM that holds only the start of the answer.
 - Whether the glasses play an answer to ev15, and which of its fields they fill.
 - Whether the timer list on svc15 has the glasses ring a timer the phone keeps.
-- Whether any glasses open svc201, and which encoding their voice notes use.
+- What the glasses expect after the start request on svc201, and which encoding their voice notes use.
 - Which firmware sends an early ev57 while the microphone is open, and whether it depends on the phone's OS.

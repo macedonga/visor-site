@@ -254,7 +254,7 @@ This page collects what is not known about the protocol. The first section lists
 - Whether the glasses take a VARM that holds only the start of the answer.
 - Whether the glasses play an answer to ev15, and which of its fields they fill.
 - Whether the timer list on svc15 has the glasses ring a timer the phone keeps.
-- Whether any glasses open svc201, and which encoding their voice notes use.
+- What the glasses expect after the start request on svc201, and which encoding their voice notes use.
 - Which firmware sends an early ev57 while the microphone is open, and whether it depends on the phone's OS.
 
 ### [Assistant events](Assistant-events)
