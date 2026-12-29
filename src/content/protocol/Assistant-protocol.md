@@ -57,7 +57,7 @@ The phone reads svc15 messages on the link's reader at all times, whether or not
 - An inner type 1010 carries a NetEvent. For ev289 the phone confirms the interaction with ev71, once per interaction id. The glasses wait for that confirmation before they hand over a transcript.
 - ev339 (interaction state) is echoed as ev333 with the same integer fields, sorted by field number.
 - ev57 starts an answer. See the next section.
-- An inner type 1023 (START_INTERACTION) names a use case in field 5. Use case 0 is a plain turn, 3 is Live AI, 7 is a session turn and 10 is a notification the glasses read out. Field 3 is how the turn started, as in ev57 field 11.
+- An inner type 1023 (START_INTERACTION) names a use case in field 5. Use case 0 is a plain turn, 3 is Live AI, 7 is a session turn and 10 is a notification the glasses read out. Field 3 is how the turn started, as in ev57 field 11. In a session turn, field 1 is the id of the session and field 18.40 is the id of its first turn. The microphone stream carries the session id. The ev57 and the answer carry the id of the turn.
 - An inner type 1002 or 1003 is a piece of a long message. See [Long messages](#long-messages).
 - The glasses' type 5002 names the stream id they allocated for an interaction (field 1), with the interaction id in field 2. The phone keeps one id per interaction and falls back to the latest one.
 - Type 5003, or a type 0 message with no tag, on s0 is microphone audio from the glasses. Type 6000 on s0 ends it.
