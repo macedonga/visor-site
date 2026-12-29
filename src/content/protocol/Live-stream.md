@@ -210,7 +210,9 @@ Some reasons say that a new start would fail again, or that the wearer wanted th
 | 8 | The glasses are off the face. Live AI starts again for this |
 | 9 | The temples are closed |
 
-Unconfirmed: which reason each real stop carries.
+When the wearer ends Live AI from the glasses, an Oakley Meta HSTN sends reason 1 and, about a second later, reason 23. The end of the session follows on svc15 some seconds after that. A camera started in between collides with the closing session, and the next "Hey Meta" can fail. After reason 23 in Live AI, Visor waits up to 15 seconds for that end. It starts the camera again only if the session goes on, and it sends no STOP to a stream that is already closed.
+
+Unconfirmed: which reason each other real stop carries.
 
 ## Glasses controls during a stream
 
