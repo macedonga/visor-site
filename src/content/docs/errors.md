@@ -17,7 +17,7 @@ try {
 | `unknown_method` | Visor does not know the method or topic. | Check the name. From the library this cannot happen: it raises `visor_too_old` first. |
 | `invalid_params` | The params do not fit the method. | Fix the call. |
 | `unsupported` | These glasses cannot do it: the prompter without a display, the band without a band. | Check `GlassesStatus.display`, or `BandStatus.paired`, before offering the feature. |
-| `not_connected` | The glasses, or the band, are not connected and did not connect in time. | Tell the person to put the glasses on, or take them out of the case. |
+| `not_connected` | The glasses, or the band, are not connected and did not connect in time, or [Visor is off](connection.md#when-visor-is-off). | Tell the person to put the glasses on, take them out of the case, or turn Visor on. |
 | `busy` | Something else holds what this needs, for example a video is recording. | Try again later. |
 | `refused` | The glasses or the band turned the request down. | Usually nothing; see the message. |
 | `timeout` | The glasses did not answer in time. | Try again; if it keeps happening, the glasses may need a restart. |

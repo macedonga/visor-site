@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 
 const REPO = "https://github.com/macedonga/visor";
-const UPDATED = "22 December 2026";
+const UPDATED = "29 December 2026";
 
 const meta = [
   ["Sign-in", "accounts.meta.com, api.accounts.meta.com, meta.graph.meta.com, ar.graph.meta.com",
@@ -40,11 +40,11 @@ const permissions = [
   ["Microphone", "For follow-up questions and Live AI."],
   ["Speech recognition", "To understand follow-ups, Live AI and what you say to the assistant."],
   ["Contacts", "So the glasses can say who a message is from, and the assistant can call or text the people you name."],
-  ["Calendar", "So the assistant can tell you what is on your calendar."],
+  ["Calendar", "So the assistant can tell you what is on your calendar and add the events you ask for."],
   ["Location", "To note where the glasses took each photo, and so the assistant can answer questions about where you are. Always, so the place is noted with Visor closed too."],
   ["Camera", "To read the code your computer shows when you link it."],
   ["Photos, add only", "To save photos and videos from your glasses to Photos."],
-  ["Notifications", "For imports, the Live view and the link, and for calls and texts that wait for your tap."],
+  ["Notifications", "For reminders, imports, the Live view and the link, for how a slow tool ended, and for calls, texts and apps that wait for your tap."],
 ];
 
 const section = "mx-auto w-[calc(100%-2rem)] border-t border-line py-14 sm:w-[min(69rem,calc(100%-3rem))] md:py-20";
@@ -103,7 +103,8 @@ const td = "py-3.5 align-top text-muted max-sm:block max-sm:pt-1.5 max-sm:pb-0";
       </tbody>
     </table>
     <p class={p}>
-      Visor sends Meta none of your questions to the assistant, your photos and videos, your contacts or your messages.
+      Unless Muse is your assistant, Visor sends Meta none of your questions to the assistant, your photos and videos,
+      your contacts or your messages.
       It turns down the usage logs the glasses offer to send.
     </p>
   </section>
@@ -119,19 +120,39 @@ const td = "py-3.5 align-top text-muted max-sm:block max-sm:pt-1.5 max-sm:pb-0";
     <p class={p}>With each question, Visor sends the provider:</p>
     <ul class={list}>
       <li>The question's words, or its recording when the model takes sound.</li>
-      <li>The photo the glasses took for it, when the question needs one.</li>
+      <li>
+        The photo the glasses took for it, when the question needs one. A follow-up in the next ten minutes can send it
+        again.
+      </li>
       <li>Your recent exchanges, and the facts you asked the assistant to remember.</li>
       <li>The date and time, the glasses' language, and your own instructions.</li>
       <li>
-        What a tool found for the answer: events from your calendar, where you are, the contact it calls or texts, the
-        messages you ask it to read, the weather, what is playing, or an answer from your servers.
+        What a tool found for the answer: events from your calendar, your reminders, where you are, the contact it calls
+        or texts, your recent calls, the weather, what is playing, the state of your phone, or an answer from your
+        servers, with its pictures.
+      </li>
+      <li>
+        On Android, the messages and notifications you ask it to read. These are the ones that wait on the phone, but not
+        those of Visor or of apps you muted for the glasses. With access to text messages, they can also be the last texts
+        of a person you name, or your newest ones when no message waits.
       </li>
     </ul>
     <p class={p}>
+      In Settings, Phone access, you choose what the assistant can use: contacts, calendar and location, and on Android
+      also call history, and messages and notifications. The assistant cannot look at what you turn off.
+    </p>
+    <p class={p}>
+      When a tool takes longer than the answer can wait, it goes on for up to ten minutes. What it gives back then goes to
+      the model once more, for a notification of one sentence, which shows on the phone, its lock screen included, and on the glasses.
+    </p>
+    <p class={p}>
       Live AI sends the sound from the glasses' microphones and frames from their camera to the model while it runs. To
-      write the diary, the day's exchanges go to the model once more. With ChatGPT, you sign in at OpenAI{" "}
-      (<code class="text-ink">auth.openai.com</code>), and your plan pays for the answers. If you set a voice service,
-      the answer's words go to it to be spoken.
+      write the diary, the day's exchanges go to the model once more. A voice note you record on the glasses goes to it
+      for a title and a summary: its words, and its recording when the model takes sound. With ChatGPT, you sign in at OpenAI{" "}
+      (<code class="text-ink">auth.openai.com</code>), and your plan pays for the answers. With Muse, your
+      Meta login opens your own Muse at Meta, and the questions go there. If you set a voice service,
+      the answer's words go to it to be spoken. A notification that Visor reads out for the glasses is spoken by the
+      phone's own voice, not by that service.
     </p>
   </section>
 
@@ -143,12 +164,24 @@ const td = "py-3.5 align-top text-muted max-sm:block max-sm:pt-1.5 max-sm:pb-0";
         also fetches a server's icon from its website.
       </li>
       <li>
+        <span class="text-ink">Your agents.</span> A question that names one, or every question if you choose so, goes to
+        it with its photo: to the server you name, to Manus, or to ChatGPT for a dot. Visor keeps the sign-in on the phone.
+      </li>
+      <li>
+        <span class="text-ink">A model on the phone.</span> Its download comes from Hugging Face. What you ask it stays on
+        the phone.
+      </li>
+      <li>
         <span class="text-ink">The Live.</span> While you broadcast, video and sound from the glasses go to the RTMP
         server you enter, such as YouTube, Twitch or your own.
       </li>
       <li>
         <span class="text-ink">Spotify.</span> With your own Spotify app keys, the song you ask for goes to Spotify's
         search.
+      </li>
+      <li>
+        <span class="text-ink">YouTube Music.</span> With your own YouTube API key, the song you ask for goes to
+        YouTube's search.
       </li>
       <li>
         <span class="text-ink">Programs you let connect.</span> Each gets what you allow it, with its own token, and its
@@ -205,9 +238,18 @@ const td = "py-3.5 align-top text-muted max-sm:block max-sm:pt-1.5 max-sm:pb-0";
       </li>
       <li>Your contacts' names and numbers, which go to the glasses so they can say who is calling or writing.</li>
       <li>Your location, which goes to the glasses so each photo notes where it was taken.</li>
-      <li>Your notifications, which go to the glasses, and to your model only when you ask the assistant to read your messages.</li>
+      <li>
+        Your notifications, which go to the glasses, and to your model only when you ask the assistant about your messages
+        or notifications.
+      </li>
       <li>The assistant's conversations, diary and memories. Recent ones go to your model with each question.</li>
-      <li>The event log, until you share it yourself.</li>
+      <li>Your voice notes, with their recordings, until you delete them.</li>
+      <li>Your reminders. One that rang and does not repeat goes away after a day.</li>
+      <li>
+        The event log, until you share it yourself. After a restart it still has its newest lines about the link, the setup,
+        imports and the Live, with names such as the glasses' serial number and addresses. Its lines about the
+        assistant, such as whom it called, go when Visor closes.
+      </li>
       <li>
         The glasses' owner key, the Meta sign-in, your API keys and server sign-ins. On an iPhone, the keys are in the
         Keychain.
@@ -230,8 +272,8 @@ const td = "py-3.5 align-top text-muted max-sm:block max-sm:pt-1.5 max-sm:pb-0";
     </table>
     <p class={p}>
       Android names some of these Nearby devices and Nearby Wi-Fi. It also asks for notification access, text
-      messages, call history, calls and companion device, each with its reason in Settings, Phone access. You can
-      change every permission in the phone's settings. Without one, the features that need it stop.
+      messages, call history, calls and companion device, each with its reason in Settings, Phone access. For
+      reminders that ring on time, it asks for exact alarms. You can change every permission in the phone's settings. Without one, the features that need it stop.
     </p>
   </section>
 
@@ -242,7 +284,7 @@ const td = "py-3.5 align-top text-muted max-sm:block max-sm:pt-1.5 max-sm:pb-0";
       <li>In each pair's settings, forget the glasses, and log out of Meta.</li>
       <li>
         Delete Visor from the phone. That removes what it keeps: captures in its own storage, conversations, memories,
-        the log and your keys. Photos and videos saved to the phone's gallery stay there. An iPhone can keep Keychain
+        reminders, the log and your keys. Photos and videos saved to the phone's gallery stay there. An iPhone can keep Keychain
         items after an app is gone, so forget the glasses and log out first.
       </li>
       <li>Your Meta account and what Meta holds are Meta's to delete, in Meta's Accounts Center.</li>

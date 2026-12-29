@@ -94,6 +94,8 @@ The glasses' values come only in a bug report. The phone asks on svc7006 (`weara
 
 The params map and its names come in one of two layouts, both in the same format. Earlier firmware has `mobileconfig/maps/current/merged_params_map_v4_u0.txt` and `mobileconfig/maps/current/merged_params_names_v4_u0.txt`. AirShield 16 has them flat: `mobileconfig/params_map_v4_u0.txt` and `mobileconfig/params_names_v4_u0.txt`.
 
+A report can be older than the phone's last write, and its values then miss that write. `mobileconfig/current_timestamp.txt`, in a full report under `dumpstate/FS/data/misc/mobileconfig/`, holds the time stamp of the last table the glasses took, in their local time. Where the file is there, compare it with the time the write began, and keep the written values when the report is older.
+
 ## Params worth knowing
 
 Most params apply at once. A few make the glasses' assistant restart, such as changes to the voice ids. Glasses set up without Meta's app never get Meta's values and run on the firmware defaults, which can differ from what Meta serves.
@@ -107,6 +109,7 @@ Most params apply at once. A few make the glasses' assistant restart, such as ch
 | `wearables_ai_phone_call.session_centric_air_infra` | true on some pairs | Sends English turns down the session path. See [Assistant-voice-and-languages](Assistant-voice-and-languages) |
 | `quickclips_on_xn.enabled` | from Meta | Live photos. Without it photos come without a clip |
 | `metaai_mmai_live_enabled`, `enable_mmai_live_session`, `wearables_language_tutor.enabled` | false | Live AI |
+| `wearables_hatch.live_ai_enabled_when_hatch_is_selected` | not known | By its name, allows Live AI while `hatch_enabled` is on. Visor turns it on while it is the assistant and Muse is on. The effect is not yet confirmed on glasses |
 | `hearing_on_sn.cf_enabled` | false | Conversation focus access |
 | `hearing_on_sn.cf_geogate_allowed`, `hearing_on_sn.cf_eap_enabled` | true, false | The region check and early access for conversation focus. On one lager pair the region refusal went away with both true |
 | `hearing_on_sn.cf_min_<device>_soc_version` and the `min_*_soc_version` strings | -1 | The lowest build that runs conversation focus, per model. -1 means unsupported. Newer firmware also has a string twin, `cf_min_<device>_soc_version_string`, at "-1" |
@@ -121,5 +124,6 @@ After a reset, photos came without a clip (capture kind 3073) while `quick_clips
 
 - Unconfirmed: which params need a restart, and which need a reboot, for every param.
 - Unconfirmed: whether the glasses apply every value in a sent pair of tables. The next bug report shows the values they hold.
+- Unconfirmed: whether a lite report has `current_timestamp.txt`, and whether every firmware writes it.
 - Unknown: which gates protect other people or follow regional rules. The flag names are the only evidence.
 - Unknown: whether newer firmware reads the conversation focus floor `cf_min_<device>_soc_version` or its string twin `cf_min_<device>_soc_version_string`. On one lager pair, with the number at 0 and the string at "-1", focus was refused as an invalid device.

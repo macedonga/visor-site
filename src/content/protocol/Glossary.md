@@ -105,7 +105,7 @@ This page defines the terms these pages use. Each term has one meaning on every 
 | ev65 | The glasses' own OCR of a question photo. |
 | segmented message | A svc15 message sent in pieces: a 1002 header and 1003 buffers. |
 | simplified forwarding | The MobileConfig flag the glasses report in ev57 field 30. It decides the order of the answer messages. |
-| use case | Field 5 of START_INTERACTION: 3 is Live AI, 7 is a session turn. |
+| use case | Field 5 of START_INTERACTION: 0 is a plain turn, 3 is Live AI, 7 is a session turn, 10 is a notification read out. |
 | session path | The path set by the flag `session_centric_air_infra`, where the glasses do not speak text from the phone. |
 | attention state | The glasses' assistant state in svc28 field 31: IDLE, WAKE, LISTENING, PROCESSING, RESPONDING. |
 | follow-up | A question after an answer. The glasses either open a new turn themselves, or send it as s0 audio with no ev57. See [Assistant-follow-ups-and-photos](Assistant-follow-ups-and-photos). |

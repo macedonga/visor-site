@@ -19,7 +19,7 @@ Each row has one status:
 
 ## Services with known messages
 
-53 services have a page, or are known to be in use.
+57 services have a page, or are known to be in use.
 
 | Id | Hex | Name | Status | Page |
 |---|---|---|---|---|
@@ -54,6 +54,7 @@ Each row has one status:
 | 102 | `0x0066` | `embconn_link_mgr_manifest` | documented | [Neural-Band](Neural-Band#the-bands-manifest) |
 | 150 | `0x0096` | `conn_device_lease` | documented | [Neural-Band](Neural-Band) |
 | 151 | `0x0097` | `cam_control` | documented | [Neural-Band](Neural-Band#pairing-at-airshield-0x11) |
+| 201 | `0x00c9` | `smartglasses_voicenotes` | documented | [Assistant-protocol](Assistant-protocol#voice-notes) |
 | 1023 | `0x03ff` | `nabu` | seen | [Notifications-and-contacts](Notifications-and-contacts#service-1023) |
 | 1027 | `0x0403` | `miranda` | documented | [Motion-sensors](Motion-sensors): motion and speech |
 | 2000 | `0x07d0` | `media_capture_state` | documented | [Device-state-and-build-info](Device-state-and-build-info) |
@@ -69,6 +70,7 @@ Each row has one status:
 | 11020 | `0x2b0c` | `maps_support` | documented | [Display-maps-and-location](Display-maps-and-location) |
 | 23471 | `0x5baf` | `metalift_playground` (new) | absent on the Display | [Meta-Ray-Ban-Display](Meta-Ray-Ban-Display) |
 | 23472 | `0x5bb0` | `workout_metrics_relay` (new) | absent on the Display | [Meta-Ray-Ban-Display](Meta-Ray-Ban-Display) |
+| 31337 | `0x7a69` | `hearing` | documented | [Device-state-and-build-info](Device-state-and-build-info#svc31337-hearing) |
 | 41102 | `0xa08e` | `locationservice` | documented | [Display-maps-and-location](Display-maps-and-location) |
 | 41107 | `0xa093` | `lease_service` | documented | [Display-internet](Display-internet) |
 | 41108 | `0xa094` | `internet_switch` | documented | [Display-internet](Display-internet) |
@@ -76,14 +78,15 @@ Each row has one status:
 | 41111 | `0xa097` | `internet_proxy_remote` | documented | [Display-internet](Display-internet) |
 | 51350 | `0xc896` | `media_streaming_control` | documented | [Live-stream](Live-stream) |
 | 52822 | `0xce56` | `wireless_input_service` | documented | [Neural-Band](Neural-Band) |
+| 53210 | `0xcfda` | `tar` | documented | [Assistant-protocol](Assistant-protocol#timers-and-alarms) |
 | 55072 | `0xd720` | `smartglasses_place_search` | documented | [Display-maps-and-location](Display-maps-and-location) |
 
 ## Every other id
 
-The firmware tables name 271 more services. Nothing more is known about them.
+The firmware tables name 267 more services. Nothing more is known about them.
 
 <details>
-<summary>Show the 272 names</summary>
+<summary>Show the 267 names</summary>
 
 | Id | Hex | Name |
 |---|---|---|
@@ -154,7 +157,6 @@ The firmware tables name 271 more services. Nothing more is known about them.
 | 103 | `0x0067` | `experience_state` |
 | 104 | `0x0068` | `wearables_whatsapp_file_transfer` (new) |
 | 200 | `0x00c8` | `runtime_ipc_transport` |
-| 201 | `0x00c9` | `smartglasses_voicenotes` |
 | 202 | `0x00ca` | `waffle_slam` (new) |
 | 416 | `0x01a0` | `mmai_visual_context` (new) |
 | 437 | `0x01b5` | `sg_telemetry_logger` |
@@ -296,7 +298,6 @@ The firmware tables name 271 more services. Nothing more is known about them.
 | 24739 | `0x60a3` | `csf_mode` |
 | 25565 | `0x63dd` | `axion` |
 | 27313 | `0x6ab1` | `mcu_telemetry` |
-| 31337 | `0x7a69` | `hearing` |
 | 32766 | `0x7ffe` | `mwa_sim_photo_capture` |
 | 32767 | `0x7fff` | `mwa_sim_ping` |
 | 32768 | `0x8000` | `mwa_sim_echo` |
@@ -340,7 +341,6 @@ The firmware tables name 271 more services. Nothing more is known about them.
 | 52003 | `0xcb23` | `cloud_browser_audio_streaming` (new) |
 | 52753 | `0xce11` | `ctms` (new) |
 | 52823 | `0xce57` | `uniband` (new) |
-| 53210 | `0xcfda` | `tar` |
 | 55071 | `0xd71f` | `smartglasses_ai_agent` |
 | 55073 | `0xd721` | `smartglasses_capture` |
 | 55074 | `0xd722` | `smartglass_browser`: web apps, cookies and Bluetooth scans, see [Display-web-apps](Display-web-apps) |

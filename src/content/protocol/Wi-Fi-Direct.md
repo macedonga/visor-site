@@ -157,6 +157,10 @@ Going back to Bluetooth:
 2. The phone stops the TCP session and removes the group, or leaves the glasses' network.
 3. The phone resumes the Bluetooth session.
 
+### A VPN on an Android phone
+
+A VPN on the phone can take the traffic to the glasses into its tunnel, and the TCP connection then never opens. A socket bound to the phone's own address on the group can pass it. Visor tries a plain socket and a bound one by turns. A VPN can block both. The person must then leave Visor out of the VPN, or turn it off.
+
 ## Switching links without a reset
 
 A session can run on two links at once and move its traffic from one to the other: Bluetooth to Wi-Fi and back. Every DataX channel and every stream stays open, so a motion stream or a download carries on across the move. This is how Meta's app moves to Wi-Fi for a lease.
@@ -237,7 +241,7 @@ On 5 GHz the video stream stops every time. The fault is in the glasses' Wi-Fi f
 
 ## Rejoining a new group
 
-A new group from the phone keeps the same SSID and the phone's BSSID. The glasses then retry the channel they remember for that network, while the new group may sit on another one. Their join fails ("num_bss 0") for 22 to 35 s, until a full scan finds the group. JoinAccessPoint has no frequency field, so the phone keeps each new group on the frequency of the last one. JoinWifiDirectGroup does have one, field 7.
+A new group from the phone keeps the same SSID and the phone's BSSID. The glasses then retry the channel they remember for that network, while the new group may sit on another one. Their join fails ("num_bss 0") for 22 to 35 s, until a full scan finds the group. JoinAccessPoint has no frequency field, so the phone keeps each new group on the frequency of the last one the glasses joined. JoinWifiDirectGroup does have one, field 7.
 
 > [!TIP]
 > A phone with one Wi-Fi radio time-shares between its own 5 GHz network and a 2.4 GHz group. A moving pair then loses frames. Leaving the phone's own Wi-Fi, or using the glasses' own network, avoids it.
@@ -247,9 +251,11 @@ Reference code: [PhoneWifi.kt](https://github.com/macedonga/visor/blob/main/core
 ## Open questions
 
 - Unconfirmed: whether 5 GHz at 20 or 40 MHz avoids the hang.
+- Unconfirmed: whether the glasses can join a group on a radar (DFS) channel, 5250 to 5730 MHz. One pair never joined on 5300 or 5520 MHz, and joined on 5200 and 5220 MHz.
 - Unconfirmed: whether a long bulk transfer at 5 GHz can hit the hang.
 - Unconfirmed: whether LeaveAccessPoint is needed for the next join to succeed.
 - Unconfirmed: whether the INTERNAL_ERROR after a firmware restart is the same channel retry as a rejoin, or a second cause.
 - The effect of SetSessionInfo (0x1009) on a join is unknown. The phone does not send it.
 - Unconfirmed: whether the group-owner address is 192.168.49.1 on every phone.
 - Whether the glasses move the session to a ready Wi-Fi link by themselves, for example when Bluetooth weakens.
+- Unconfirmed: which VPN apps let a socket bound to the group address through.

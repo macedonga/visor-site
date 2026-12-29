@@ -151,7 +151,7 @@ Events come as `SpeechEventPayload {1 SpeechEvent}`, with one of:
 | 2 | Error `{1 code, 2 message}`. Code -2 is a completion, from older firmware |
 | 3 | Completion `{}`: the utterance ended, and recognition stops |
 
-Recognition runs one utterance per start, as in DAT: a phone that wants more sends `speech_start` again after the completion. The toolkit app must be on the screen while it listens.
+Recognition runs one utterance per start, as in DAT: a phone that wants more sends `speech_start` again after the completion. Visor sends it 0.3 s after the completion, and when it fails, again 1 s and 3 s later. The toolkit app must be on the screen while it listens.
 
 ### Input
 
@@ -182,7 +182,9 @@ The stream capability starts and stops the camera. The video and the audio thems
 
 The owner's phone stores each app's consent in RLDrive database `ecosystem_permissions`, as objects of type `permission_manifest`. The key is `<package>_android.permission.<NAME>`. The fields are `app_package`, `permission` and `user_consent`: NEVER, ALWAYS, ONCE or NA. The names are CAMERA, MICROPHONE, DISPLAY, IMU, ASR, INPUTS, VOICE_INVOCATION and DEV_MODE. See [Settings-and-RLDrive](Settings-and-RLDrive).
 
-The DWA admits a developer-mode session only when the store grants `android.permission.DEV_MODE` to the app's package. The owner's phone can write these grants.
+The DWA admits a developer-mode session only when the store grants `android.permission.DEV_MODE` to the app's package. The owner's phone can write these grants. For speech, Visor also grants `android.permission.MICROPHONE` and `android.permission.ASR`.
+
+Unconfirmed: whether the DWA refuses speech without those two.
 
 ## The other services
 
@@ -194,6 +196,7 @@ The DWA admits a developer-mode session only when the store grants `android.perm
 
 - Which sensors back the IMU capability, and where speech is recognised.
 - The svc7009 pause and resume messages, types 6 and 7, and the session's errors.
+- Whether speech needs the MICROPHONE and ASR grants.
 - Whether touchpad swipes are forwarded.
 - Whether any setting lets the DWA keep the band's back on the Display.
 - Whether the DWA takes a video sent as raw chunks: `VideoStreamStartRequest` and `VideoDataChunk` exist in the messages, and Meta's toolkit never sends them.

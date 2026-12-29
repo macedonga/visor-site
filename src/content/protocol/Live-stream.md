@@ -200,6 +200,18 @@ The glasses send ControlStreamStopped (type 13) with a reason in field 2:
 | 10 | audio failure | 22 | weak signal |
 | 11 | mobile stream error | 23 | service destroyed |
 
+Some reasons say that a new start would fail again, or that the wearer wanted the stop. Visor ends the Live for these and starts it again for the rest:
+
+| Reasons | Why Visor ends it |
+|---|---|
+| 1, 13, 15 | The wearer stopped it. Live AI starts again for these |
+| 4, 16 | The battery is low |
+| 5 | The glasses are too hot |
+| 8 | The glasses are off the face. Live AI starts again for this |
+| 9 | The temples are closed |
+
+Unconfirmed: which reason each real stop carries.
+
 ## Glasses controls during a stream
 
 - A long press of the capture button comes as svc28 type 2032. It does not stop the stream.
@@ -227,3 +239,4 @@ Reference code: [StreamProto.kt](https://github.com/macedonga/visor/blob/main/co
 - Unconfirmed: whether Bluetooth carries about 1 Mbit/s of video.
 - Unknown: what the glasses do with the step-up and step-down ladders (VideoConfig fields 11 and 12).
 - Unknown: the field numbers inside StreamTelemetryEvent.
+- Unconfirmed: which stop reason the glasses send for each way a stream ends.

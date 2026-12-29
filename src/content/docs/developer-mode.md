@@ -43,6 +43,8 @@ With **Actions need the token** on, add `token` to every action.
 
 If the glasses are not connected, Visor tries to connect and waits up to 20 seconds before it acts.
 
+While Visor is off, because the person pressed Disconnect, an action does not turn it on. Visor ignores the action and says so in the event log. From the launcher's shortcuts, it shows "Visor is off".
+
 From a computer:
 
 ```

@@ -19,6 +19,8 @@ In Visor, open Settings, Apps, and find **Programs and agents**:
 
 Remove a program to take its access back: its streams end at once.
 
+A program cannot turn Visor on while the person has it [off](connection.md#when-visor-is-off).
+
 To reach the door from a computer without the local network, forward the port over adb:
 `adb forward tcp:7333 tcp:7333`.
 

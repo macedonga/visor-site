@@ -45,8 +45,9 @@ visor.glasses.select("2Y0YBYPJ8F007Q")
 `pairs` sends every pair set up in Visor now, then each time one is added, renamed, removed or made active.
 `select` makes another pair the active one: Visor lets go of the pair connected now and connects to the new one, as
 when the person picks it on Visor's home. It returns once Visor has switched, before the pair is connected, so watch
-`status` for the link. It fails with `busy` while a Live view or an import holds the glasses, and with
-`invalid_params` and reason `not_found` for a serial Visor has not set up.
+`status` for the link. It fails with `busy` while a Live view or an import holds the glasses, with
+`not_connected` while the person has [Visor off](connection.md#when-visor-is-off), and with `invalid_params` and reason
+`not_found` for a serial Visor has not set up.
 
 A `GlassesPair`:
 

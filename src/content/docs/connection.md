@@ -41,6 +41,14 @@ visor.state.collect { state ->
 - **Closed:** you closed the connection, or Visor turned it away, for example because Visor was
   uninstalled. Connect again for a new one.
 
+## When Visor is off
+
+The person can turn Visor off with **Disconnect**. It then lets go of the glasses and stays off, also after the phone
+restarts, until the person opens Visor or turns it on again. No app, program or computer can turn it on.
+
+Your app still connects to Visor while it is off. `glasses.status` reads `disconnected`, and a call that needs the
+glasses fails with `not_connected`. Ask the person to turn Visor on, and do not call again and again.
+
 ## Calls and streams
 
 Every call is a suspending function, safe from the main thread, and fails with a `KitException`. Cancelling the

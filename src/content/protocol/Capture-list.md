@@ -78,6 +78,8 @@ A phone asks for files in this order.
 2. Preview. The phone sends 0x83 with the asset id of the small JPEG thumbnail for each capture that needs one. The glasses answer 0x84, and airship then offers the file. The phone asks for previews over Bluetooth.
 3. Delivered assets. The phone sends 0x83 for each delivered asset it wants.
 4. Full resolution over Wi-Fi Direct. The phone sends 0x86 with link type 7 (HIGH) for each capture. The glasses then accept the Wi-Fi join from svc10. The requests must go out before the join. Once on Wi-Fi, the glasses leave the Bluetooth link, and a request sent after that does not arrive. See [Wi-Fi-Direct](Wi-Fi-Direct).
+
+   When files are still missing after the Wi-Fi session, the phone goes back to Bluetooth, sends steps 3 and 4 again for those files only, and opens a new session. Visor does this for up to three sessions, and stops when one brings nothing.
 5. Bluetooth fallback. The phone sends 0x86 with link type 1. A large asset may be stopped at once with a FileStop, then offered again about five minutes later. The Bluetooth rate is 120 to 165 KB/s. See [Airship-file-transfer](Airship-file-transfer).
 6. Delete. Once a capture is saved, the phone sends type 3 with its handle, as Meta's app does. Captures that are never deleted fill the glasses' storage.
 

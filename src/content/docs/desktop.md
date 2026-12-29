@@ -36,7 +36,8 @@ With **Local server** off, Visor listens only while the camera is live, and serv
 The phone gives a linked computer the scopes `state`, `pairs`, `camera`, `settings` and `assistant`. Programs here get
 the methods of the first four, as described in [JSON-RPC](json-rpc.md): `glasses.status`, `camera.*`, `settings.*`
 and the rest. `assistant.*` stays between Visor and the assistant. When the phone is away, a call fails with
-`not_connected` and the reason `phone`.
+`not_connected` and the reason `phone`. A program cannot turn Visor on while the person has it
+[off](connection.md#when-visor-is-off) on the phone.
 
 The computer answers five methods of its own:
 

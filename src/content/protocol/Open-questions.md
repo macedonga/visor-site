@@ -1,4 +1,4 @@
-This page collects what is not known about the protocol. The first section lists the gaps that matter most. The rest copies the open questions of every page, 200 in all.
+This page collects what is not known about the protocol. The first section lists the gaps that matter most. The rest copies the open questions of every page, 221 in all.
 
 > [!NOTE]
 > Each page keeps its own list at its end. This page is rebuilt from those lists, so edit the page, not this one.
@@ -8,7 +8,7 @@ This page collects what is not known about the protocol. The first section lists
 1. **COMMAND frames on a byte stream.** The length rule reads a two-byte AirShield COMMAND frame as a DataX message and loses step. Whether the glasses ever send one on RFCOMM or TCP is unknown. See [Transport-and-framing](Transport-and-framing).
 2. **Why EndLinkSetup must follow trust.** The order is required. The reason, that the glasses assign a scope at EndLinkSetup, is unconfirmed. See [Link-setup-and-AirShield](Link-setup-and-AirShield).
 3. **QCS7 end to end.** Setup on Ray-Ban Meta Burbank Audio with both QCS7 changes is not yet confirmed. See [Link-setup-and-AirShield](Link-setup-and-AirShield#quirks).
-4. **Unread payloads.** The svc36 push of about 551 bytes, kind 3076 captures, events 59, 107 and 340, and svc15 types 1036 and 1037 have no known content.
+4. **Unread payloads.** The svc36 push of about 551 bytes, kind 3076 captures, events 107 and 340, and svc15 types 1036 and 1037 have no known content.
 5. **Pushed RLDrive values.** A kv object pushed into RLDrive is stored and reads back. Whether the settings service applies it while the glasses run is unknown. See [Settings-and-RLDrive](Settings-and-RLDrive).
 6. **MobileConfig.** Which params need a restart or a reboot is not known for every param. See [MobileConfig](MobileConfig).
 7. **Receipts.** Whether the glasses verify the signatures on Meta's ownership receipts is not visible on the link. See [Meta-login-and-ownership](Meta-login-and-ownership).
@@ -50,16 +50,20 @@ This page collects what is not known about the protocol. The first section lists
 
 ### [With an iPhone](With-an-iPhone)
 
-- Can an app outside team `HXH6UQBHD4` open External Accessory protocol 80 or 84?
+- Does iOS let an app outside team `HXH6UQBHD4` open External Accessory protocol 84, as Meta's SDK expects? Is 80 open too?
 - Is an External Accessory session framed as RFCOMM is, `4 + length`?
 - Does an unbonded L2CAP open on PSM 128 fail?
 - Does a pairing made over LE give the Classic bond iAP2 needs, or must the user pair in the iPhone's settings?
-- What do 1521 and 1522 carry: a JSON object or a proto?
+- What does 1522 carry?
+- What do svc15 types 1512 and 8000 turn on?
+- Does type 1520 alone bring up the iPhone's prompt to share notifications?
+- Does Ray-Ban Meta Gen 2 act on type 1510?
 - Does iOS launch the 1015 app silently, with an alert, or not at all?
 - With type 10 and no iAP2, MAP or ANCS link, do features fail or fall back to the phone app?
-- Can the phone set `sg_allow_mirrored_notifications`, which has no svc31 field?
+- Which message sets `sg_allow_mirrored_notifications`? It has no svc31 field, and Meta's iPhone app does not write it on svc31.
 - Does the iPhone serve AVRCP cover art, and does Meta Ray-Ban Display show it after type 10?
-- Does Wi-Fi Aware pair with an iPhone, and which service name and port does it use?
+- Does Wi-Fi Aware on `_meta-datax._tcp` pair with an iPhone app that is not Meta's?
+- Does iOS rejoin the glasses' network by itself once it knows it?
 
 ### [Service catalogue](Service-catalogue)
 
@@ -77,7 +81,8 @@ This page collects what is not known about the protocol. The first section lists
 
 ### [Transport and framing](Transport-and-framing)
 
-- Whether the glasses send COMMAND frames over RFCOMM, LE or TCP.
+- Whether the glasses send COMMAND frames over RFCOMM or TCP. Over LE they do, in a relay.
+- The byte order of a long COMMAND's length past 255. Every one measured was under 256.
 - What bit 6 of the DataX first byte does.
 - Whether other units publish the same RFCOMM service record.
 - Whether a DataX message ever arrives after encryption.
@@ -101,7 +106,7 @@ This page collects what is not known about the protocol. The first section lists
 - Unknown: whether the glasses send COMMAND codes other than the stream-0 LOST.
 - Unknown: what the glasses do after a MAC failure on their side, and whether they close the link or answer.
 - Unknown: whether the glasses ever send frames with type bits 00 or 11.
-- Unknown: whether the glasses use relay sub-streams.
+- Unknown: whether the band and the Display bring up their inner link through Visor's relay as through Meta's.
 
 ### [DataX channels](DataX-channels)
 
@@ -130,7 +135,6 @@ This page collects what is not known about the protocol. The first section lists
 - Unknown: whether the glasses verify the receipt signatures. The glasses' check of the final receipt is not visible on the link. The phone reads only the acknowledgement and the status frames.
 - The lifetime of a FRLA is not known. A refusal from Meta is the only sign that a login has expired.
 - Unknown: whether any call needs the universe value `fb`. Setup uses only `ar`.
-- Unknown: whether glasses Meta never registered answer the identity request with no certificate in field 1 and a registration package in field 3. Meta's `pair_request` then refuses with "The parameter device_cert is required". The Meta app first registers such glasses with Meta: it sends field 3 to Meta, passes Meta's challenge to the glasses on svc36 type `0x4000`, sends their `0x4001` answer back to Meta, and installs the certificate Meta returns with `0x4002`.
 
 ### [Device state and build info](Device-state-and-build-info)
 
@@ -142,6 +146,7 @@ This page collects what is not known about the protocol. The first section lists
 - Fields 5 and 9 of the svc100 answer are not identified.
 - Whether value 6 of the attention enum (`LONG_RUNNING_SESSION_ACTIVATED`) arrives from the glasses is unknown.
 - The start-app status list may not be complete.
+- Unconfirmed: when the hearing service sends each cause.
 - Whether the pushes come back on the subscribe channel is unconfirmed.
 - The content of the 1001 acknowledgement beyond its size is unknown.
 - The full field list of the svc22 response is unknown.
@@ -179,12 +184,14 @@ This page collects what is not known about the protocol. The first section lists
 ### [Wi-Fi Direct](Wi-Fi-Direct)
 
 - Unconfirmed: whether 5 GHz at 20 or 40 MHz avoids the hang.
+- Unconfirmed: whether the glasses can join a group on a radar (DFS) channel, 5250 to 5730 MHz. One pair never joined on 5300 or 5520 MHz, and joined on 5200 and 5220 MHz.
 - Unconfirmed: whether a long bulk transfer at 5 GHz can hit the hang.
 - Unconfirmed: whether LeaveAccessPoint is needed for the next join to succeed.
 - Unconfirmed: whether the INTERNAL_ERROR after a firmware restart is the same channel retry as a rejoin, or a second cause.
 - The effect of SetSessionInfo (0x1009) on a join is unknown. The phone does not send it.
 - Unconfirmed: whether the group-owner address is 192.168.49.1 on every phone.
 - Whether the glasses move the session to a ready Wi-Fi link by themselves, for example when Bluetooth weakens.
+- Unconfirmed: which VPN apps let a socket bound to the group address through.
 
 ### [Live stream](Live-stream)
 
@@ -194,6 +201,7 @@ This page collects what is not known about the protocol. The first section lists
 - Unconfirmed: whether Bluetooth carries about 1 Mbit/s of video.
 - Unknown: what the glasses do with the step-up and step-down ladders (VideoConfig fields 11 and 12).
 - Unknown: the field numbers inside StreamTelemetryEvent.
+- Unconfirmed: which stop reason the glasses send for each way a stream ends.
 
 ## Settings
 
@@ -213,6 +221,7 @@ This page collects what is not known about the protocol. The first section lists
 
 - Unconfirmed: which params need a restart, and which need a reboot, for every param.
 - Unconfirmed: whether the glasses apply every value in a sent pair of tables. The next bug report shows the values they hold.
+- Unconfirmed: whether a lite report has `current_timestamp.txt`, and whether every firmware writes it.
 - Unknown: which gates protect other people or follow regional rules. The flag names are the only evidence.
 - Unknown: whether newer firmware reads the conversation focus floor `cf_min_<device>_soc_version` or its string twin `cf_min_<device>_soc_version_string`. On one lager pair, with the number at 0 and the string at "-1", focus was refused as an invalid device.
 
@@ -242,10 +251,16 @@ This page collects what is not known about the protocol. The first section lists
 - Whether a second turn on the same link works in every case.
 - Whether an event over 1 KB sent whole is lost, or only slower.
 - Why some firmware sends svc15 events without the 9000 envelope.
+- Whether the glasses take a VARM that holds only the start of the answer.
+- Whether the glasses play an answer to ev15, and which of its fields they fill.
+- Whether the timer list on svc15 has the glasses ring a timer the phone keeps.
+- Whether any glasses open svc201, and which encoding their voice notes use.
+- Which firmware sends an early ev57 while the microphone is open, and whether it depends on the phone's OS.
 
 ### [Assistant events](Assistant-events)
 
-- Ids 59, 107 and 340 have no known contents. The phone never sends or reads id 107.
+- Ids 107 and 340 have no known contents. The phone never sends or reads id 107.
+- Id 59: the values of the close reason, and when the glasses send it instead of id 360.
 - Id 389 field 3 (7000) has no known meaning.
 - Id 392 has two bodies. The meaning of the second body is not settled.
 - Ids 73 and 74: whether every visual question gets a photo back through these ids, and what the body of 74 holds.
@@ -262,7 +277,10 @@ This page collects what is not known about the protocol. The first section lists
 ### [Assistant follow-ups and photos](Assistant-follow-ups-and-photos)
 
 - Whether the second ev71 for a follow-up matters. The phone sends ev71 when it takes the utterance, then again in the answer preamble.
+- What `requiresOcr` announces.
+- Which glasses send two Opus streams in one packet.
 - Whether Italian questions use the bare s0 layout on the glasses is not confirmed.
+- Whether a bare record carries a range before its packet, and on which firmware.
 - The meaning of the range field in the timed record is unknown.
 - The exact effect of the chatty follow-up switches and the Live AI switches is not known.
 - Which switches need a restart to take effect, and whether writes apply without one, is not known for each switch.
@@ -298,6 +316,12 @@ This page collects what is not known about the protocol. The first section lists
 - The full list of data fetcher schemes.
 - Which svc43 app ids the Display uses beyond the screens seen.
 
+### [Display web apps](Display-web-apps)
+
+- A way to open a web app on the Display from the phone.
+- The answer formats of agent tasks, screenshots, text injection and input focus.
+- Whether the glasses answer MCP `tools/list` on ev311, and how field 54 names a web app's tools.
+
 ### [Briefing panel](Briefing-panel)
 
 - How the Display reads an answer on svc43 type 12, and whether Visor's minimal action `{"layout":{"bloks_payload":{"data":[],"ft":{},"action":"\t(e2f 1)"}}}` runs the click's done callback.
@@ -312,7 +336,7 @@ This page collects what is not known about the protocol. The first section lists
 - Whether the band's own firmware update flow works end to end from a phone other than Meta's.
 - The full svc41109 message table and its error codes.
 - When the Display asks for each lease type.
-- Whether the phone's band link and the Display's work together under a RELAY lease, and what `emgrelay_receiver` takes from the phone.
+- Whether the band and the Display bring up their link through a phone that is not Meta's relay, and whether the band then sends gestures on both sessions.
 
 ## Apps
 
@@ -320,6 +344,7 @@ This page collects what is not known about the protocol. The first section lists
 
 - Which sensors back the IMU capability, and where speech is recognised.
 - The svc7009 pause and resume messages, types 6 and 7, and the session's errors.
+- Whether speech needs the MICROPHONE and ASR grants.
 - Whether touchpad swipes are forwarded.
 - Whether any setting lets the DWA keep the band's back on the Display.
 - Whether the DWA takes a video sent as raw chunks: `VideoStreamStartRequest` and `VideoDataChunk` exist in the messages, and Meta's toolkit never sends them.

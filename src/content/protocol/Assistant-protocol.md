@@ -57,7 +57,7 @@ The phone reads svc15 messages on the link's reader at all times, whether or not
 - An inner type 1010 carries a NetEvent. For ev289 the phone confirms the interaction with ev71, once per interaction id. The glasses wait for that confirmation before they hand over a transcript.
 - ev339 (interaction state) is echoed as ev333 with the same integer fields, sorted by field number.
 - ev57 starts an answer. See the next section.
-- An inner type 1023 (START_INTERACTION) names a use case in field 5. Use case 3 is Live AI. Use case 7 is a session turn. Field 3 is how the turn started, as in ev57 field 11.
+- An inner type 1023 (START_INTERACTION) names a use case in field 5. Use case 0 is a plain turn, 3 is Live AI, 7 is a session turn and 10 is a notification the glasses read out. Field 3 is how the turn started, as in ev57 field 11.
 - An inner type 1002 or 1003 is a piece of a long message. See [Long messages](#long-messages).
 - The glasses' type 5002 names the stream id they allocated for an interaction (field 1), with the interaction id in field 2. The phone keeps one id per interaction and falls back to the latest one.
 - Type 5003, or a type 0 message with no tag, on s0 is microphone audio from the glasses. Type 6000 on s0 ends it.
@@ -97,7 +97,7 @@ Each step in order:
 
 1. The glasses open their microphone stream for the turn. The stream header is type 5002, with the glasses' interaction id in field 2.
 2. The glasses send their state as ev339. The phone acks the envelope and mirrors the state as ev333 at once.
-3. The glasses send ev57 in a 9000 envelope. The phone acks it. A request that arrives before both channels are registered is dropped. The glasses send it again once they are. While the microphone is still open, the glasses can send an early ev57 with a guess at the words, then another for the same interaction with the final words once the microphone stream ends. Answer the newest one after the stream ends.
+3. The glasses send ev57 in a 9000 envelope. The phone acks it. A request that arrives before both channels are registered is dropped. The glasses send it again once they are. While the microphone is still open, the glasses can send an early ev57 with a guess at the words, then another for the same interaction with the final words once the microphone stream ends. Answer the newest one after the stream ends. In a session turn (use case 7) the glasses can keep the microphone open for a follow-up, so answer that ev57 at once instead of waiting for the end.
 4. The phone reads the transcript, the intent and the slots, and decides what to answer. A turn that the glasses fulfill themselves, or a wake word with nothing after it, gets no answer. See the ev57 table below.
 5. While the answer is being made, the phone sends ev392 with `AwaitingResponse` and a counter, so the glasses keep waiting.
 6. The preamble comes first: ev71, then ev52 and ev342 at tagged type 0.
@@ -119,7 +119,7 @@ The glasses send ev57 as a fulfillment request with the fields below.
 | 30 | the glasses' `simplify_mwa_message_forwarding` value. See [The answer order](#the-answer-order) |
 | 54 | Meta Ray-Ban Display only: the tools the glasses offer for this turn |
 | 2.1.1 | transcription of the question |
-| 2.4 | visual context: 2.4.3 image uuid, 2.4.4 inline image, 2.4.8 capture handle, 2.4.16 second inline image, 2.4.20 image needed |
+| 2.4 | visual context: 2.4.1 the text the glasses read in the photo, 2.4.3 image uuid, 2.4.4 inline image, 2.4.8 capture handle, 2.4.10 requiresOcr, 2.4.16 second inline image, 2.4.20 image needed. See [Text in the photo](Assistant-follow-ups-and-photos#text-in-the-photo) |
 | 2.5 | image capture confirmed |
 | 7, 8 | stream id as an integer, and as a string. The string applies when no type 5002 gave one |
 | 23 | intent, such as IN:REPLY_MESSAGE |
@@ -161,6 +161,10 @@ The phone streams the answer as Opus audio on s0. The stream header asks for aud
 
 The packets are 48 kHz mono Opus, 20 ms each. Each message holds two packets, and each packet is prefixed with its length as a little-endian u32. The phone sends one message every 40 ms, so the stream runs in real time.
 
+The phone can open the stream while its model still writes the answer. The VARM then goes out with the words there are, and ev60 carries the whole answer at the end. While the next words are not ready, the phone sends silent packets, so that the stream does not run dry.
+
+Unconfirmed: whether the glasses take a VARM with only the start of the answer, on every firmware.
+
 ### Glasses' own voice
 
 The phone can send a non-streaming answer and let the glasses speak the text. The phone sends the VARM with fields 6 and 14 false and no audio stream. Right after it the phone sends ev60 (MwaVoiceInteractionComplete) with the text:
@@ -182,12 +186,14 @@ Every turn ends with ev60, streamed answers too. Without it the glasses stay in 
 | 2 | Fulfillment type, 1 server |
 | 3 | requiresAnswer. The glasses open the next turn by themselves, without the wake word |
 | 7, 8 | The answer was already played from the stream. Both false when the glasses speak the text |
-| 11 | shouldSmartFollowUp. The glasses may listen for another question |
+| 11 | shouldSmartFollowUp. The glasses may listen for another question. Visor sends false when `assistant_follow_up_enabled` is off |
 | 27 | onDeviceUxMessage: a card for Meta Ray-Ban Display to draw |
 
 With field 3 or 11 set, the glasses open the next turn themselves. Its StartInteraction field 3 and its ev57 field 11 are 3 after an answer that asked something and 5 after any other.
 
 Session turns and Live AI end the whole session with ev60. The phone does not send one there.
+
+An answer that is cut off gets no ev60 either. When the glasses close the turn, or a new question comes while the answer plays, the phone stops the audio and sends only the stream end, type 6000. A stream left without its end holds the next one.
 
 ## The answer order
 
@@ -246,14 +252,36 @@ Field 54 is a list of servers, each with its tool names in field 2, and no descr
 
 A device intent the Display understood but left to the server, in ev57 field 55, can go back to it with ev380 `{1 request id, 2 interaction id, 3 the intent}`. The Display answers ev381 `{1 request id, 2 success, 3 message}`.
 
+Live AI brings no tool list. Visor offers its model the Display's own tools that the last question named, without the camera and without a web app's tools. When one call gets no answer, the rest of that session's calls fail at once.
+
 > [!NOTE]
-> The Display's tools and device intents follow the message tables and are not yet confirmed on a Display.
+> The Display's tools and device intents follow the message tables and are not yet confirmed on a Display. Nor is whether the Display answers ev311 during Live AI.
 
 ## Custom wake words and Muse
 
 Firmware `72387580112400100` adds Meta's Muse assistant, also named Hatch. While Meta AI is the assistant, the glasses refuse a custom wake word with "to enable this feature, opt in to Muse in the Meta AI app", unless the setting `hatch_enabled` is true. See [Settings-and-RLDrive](Settings-and-RLDrive).
 
-With `hatch_enabled` true, the glasses ask the server to voice each notification they read out. They start an interaction (field 5 is 10) and send ev15 TtsRequest: 1 text, 2 an id, 4 the voice, 5 the speed, 8 `hatch_async`. With no answer, they read the notification out late, and the interaction completes with status 12 about 23 s after it started. Seen in one log of firmware `74410780093900100`. Visor does not answer ev15.
+With `hatch_enabled` true, the glasses ask the server to voice each notification they read out. They start an interaction (field 5 is 10) and send ev15 TtsRequest:
+
+| ev15 field | Content |
+|---|---|
+| 1 | The text, with names and messages in braces |
+| 2 | An id |
+| 3 | Provider |
+| 4 | Language |
+| 5 | Speed |
+| 6 | isSystemTts |
+| 7 | Content locale |
+| 8 | Source, such as `hatch_async` |
+| 9 | Voice id |
+
+With no answer, they read the notification out late, and the interaction completes with status 12 about 23 s after it started. Seen in one log of firmware `74410780093900100`.
+
+Visor answers with the audio alone: ev388, the stream header with the request's id in field 2, the Opus packets, type 6000, then ev389. It sends no VARM and no ev60. During another turn it leaves the line to the glasses, and also when it has no audio after 8 s.
+
+Unconfirmed: whether the glasses play that answer. The names of fields 3 to 7 and 9 come from the firmware's code.
+
+By its name, the MobileConfig parameter `wearables_hatch.live_ai_enabled_when_hatch_is_selected` allows Live AI while `hatch_enabled` is on. Visor turns it on while it is the assistant and Muse is on. This is not yet confirmed on glasses.
 
 Firmware `75528080071300100` has a separate app for Muse, named Hatchling. Hey Meta, the touch gesture and custom wake words go to it when all three of these are on:
 
@@ -266,6 +294,51 @@ Hatchling opens svc55080 for control and svc55081 for audio, and svc15 gets noth
 ev57 field 59, `wakewordInfo`, says which phrase woke the glasses: 1 beginSampleIdx, 2 endSampleIdx, 3 confidence, 4 text. Visor sends a question whose field 4 is the wearer's own phrase, not Hey Meta, to a second model.
 
 Unconfirmed: the field is from the Display's schema. Whether the glasses fill it, and with what text for Hey Meta, is not yet seen in a capture.
+
+## Timers and alarms
+
+The phone keeps the timers and alarms the glasses are asked for, and the glasses ring them. The glasses ask on svc53210, `tar`:
+
+| Type | Use |
+|---|---|
+| 1 | Create `{1 the timer}` |
+| 3 | Update `{1 the timer}` |
+| 5 | Delete `{1 a query}` |
+| 7 | Query `{1 a query}`: by ids, or by type and title |
+| 9 | One rang, its id in field 3. No answer |
+| 10 | Asks for the whole list |
+
+An answer has the request's type plus one. Its field 1 holds the result: `{1 empty}` for success, or `{2 {1 code, 2 message}}`. Code 4 is an update of an unknown timer, and 7 is a delete that matches nothing. After a create, field 2 of the answer is the timer as stored.
+
+A timer holds 1 id, 2 type (0 reminder, 1 timer, 2 alarm), 6 title, 8 completed, and its trigger: 100 a date, 101 a duration or 102 days of the week.
+
+After each change, the phone sends the whole list as type 1100, TARSyncRequest `{1 the timers, repeated, 2 a request id}`. The glasses' assistant reads it on svc15, on m0. Over 1 KB it goes in pieces, as in [Long messages](#long-messages), with 1100 as the inner type.
+
+> [!NOTE]
+> That the list belongs on svc15 comes from the firmware's code and is not yet confirmed on glasses. Visor sends it on svc53210 too.
+
+## Voice notes
+
+Service 201, `smartglasses_voicenotes`, announces a voice note, and svc15 carries its sound. The glasses keep no recording.
+
+| Type on svc201 | Name | Body |
+|---|---|---|
+| 1 | InviteToJoin | 1 session id, 2 time in ms, 3 request id, 4 status (1 active, 2 paused), 5 start method (1 voice, 2 phone app, 3 gesture), 6 image MIME type, 7 visual context on |
+| 2 | End | 1 session id, 2 reason |
+| 3 | Pause or resume request | not read |
+| 4 | Start request, by voice | empty |
+| 5 | VoiceNotesAck | 1 session id, 2 request id, 3 success, 4 failure cause |
+| 6 | Opens a lasting channel | not read |
+| 19 to 23 | History, details and summary | not read |
+
+The phone answers an invitation with the ack. The sound then comes on s0: a header of type 6103, the audio in type 6100 and an end of type 6101. The header is `{1 request id, 2 the format, 3 language}`, and the format is `{1 encoding, 2 sample rate, 3 channels, 4 channel map, 5 sample type}`. The encoding is 0 raw, 1 Opus, 2 Opus with metadata, 3 multistream or 4 Opus with a 4-byte little-endian length.
+
+A pause also ends the stream. The same session id comes again when the note goes on.
+
+The glasses offer voice notes only with `voice_notes_eap_enabled` or `assistant_on_sn.voice_memos_enabled` on, and with `wear_detection_enabled` on. While `voice_memo.enable_consents` is on, they also need `live_notes_user_consented`.
+
+> [!NOTE]
+> This section comes from the firmware's code and is not yet confirmed on glasses.
 
 ## Attention states
 
@@ -300,4 +373,8 @@ Reference code: [Assistant.kt](https://github.com/macedonga/visor/blob/main/core
 - Whether a second turn on the same link works in every case.
 - Whether an event over 1 KB sent whole is lost, or only slower.
 - Why some firmware sends svc15 events without the 9000 envelope.
+- Whether the glasses take a VARM that holds only the start of the answer.
+- Whether the glasses play an answer to ev15, and which of its fields they fill.
+- Whether the timer list on svc15 has the glasses ring a timer the phone keeps.
+- Whether any glasses open svc201, and which encoding their voice notes use.
 - Which firmware sends an early ev57 while the microphone is open, and whether it depends on the phone's OS.

@@ -179,6 +179,20 @@ A start answered 12 means the app runs, the same as 1.
 
 SNIntentData is one key and one value: field 1 the key, then the value in the field for its type. Field 2 is a bool, 3 an integer, 4 a double and 5 a string.
 
+## svc31337: hearing
+
+Conversation focus and hearing correction run as app 22 (HEARING). The phone starts and stops it with the requests above. Service 31337 then reports its state in type 1:
+
+| Field | Content |
+|---|---|
+| 1 | State: 1 on, 2 paused, 3 off, 4 paused by the wearer |
+| 2 | Cause: 0 none, 1 phone call, 2 music, 3 live streaming, 4 streaming audio, 5 capturing video, 7 thermal, 8 shutdown, 9 timeout, 10 crash |
+| 3 | Mode: 1 focus, 2 correction, 3 correction setup, 4 correction fitting, 10 narrow correction |
+
+Type 7 says why a start was refused, in field 1. Type 20 resumes a pause.
+
+Unconfirmed: when each cause arrives. A phone call is expected to pause it, and the end of the call to resume it.
+
 ## Capture intents
 
 The phone can work the camera as the capture button does. It sends service 28 type 2300 SNIntent: field 1 the action, field 2 repeated SNIntentData. The glasses answer with the camera state on svc28 field 3.
@@ -274,6 +288,7 @@ Reference code: [Status.kt](https://github.com/macedonga/visor/blob/main/core/co
 - Fields 5 and 9 of the svc100 answer are not identified.
 - Whether value 6 of the attention enum (`LONG_RUNNING_SESSION_ACTIVATED`) arrives from the glasses is unknown.
 - The start-app status list may not be complete.
+- Unconfirmed: when the hearing service sends each cause.
 - Whether the pushes come back on the subscribe channel is unconfirmed.
 - The content of the 1001 acknowledgement beyond its size is unknown.
 - The full field list of the svc22 response is unknown.

@@ -40,7 +40,8 @@ A `VoiceRequest`:
 | `phrase` | `String` | The app's phrase that matched. |
 | `intent` | `String?` | The glasses' reading of the question. |
 
-A reply that comes too late fails with `invalid_params` and reason `expired`.
+A reply that comes too late fails with `invalid_params` and reason `expired`. When the wearer says "never mind" or asks
+something else first, the glasses do not say the reply; it goes to Visor's diary.
 
 ### Started by voice
 
@@ -165,12 +166,19 @@ own tools and those of a [web app](web-apps.md#tools-for-the-assistant) open on 
 as a `ToolCall`; answer it with `answer` or `fail` within 15 seconds. The model reads the text and words its answer
 to the wearer from it, so say what happened, not how to say it.
 
+The wearer's answer may not wait the whole 15 seconds. The assistant then says that your tool is still running, and
+your later answer reaches the wearer as a notification. After 15 seconds, `answer` fails with `invalid_params` and
+reason `expired`. The model hears that the call is not confirmed and that it must not run it again, so finish or undo
+what you began.
+
 - **Names** start with a letter, then letters, digits, `_` or `-`, 40 at most. When two apps offer the same name,
   or an app offers a name Visor's own tools use (such as `call`), the later one gets a `_` added for the model; the
   app still receives its own name.
 - **Schemas** are JSON Schema objects. Without one, the tool takes no arguments.
 - **Descriptions** are what the model goes by to choose a tool. Say what it does and when it applies.
-- Visor's diary records each call with the app's name and whether it worked.
+- Visor's diary records each call with the app's name and whether it worked. A call without an answer is not confirmed.
+
+The model on the phone, which can answer without internet, and the person's own agents get no tools from apps.
 
 ## The conversations
 
@@ -189,12 +197,12 @@ An `AssistantTurn`:
 |---|---|---|
 | `id` | `String` | Stable: a turn asked again comes again with the same id and the new answer. |
 | `time` | `Long` | When it was asked, in milliseconds since the epoch. |
-| `question`, `answer` | `String` | The answer is empty when the turn failed. |
+| `question`, `answer` | `String` | The answer is empty when the turn failed. When the glasses said nothing because the action was enough, it names the action. |
 | `failure` | `String` | Why it failed, for a log; empty when it did not. |
 | `source` | `TurnSource` | `glasses`, `phone` (Visor's Meta AI page) or `live_ai`. |
 | `conversation` | `String` | Turns asked close together share one, as do the turns of one Live AI session. |
 | `photo` | `Boolean` | True when the glasses sent a photo with the question. The photo stays in Visor. |
-| `tools` | `List<ToolUse>` | What the assistant did with the person's tools: `server`, `what`, `ok`. |
+| `tools` | `List<ToolUse>` | What the assistant did with the person's tools: `server`, `what`, `ok`. `ok` is false when a tool failed, and when it never said how it went. A tool that still runs is left out: `history` has it once it ended. |
 
 `history` returns the newest turns first, at most `limit` (1 to 500, 50 by default).
 

@@ -14,7 +14,7 @@ Each time the glasses open the microphone for an interaction, the phone listens.
 
 1. The glasses already sent ev57 for this interaction, and it is not answered yet. The phone does nothing. The glasses' own recognition handles the question.
 2. The interaction has an answer that was spoken. The utterance is a follow-up. The phone opens a new sub-interaction with a random id, sends ev71 with the start time, and answers that id.
-3. No ev57 came and no answer was spoken. The whole question was left to the phone. A wake word alone is ignored. Otherwise, once the microphone stream ends, the phone answers the utterance as the question. Some glasses keep the microphone open after the question, so the phone waits for the stream end only 4 s. With a 10 s wait, one Ray-Ban Meta audio-only pair timed out before the answer came (#170).
+3. No ev57 came and no answer was spoken. The whole question was left to the phone. A wake word alone is ignored. Otherwise, once the microphone stream ends and 1 s passes without a new word, or 3 s in all, the phone answers the utterance as the question. A session turn always gets the 3 s. Some glasses keep the microphone open after the question, so the phone waits for the stream end only 4 s. With a 10 s wait, one Ray-Ban Meta audio-only pair timed out before the answer came (#170).
 
 A follow-up is answered only after the previous answer has reached the glasses. A follow-up that asks about the view can also ask for a photo.
 
@@ -37,7 +37,7 @@ sequenceDiagram
 
 ### The audio framing on s0
 
-Each s0 chunk holds one or more Opus packets in one of three layouts. The phone tells them apart by the first four bytes. Read as big-endian, a little-endian length is far larger than the chunk.
+Each s0 chunk holds one or more Opus packets in one of three layouts. A record that a chunk cuts off goes on in the next chunk. A length over 4096 is no record. The phone tells them apart by the first four bytes. Read as big-endian, a little-endian length is far larger than the chunk.
 
 | Layout | Bytes | Used for |
 |---|---|---|
@@ -48,6 +48,12 @@ Each s0 chunk holds one or more Opus packets in one of three layouts. The phone 
 Offsets in a timed record: the Opus length is at byte 8, the range at byte 12, and the packet starts at byte 16. A bare record starts its packet at byte 4. One capture showed a bare record as `[u32 BE len][u32 range][opus]`, with `len` counting both: its packet starts at byte 8. A reader can try byte 4, then byte 8, and keep the offset that decodes.
 
 In a grouped record, `len` counts the bytes after itself. The five bytes after the time are `01 00 00 00 00` in every record seen and are not decoded. The first packet length is at byte 13. The packets seen from orca are 40 bytes long and start with TOC byte `0xb8`, 20 ms of CELT wideband audio. The phone takes a record as grouped when its byte 8, read as a timed record's Opus length, does not fit the chunk.
+
+Some groups use the other byte order and carry the range: `[u32 LE len][u32 LE ms][1 byte][u32 BE rest]`, then `[u32 BE opus len][u32 BE range][opus]` up to `len` (#201). `rest` is `len` minus 9, and in a group with one packet the Opus length is `rest` minus 8. The packet starts at byte 21. The packets seen start with TOC byte `0x48`, 20 ms of SILK wideband audio. A group with `len` 9 is empty.
+
+An Opus packet can also hold two streams: the first with its own size, as in RFC 6716 appendix B, and the second as a normal packet of the same duration. Visor hears the first.
+
+Unconfirmed: which glasses send two streams. Ray-Ban Meta (Gen 1) is expected to.
 
 ## Photos for questions about the view
 
@@ -62,6 +68,7 @@ The phone treats a turn as visual when one of these holds:
 
 - The glasses took a photo or have one ready in the request.
 - The request says the glasses want an image.
+- The glasses hear the question's language, and their intent ends in `DESCRIBE_IMAGE`, `CAPTION_IMAGE`, `TRANSLATE_IMAGE`, `CAPTURE_COPY_TEXT`, `CAPTURE_SHARE_TEXT` or `CAPTURE_SCAN_QR`. The phone then asks for the photo itself.
 
 The request fields are: field 2 `understanding`, with field 4 `visualContext` and field 5 `imageCaptureConfirmation`. Inside `visualContext`, field 3 is the image uuid, field 4 or 16 is inline image bytes, field 8 is a capture handle, and field 20 is `requiresImageCapture`. Field 55 `onDeviceIntent` holds the intent in field 1 and `multimodalInvocationConfirmed` in field 8.
 
@@ -73,7 +80,7 @@ The phone looks for the photo in this order:
 2. An inline image inside the ev57 request.
 3. If the glasses did not capture one, the phone sends ev73 RemoteImageCaptureRequest with field 1 false, field 2 true, field 3 false and field 4 the interaction id. If they did, the phone waits for the photo.
 4. The phone waits for the photo. It may come on svc53, or as an airship file on namespace `Sharing`, often before ev57. A phone keeps the last `Sharing` photo for a few seconds so that it can go with the next visual question.
-5. ev74 RemoteImageCaptureResponse marks the pending photo as answered. The image itself comes separately.
+5. ev74 RemoteImageCaptureResponse marks the pending photo as answered. The image itself comes separately. On glasses that keep the microphone open past the question, it can come only with their own ev57, about 9 s after the phone heard the question.
 6. If no photo arrives, the phone answers without one.
 
 svc53 carries the photo in three messages:
@@ -113,16 +120,20 @@ The OCR struct holds the lines (field 1), each with a box, the word indices and 
 
 The glasses decide per question whether to run OCR. The result is extra context next to the normal ev57 and its photo.
 
+The ev57 can carry the text itself, in `visualContext` field 1, packed as in ev65 or plain. Field 10 is `requiresOcr`. Visor waits for ev65 up to 1.5 s after the question arrived, and only 0.5 s when field 10 is false and the photo is there.
+
+Unconfirmed: whether field 10 announces an ev65.
+
 On Meta Ray-Ban Display, once the phone has opened svc26, the assistant's photo also comes through the sharing service as an AssistantOffloadIntent. See [Display-phone-services](Display-phone-services#sharing-photos).
 
 ## Live AI
 
-Live AI is a continuous session. The glasses stream the camera and the microphone to the phone, and the phone answers each utterance with the latest camera frame. The steps:
+Live AI is a continuous session. The glasses stream the camera and the microphone to the phone. The phone answers each utterance with the latest camera frame, or passes both streams to a model that takes them live. The steps:
 
-1. The glasses switch the session to mode 2, LIVE_AI, with ev289. The phone starts the camera stream for the session. Live AI frames are 432 by 576 pixels, from the glasses' MobileConfig.
+1. The glasses switch the session to mode 2, LIVE_AI, with ev289. The phone starts the camera stream for the session, on this event or on step 2, whichever comes first. Live AI frames are 432 by 576 pixels, from the glasses' MobileConfig.
 2. The glasses send START_INTERACTION with use case 3. The phone answers with ev265, then ev263 twice, then an ev392 AsrStartListening keep-alive. The phone then accepts the microphone stream.
 3. The first microphone chunk is acknowledged with ev262 for audio, then ev261 with a server name. The first camera frame is acknowledged the same way with type 2.
-4. For each utterance, the phone sends ev71 with a new sub-interaction id and the start time, then ev52 with the text and the end time. It answers with the latest frame and speaks the answer.
+4. For each utterance, the phone sends ev71 with a new sub-interaction id and the start time, then ev52 with the text and the end time. It answers with the latest frame and speaks the answer. Visor joins what is said within 0.7 s of a pause into one utterance, for 8 s at most. A new utterance ends the sub-interaction that runs. Its stream still gets its end, type 6000, before the next one opens. No ev60 goes out in Live AI, because it would end the session.
 5. Periodically the phone sends ev302 FrameKeepAlive and ev392 KeepWearableAirSessionAlive.
 6. The session ends on ev289 with another mode, on ev339 with state 0, on ev360 RemoteInteractionComplete, or when the link goes. The phone then stops the camera stream.
 
@@ -149,6 +160,8 @@ Reference code: [GlassesEars.kt](https://github.com/macedonga/visor/blob/main/co
 ## Open questions
 
 - Whether the second ev71 for a follow-up matters. The phone sends ev71 when it takes the utterance, then again in the answer preamble.
+- What `requiresOcr` announces.
+- Which glasses send two Opus streams in one packet.
 - Whether Italian questions use the bare s0 layout on the glasses is not confirmed.
 - Whether a bare record carries a range before its packet, and on which firmware.
 - The meaning of the range field in the timed record is unknown.

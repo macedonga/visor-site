@@ -109,9 +109,13 @@ The flow fails with:
 | `wifi_busy` | An import holds the Wi-Fi link to the glasses. |
 | `vpn` | A VPN on the phone keeps Visor off the glasses' network. |
 | `no_key` | Visor has no key for these glasses on this phone. |
+| `no_network` | The Live view goes over a Wi-Fi network, and none is set in its settings. |
 | `join_failed`, `session_failed` | The Wi-Fi link to the glasses did not come up, or the glasses opened no session on it. |
 | `no_video` | The Live started but no video came. |
 | `gave_up` | The video stopped and restarting it failed. |
+| `too_hot`, `low_battery` | The glasses ended the Live: they are too hot, or their battery is low. |
+| `folded`, `taken_off` | The wearer folded the glasses or took them off. |
+| `stopped_by_wearer` | The wearer stopped the Live on the glasses. |
 
 ### A photo while live
 
