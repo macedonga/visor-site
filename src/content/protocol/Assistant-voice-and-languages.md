@@ -60,7 +60,7 @@ The packets are 48 kHz mono Opus, two per message, each prefixed with a little-e
 
 English turns can come on a different path. The session path is selected by the MobileConfig flag `wearables_ai_phone_call.session_centric_air_infra`.
 
-- On the session path, a StartInteraction with use case 7 opens the turn. The phone audio is used for that turn.
+- On the session path, a StartInteraction with use case 7 opens the turn. The phone audio is used for that turn. StartInteraction names the glasses' voice in field 4. Newer firmware has a boolean there and names the voice in field 18.4.
 - On the session path the glasses do not speak text that the phone sends. The VARM ends the turn with no speech.
 - The flag decides the path. The flag is on for the glasses that were checked, and English is eligible.
 
