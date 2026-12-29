@@ -96,6 +96,14 @@ ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER
 
 A receiver declared in your manifest does not get them, because Android delivers broadcasts without a package only to receivers registered at run time.
 
+### Touch and hold
+
+A touch and hold on the glasses can go to your automation app. In Visor, open Settings, Controls, **Tap and hold action**, and pick **Send to another app**. Each touch and hold then sends one broadcast, `com.macedonga.visor.event.TAP_AND_HOLD`, with `time` as its only extra. The row under the setting copies that name.
+
+This needs Visor 4.3.0, and not Developer mode. In Tasker, use the event Intent Received with that name as the action.
+
+The glasses have no action for this, so they store Amazon Music's, which they leave to the phone. Visor remembers which of the two you picked. The choice is in Visor for Android only.
+
 ## Live frames
 
 While a Live runs on Visor, an app that holds the token can get its picture as JPEG stills. Visor decodes each still from the stream on its own, so it asks for one every 200 ms at most, and how many it manages depends on the phone.

@@ -61,7 +61,7 @@ The glasses' own safeguards stay in place: the capture light turns on for every 
 | [Display](display.md) | `display.prompter.*`, `display.layout.*`, `display.video`, `display.cards.*` | Meta Ray-Ban Display |
 | [Web apps](web-apps.md) | Every method and topic, from JavaScript in a web app on the Display | Meta Ray-Ban Display |
 | [Voice](voice-and-assistant.md) | `voice.requests`, `voice.reply`, `voice.speak`, `voice.transcripts` | All |
-| [Assistant](voice-and-assistant.md) | `assistant.tools`, `assistant.tools.answer`, `assistant.turns`, `assistant.history` | All |
+| [Assistant](voice-and-assistant.md) | `assistant.tools`, `assistant.tools.answer`, `assistant.turns`, `assistant.history`, `assistant.listening` | All |
 | [Notifications](voice-and-assistant.md) | `notify.post`, `notify.remove` | Meta Ray-Ban Display |
 | [Settings](settings.md) | `settings.list`, `settings.get`, `settings.set`, `settings.changes` | All |
 

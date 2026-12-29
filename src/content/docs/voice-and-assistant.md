@@ -206,6 +206,30 @@ An `AssistantTurn`:
 
 `history` returns the newest turns first, at most `limit` (1 to 500, 50 by default).
 
+## When the wearer talks
+
+`assistant.listening` tells when the glasses' microphone opens and closes for the assistant. An app can get ready
+while the wearer still speaks. The scope is `listening`, and it gives no sound and no words: those need
+`microphone` or `conversations`. It needs Visor 4.3.0.
+
+```kotlin
+visor.assistant.listening.collect { mic -> if (mic.open) warmUp(mic.start) else stopWaiting() }
+```
+
+A `Listening`:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | `String` | The same when the microphone opens and when it closes. |
+| `open` | `Boolean` | True when it opened, false when it closed. |
+| `start` | `ListeningStart` | `wake_word`; `follow_up`, when the glasses opened it by themselves after an answer; `live_ai`; or `other`, such as a touch. |
+| `time` | `Long` | In milliseconds since the epoch. |
+
+- After an opening the wearer may say nothing, most of all with `follow_up`. Do not take it for a question.
+- With `live_ai` the microphone stays open for the whole session.
+- When the glasses disconnect, what was open closes.
+- Subscribing opens no microphone. An app that subscribes while it is open gets that opening at once.
+
 ## Notifications on the Display
 
 Scope: `notify`. The Meta Ray-Ban Display.
@@ -229,6 +253,7 @@ there `post` fails with `unsupported`.
 | Topic | `assistant.tools` | `tools`: a list of `{name, description, schema}` | `ToolCall` |
 | Method | `assistant.tools.answer` | `call`, `text`, `error` (default false) | `{}` |
 | Topic | `assistant.turns` | none | `AssistantTurn` |
+| Topic | `assistant.listening` | none | `Listening`: `id`, `open`, `start`, `time` |
 | Method | `assistant.history` | `since` (optional), `limit` (default 50) | a list of `AssistantTurn` |
 | Method | `notify.post` | `id`, `title`, `text` | `{}` |
 | Method | `notify.remove` | `id` | `{}` |

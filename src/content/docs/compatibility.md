@@ -17,6 +17,7 @@ People update Visor and your app at different times, so the VDK promises that ei
   saying Visor has no VDK service, and the network door and `visor` command find nothing to talk to.
 - **Visor 3.5.0** reads a network client's token from the WebSocket subprotocol `visor-token.<token>`. Older ones
   read only `Authorization: Bearer` and `?token=`, which the TypeScript client falls back to.
+- **Visor 4.3.0** adds `assistant.listening`, with protocol version 2.
 - **Library versions** (`kit`, `kit-protocol`, `kit-testing`) follow semantic versioning.
 - **The protocol version** (`KitProtocol.VERSION`) is one number that each release adding a method, topic, feed or
   field raises by one. It only goes up. Each method, topic and feed records the version that added it in `since`.
