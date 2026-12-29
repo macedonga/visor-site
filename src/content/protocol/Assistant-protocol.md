@@ -326,7 +326,7 @@ Service 201, `smartglasses_voicenotes`, announces a voice note, and svc15 carrie
 | 1 | InviteToJoin | 1 session id, 2 time in ms, 3 request id, 4 status (1 active, 2 paused), 5 start method (1 voice, 2 phone app, 3 gesture), 6 image MIME type, 7 visual context on |
 | 2 | End | 1 session id, 2 reason |
 | 3 | Pause or resume request | not read |
-| 4 | Start request, by voice | empty |
+| 4 | A start asked by voice that the glasses refused, for want of the consent | empty |
 | 5 | VoiceNotesAck | 1 session id, 2 request id, 3 success, 4 failure cause |
 | 6 | Opens a lasting channel | not read |
 | 19 to 23 | History, details and summary | not read |
@@ -335,10 +335,10 @@ The phone answers an invitation with the ack. The sound then comes on s0: a head
 
 A pause also ends the stream. The same session id comes again when the note goes on.
 
-The glasses offer voice notes only with `voice_notes_eap_enabled` or `assistant_on_sn.voice_memos_enabled` on, and with `wear_detection_enabled` on. While `voice_memo.enable_consents` is on, they also need `live_notes_user_consented`.
+The glasses offer voice notes only with `voice_notes_eap_enabled` or `assistant_on_sn.voice_memos_enabled` on, and with `wear_detection_enabled` on. They also need `live_notes_user_consented` (svc31 field 216). Without it they tell the wearer to open the Meta AI app and send type 4. The Meta app answers with a successful ack. It then writes that setting if the wearer has agreed, and asks for the consent in a notification if not. The setting can be missing on the glasses until it is first written.
 
 > [!NOTE]
-> This section comes from the firmware's code. A Ray-Ban Meta Gen 2 with `voice_notes_eap_enabled` on sends the start request (type 4), then asks the wearer to agree in the Meta AI app. No note has been recorded on glasses yet.
+> This section comes from the firmware's code. A Ray-Ban Meta Gen 2 with `voice_notes_eap_enabled` on sends type 4 and asks the wearer to open the Meta AI app, also with `voice_memo.enable_consents` off. No note has been recorded on glasses yet.
 
 ## Attention states
 
@@ -376,5 +376,5 @@ Reference code: [Assistant.kt](https://github.com/macedonga/visor/blob/main/core
 - Whether the glasses take a VARM that holds only the start of the answer.
 - Whether the glasses play an answer to ev15, and which of its fields they fill.
 - Whether the timer list on svc15 has the glasses ring a timer the phone keeps.
-- What the glasses expect after the start request on svc201, and which encoding their voice notes use.
+- Which encoding the glasses use for voice notes, and whether a note starts once the consent is written.
 - Which firmware sends an early ev57 while the microphone is open, and whether it depends on the phone's OS.

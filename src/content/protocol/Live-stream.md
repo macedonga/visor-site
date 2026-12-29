@@ -227,7 +227,7 @@ Unconfirmed: which reason each other real stop carries.
 
 ## Live AI
 
-Live AI runs the glasses' MMAI_LIVE app over the Bluetooth session, not over Wi-Fi. The Meta app asks for 432 x 576 at 2 fps and 250 kbit/s. An Oakley Meta HSTN also takes 1 fps at 125 kbit/s, which leaves more room for the microphone on the same link. Visor asks for that first. Its speech runs on svc15. See [Assistant-protocol](Assistant-protocol).
+Live AI runs the glasses' MMAI_LIVE app over the Bluetooth session, not over Wi-Fi. The Meta app asks for 432 x 576 at 2 fps and 250 kbit/s. An Oakley Meta HSTN also takes 1 fps at 125 kbit/s, which leaves more room for the microphone on the same link. Visor asks for that first. With `live_ai_voice_only` on, the phone does not start the camera at all. StartInteraction says so in field 22 (isLiveAiVoiceOnly). Its speech runs on svc15. See [Assistant-protocol](Assistant-protocol).
 
 The Live stream runs over Wi-Fi, because Bluetooth is too slow for video. See [Wi-Fi-Direct](Wi-Fi-Direct).
 
