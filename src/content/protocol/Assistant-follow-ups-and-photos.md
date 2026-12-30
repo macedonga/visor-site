@@ -10,11 +10,13 @@ This is the only way to get a follow-up when the glasses speak the answer in the
 
 After a streamed answer, the glasses can keep the microphone open on the s0 stream. They send no ev57 for that follow-up. The phone must work out the question from the audio.
 
-Each time the glasses open the microphone for an interaction, the phone listens. When an utterance ends, the phone waits for a possible ev57 and then takes one of three branches:
+Each time the glasses open the microphone for an interaction, the phone listens. When an utterance ends, the phone waits 1.2 s for a possible ev57 and then takes one of three branches. It does not wait in a session whose first question was left to the phone, because no ev57 comes there:
 
 1. The glasses already sent ev57 for this interaction, and it is not answered yet. The phone does nothing. The glasses' own recognition handles the question.
 2. The interaction has an answer that was spoken. The utterance is a follow-up. The phone opens a new sub-interaction with a random id, sends ev71 with the start time, and answers that id.
-3. No ev57 came and no answer was spoken. The whole question was left to the phone. A wake word alone is ignored. Otherwise, once the microphone stream ends and 1 s passes without a new word, or 3 s in all, the phone answers the utterance as the question. In a session turn, the answer to this first question goes under the turn id from StartInteraction field 18.40, not under the session id of the microphone stream. Two pairs on Android 16 firmware played no sound for answers under the session id (#197, #265). A session turn always gets the 3 s. Some glasses keep the microphone open after the question, so the phone waits for the stream end only 4 s. With a 10 s wait, one Ray-Ban Meta audio-only pair timed out before the answer came (#170).
+3. No ev57 came and no answer was spoken. The whole question was left to the phone. A wake word alone is ignored. Otherwise, once the microphone stream ends and 1 s passes without a new word, or 3 s in all, the phone answers the utterance as the question. In a session turn, the answer to this first question goes under the turn id from StartInteraction field 18.40, not under the session id of the microphone stream. Two pairs on Android 16 firmware played no sound for answers under the session id (#197, #265). The phone sends ev337 and ev71 for that turn when it takes the question, before it makes the answer. On one of these pairs four first answers stayed silent when ev71 went out only with the answer, while follow-ups, whose ev71 goes out early, were heard. A session turn always gets the 3 s. Some glasses keep the microphone open after the question, so the phone waits for the stream end only 4 s. With a 10 s wait, one Ray-Ban Meta audio-only pair timed out before the answer came (#170).
+
+The glasses close a session some seconds after an answer when they hear nothing more, with an ev360 that names the first turn and has a result other than 12. An answer that comes later is not heard, so the phone does not send it.
 
 A follow-up is answered only after the previous answer has reached the glasses. A follow-up that asks about the view can also ask for a photo.
 
@@ -160,6 +162,7 @@ Reference code: [GlassesEars.kt](https://github.com/macedonga/visor/blob/main/co
 ## Open questions
 
 - Whether the second ev71 for a follow-up matters. The phone sends ev71 when it takes the utterance, then again in the answer preamble.
+- Whether the early ev71 is all a session's first answer needs. It follows from one log and is not confirmed on glasses.
 - What `requiresOcr` announces.
 - Which glasses send two Opus streams in one packet.
 - Whether Italian questions use the bare s0 layout on the glasses is not confirmed.

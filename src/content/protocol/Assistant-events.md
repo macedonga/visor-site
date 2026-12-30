@@ -17,7 +17,7 @@ The direction is from the glasses' point of view. "To glasses" means the phone s
 | 63 | KeepMwaAliveEvent | from glasses | 1 extendTimeout, false | Sent every second while the glasses wait. Answering it does not extend the wait |
 | 65 | MmaiInteractionRequest | from glasses | 1 interaction id, 2 OCR result, 3 OCR patch uuids | The glasses' own OCR of the question photo. See [Assistant-follow-ups-and-photos](Assistant-follow-ups-and-photos#text-in-the-photo) |
 | 67 | ActionFulfillmentResponse | to glasses | 1 id, 2 true | Answers ev55 |
-| 71 | StartOfUserSpeech | to glasses | 1 interaction id | Sent after ev289 once per interaction, and as the first event of every answer |
+| 71 | StartOfUserSpeech | to glasses | 1 interaction id | Sent after ev289 once per interaction, and as the first event of every answer. For a follow-up and for a session's first question left to the phone, sent as soon as the question is heard |
 | 73 | RemoteImageCaptureRequest | to glasses | 1 false, 2 true, 3 false, 4 interaction id | Sent when a visual question has no photo yet. Unconfirmed: whether every request gets a photo back |
 | 74 | RemoteImageCaptureResponse | from glasses | Body not read. The photo itself comes on airship or svc53 | Marks the pending photo as taken. Body contents unknown |
 | 107 | TtsControl | unknown | Unknown | Not sent or read by the phone |
@@ -31,13 +31,15 @@ The direction is from the glasses' point of view. "To glasses" means the phone s
 | 304 | FrameKeepAliveResponse | from glasses | Not read | Ignored |
 | 307 | DeviceVoiceStateUpdate | from glasses | An interaction id, a state number, and sometimes the partial transcript or the glasses' own spoken line | Not acted on |
 | 333 | ConstellationSessionStateBroadcast | to glasses | The integer fields of the 339 it echoes, sorted by field number | Sent as the mirror of every 339 |
+| 337 | StartRemoteInteraction | to glasses | 1 interaction id | Sent with ev71 for a session's first question left to the phone, and for each turn of a 3p voice. The glasses drop it for a turn they opened themselves |
 | 339 | ConstellationSessionStateUpdate | from glasses | 1 state, 2 flag. States seen: 1, 2, 3 and 4 | Mirrored as 333 at once, during the audio burst |
 | 340 | ProactiveAiNotification | from glasses | Unknown | Not read |
 | 342 | OnPhoneUnderstandingResult | to glasses | 1 interaction id, 2 false, 3 intent string, 4 false. Sent at tagged type 0 | Sent before every answer, with the fixed intent IN:GET_WEATHER |
 | 343 | TtsRetailDemo | to glasses | Text to speak, on the session path | Not used by the phone. The glasses speak the text and close the session |
 | 311 | MCPRequestMessage | to glasses | 1 a JSON-RPC `tools/call` | Meta Ray-Ban Display: calls one of the tools named in ev57 field 54 |
 | 312 | MCPResponseMessage | from glasses | 1 the JSON-RPC answer, with the same id | The tool's result |
-| 360 | RemoteInteractionComplete | from glasses | 1 interaction id, and a result: 12 for a normal end, 95 after a timeout | Marks the turn closed, so a late answer is not spoken and one that plays stops. In a session turn, 12 stops nothing. Ends Live AI |
+| 359 | TtsStreamConsumed | from glasses | 1 interaction id, 2 i32 1 | Written to the log. Comes when a streamed answer has played or was stopped. An answer without it was not heard |
+| 360 | RemoteInteractionComplete | from glasses | 1 interaction id, 2 a result: 12 for a normal end, 95 after a timeout, 2 when a session closes, 16 for a start with no question, about 2 s after it | Marks the turn closed, so a late answer is not spoken and one that plays stops. In a session turn, 12 stops nothing. Ends Live AI |
 | 378 | IcaTransportAck | from glasses | The interaction id, whether the announcement was accepted or dropped, and why | Answers ev203 |
 | 380 | RemoteIntentHandlingRequest | to glasses | 1 request id, 2 interaction id, 3 the intent from ev57 field 55 | Meta Ray-Ban Display: hands a device intent back |
 | 381 | RemoteIntentHandlingResponse | from glasses | 1 request id, 2 success, 3 message | Answers ev380 |
@@ -45,6 +47,7 @@ The direction is from the glasses' point of view. "To glasses" means the phone s
 | 388 | TtsStartInfo | to glasses | 1 epoch ms (i64), 2 monotonic ms (i64), 3 interaction id | Sent after the preamble, at the start of a streamed answer |
 | 389 | TtsEndInfo | to glasses | 1 epoch ms, 2 monotonic ms, 3 i64 7000, 4 interaction id | Sent after the stream end. Field 3 (7000) has no known meaning |
 | 392 | KeepWearableAirSessionAlive | to glasses | While waiting: 1 "AwaitingResponse", 2 i32 20000, 3 i32 counter. After an answer: 1 "VoiceActionResponseMessage", 2 i32 monotonic ms low 16 bits, 3 i32 1 | Sent periodically while the answer is being made, and last in every answer |
+| 416 | Not known | from glasses | 1 interaction id | Not read. Seen about 0.1 s after the first sound of every answer that was heard, and never for a silent one |
 
 ## Message types on svc15
 
