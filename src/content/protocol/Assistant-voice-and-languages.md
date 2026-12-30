@@ -95,6 +95,19 @@ The glasses report their assistant language in message type 1026. The phone uses
 | ja_JP | ja_jp | ja_JP.0 | ja_JP.0, ja_JP.1 |
 | ko_KR | ko_kr | ko_KR.0 | ko_KR.0, ko_KR.1 |
 | zh_CN | zh_cn | zh_CN.0 | zh_CN.0, zh_CN.1 |
+| pl_PL | pl_pl | pl_PL.mai_01 | pl_PL.mai_01 |
+| pt_PT | pt_pt | pt_PT.mai_01 | pt_PT.mai_01 |
+| ar_001 | ar_001 | ar_001.0 | ar_001.0 |
+| ar_EG | ar_eg | ar_EG.0 | ar_EG.0 |
+| he_IL | he_il | he_IL.mai_01 | he_IL.mai_01 |
+| id_ID | id_id | id_ID.mai_01 | id_ID.mai_01 |
+| ms_MY | ms_my | ms_MY.mai_01 | ms_MY.mai_01 |
+| tl_PH | tl_ph | tl_PH.mai_01 | tl_PH.mai_01 |
+| th_TH | th_th | th_TH.mai_01 | th_TH.mai_01 |
+| kn_IN | kn_in | kn_IN.0 | kn_IN.0, kn_IN.1 |
+| te_IN | te_in | te_IN.0 | te_IN.0, te_IN.1 |
+| ta_IN | ta_in | ta_IN.0 | ta_IN.0 |
+| mr_IN | mr_in | mr_IN.0 | mr_IN.0 |
 
 English is built in. The other locales need a language pack from Meta. The glasses list their installed packs in the svc22 DeviceInfoResponse, fields 14 and 16.
 
@@ -104,7 +117,7 @@ A language pack holds the speech recognition and voices for one language. The ph
 
 1. The phone reads the firmware version and device type from the glasses' build string.
 2. The phone asks Meta with FetchConstellationFeatureUpdates on `ar-genai.graph.meta.com`. The request names the device type, the serial (`<serial>`), the firmware version and the feature `com.meta.constellation.feature.air.language_<suffix>`. The login's AR token goes in the authorization header.
-3. Meta answers with the file URL, the size, the resource name and version, and a SHA-256 checksum.
+3. Meta answers with the file URL, the size, the resource name and version, and a SHA-256 checksum. A language that Meta does not offer for that model and firmware is missing from the answer. In November 2026 a Gen 2 got 17 languages and a Display got 6.
 4. The phone downloads the zip. A cut download resumes with a Range request.
 5. The phone checks the SHA-256. A mismatch fails the install.
 6. The phone sends the zip to the glasses over Wi-Fi Direct as an airship transfer in namespace `language_resource`. The file name uses underscores, for example `it_language_resource.zip`.
