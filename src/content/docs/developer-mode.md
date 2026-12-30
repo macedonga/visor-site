@@ -102,7 +102,7 @@ A touch and hold on the glasses can go to your automation app. In Visor, open Se
 
 This needs Visor 4.4.0, and not Developer mode. In 4.3.0 the setting is there, but most glasses keep the gesture to themselves. In Tasker, use the event Intent Received with that name as the action.
 
-The glasses have no action for this, so they store Amazon Music's. Visor turns on two of their switches that hand it to the phone, which takes about a minute after you pick it, and remembers which of the two you picked. The choice is in Visor for Android only.
+The glasses have no action for this, so they store Amazon Music's. Visor turns on two of their switches that hand it to the phone, and remembers which of the two you picked. The first time this can take several minutes, because Visor has to read the glasses' configuration first. The choice is in Visor for Android only.
 
 ## Live frames
 
