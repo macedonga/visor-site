@@ -57,7 +57,32 @@ The Phone app places and answers calls over svc70. The call audio rides Bluetoot
 | 59 COMMS_HEALTH_REQUEST | 60 COMMS_HEALTH_RESPONSE | `{1 request id, 2 has state, 4 network, 5 Bluetooth, 6 network time, 7 state time}` |
 | 6 call engine subscription | 15 | An acknowledgement |
 | 13 outgoing error listener | 14 | An acknowledgement |
-| 22 calling service subscription | 36 | An acknowledgement |
+| 22 calling service state | 36 | An acknowledgement. The phone also names the caller, see [Announcing a call](#announcing-a-call) |
+
+### Announcing a call
+
+The glasses report a ringing call on type 22 and leave naming the caller to the phone. Ray-Ban Meta Gen 2 does so too, on firmware 75528080071300100. The body is `{1 call}`, and the call holds:
+
+| Field | Meaning |
+|---|---|
+| 1 | Whose call: 1 the phone's line (HFP), 2 Messenger, 3 WhatsApp, 5 Instagram |
+| 2 | State: 1 ringing, 2 active |
+| 4 | The caller's number, without its plus |
+| 6 | The call id |
+
+The phone looks up the contact and answers on svc15 with NetEvent 203, a PredefinedIntentRequest:
+
+| Field | Value |
+|---|---|
+| 2 | `IN:INCOMING_CALL` |
+| 4 | A map of slots, each a JSON text. `SL:CONTACT` is `{"name", "provider": 3, "providerSpecificContactID": the number, "isKnownContact"}`, and `SL:CALL_MODALITY` is `"AUDIO"` with its quotes |
+| 5 | `calling` |
+| 6 | The call id from type 22 |
+
+The glasses choose the words and the language, and answer with NetEvent 378. They drop the announcement when announcements are paused, in do not disturb, with a third-party voice, and when the call no longer rings.
+
+> [!IMPORTANT]
+> The glasses send type 22 whatever the setting `user_setup_ica_toggle_enabled` says. The phone reads it, and names nobody when it is off.
 
 ### Recent calls
 

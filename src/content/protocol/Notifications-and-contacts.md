@@ -76,6 +76,10 @@ The glasses gate each provider on an app id, sent in field 5. For Messenger and 
 
 Glasses without a display get chat messages only: providers 1 to 4. Meta's app mirrors other apps' notifications (type 14, provider 8) only to device types 5 (Meta Ray-Ban Display) and 6.
 
+### The phone's texts
+
+Ray-Ban Meta Gen 2 and Meta Ray-Ban Display connect Bluetooth MAP only to an iPhone. An Android phone sends each text itself, as a native message. Glasses without a display read it out when **Phone messages** is on in their messaging settings.
+
 ### Texts on Meta Ray-Ban Display
 
 A text the phone receives reaches the Display as a native message: type 1, provider 3, app id `com.android.sms`, native extras field 7 the SMS thread id and field 11 the sender number. The Display's Messages app drops it without these. It then loads the thread over svc70. See [Display-phone-services](Display-phone-services#texts).

@@ -21,6 +21,7 @@ The direction is from the glasses' point of view. "To glasses" means the phone s
 | 73 | RemoteImageCaptureRequest | to glasses | 1 false, 2 true, 3 false, 4 interaction id | Sent when a visual question has no photo yet. Unconfirmed: whether every request gets a photo back |
 | 74 | RemoteImageCaptureResponse | from glasses | Body not read. The photo itself comes on airship or svc53 | Marks the pending photo as taken. Body contents unknown |
 | 107 | TtsControl | unknown | Unknown | Not sent or read by the phone |
+| 203 | PredefinedIntentRequest | to glasses | 2 intent, 4 a map of slots as JSON texts, 5 domain, 6 interaction id | Names who is calling. See [Announcing a call](Display-phone-services#announcing-a-call) |
 | 258 | LiveaiSessionDiagnosticSample | from glasses | Diagnostics. Not read | Ignored. Contents unknown |
 | 262 | LiveAiClientReceivedFirstFrame | to glasses | 1 session id, 2 i32 1, 3 i32 0 | Sent last in the bring-up session announcement |
 | 263 | ServerConnectionStatus | to glasses | 1 session id, 2 bool, 3 bool, 4 i32 1 then i32 2, 7 bool | Sent twice in the bring-up session announcement |
@@ -37,6 +38,7 @@ The direction is from the glasses' point of view. "To glasses" means the phone s
 | 311 | MCPRequestMessage | to glasses | 1 a JSON-RPC `tools/call` | Meta Ray-Ban Display: calls one of the tools named in ev57 field 54 |
 | 312 | MCPResponseMessage | from glasses | 1 the JSON-RPC answer, with the same id | The tool's result |
 | 360 | RemoteInteractionComplete | from glasses | 1 interaction id, and a result: 12 for a normal end, 95 after a timeout | Marks the turn closed, so a late answer is not spoken and one that plays stops. In a session turn, 12 stops nothing. Ends Live AI |
+| 378 | IcaTransportAck | from glasses | The interaction id, whether the announcement was accepted or dropped, and why | Answers ev203 |
 | 380 | RemoteIntentHandlingRequest | to glasses | 1 request id, 2 interaction id, 3 the intent from ev57 field 55 | Meta Ray-Ban Display: hands a device intent back |
 | 381 | RemoteIntentHandlingResponse | from glasses | 1 request id, 2 success, 3 message | Answers ev380 |
 | 387 | MCPRequestReceivedAck | from glasses | | Acknowledges ev311 |
