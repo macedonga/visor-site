@@ -134,6 +134,15 @@ A touch and hold set to Amazon Music (`tap_and_hold_mapping` 4) reaches an Andro
 
 The glasses' assistant process reads both. This comes from the Gen 2 firmware.
 
+With `sg_partner_ecosystem.next_gen_music_platform_enabled` on, none of this happens. The glasses send the gesture on service 11001 (`partner_fulfillment_engine`) instead, on a channel they open:
+
+| Type | Direction | Message |
+| --- | --- | --- |
+| 2011 | Glasses to phone | An envelope: 1 the request's id, 2 the message's id, 3 the type of the message inside, 4 the message |
+| 2010 | Phone to glasses | The acknowledgement: 1 the request's id, 2 the type of the message inside, 3 the message's id |
+
+The phone acknowledges on the same channel. Without that the glasses send the envelope again, with the same message id. For a touch and hold the message inside has type 2001: field 1 is the request's id, field 3 `spotify`, `amazon_music` or `apple_music`, and field 5 `TAP_AND_HOLD`. Field 2, the input source, is left out.
+
 The phone answers on the subscription's channel, and again on every change of player or track. The cover is a JPEG of at most 300 by 300.
 
 | Player value | App |

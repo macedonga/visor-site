@@ -19,7 +19,7 @@ Each row has one status:
 
 ## Services with known messages
 
-57 services have a page, or are known to be in use.
+58 services have a page, or are known to be in use.
 
 | Id | Hex | Name | Status | Page |
 |---|---|---|---|---|
@@ -64,6 +64,7 @@ Each row has one status:
 | 9000 | `0x2328` | `datafetcher` | documented | [Display-internet](Display-internet) |
 | 9002 | `0x232a` | `panels` | documented | [Briefing-panel](Briefing-panel) |
 | 9012 | `0x2334` | `partner_ecosystem` | documented | [Display-phone-services](Display-phone-services) |
+| 11001 | `0x2af9` | `partner_fulfillment_engine` | documented | [Display-phone-services](Display-phone-services#music) |
 | 11004 | `0x2afc` | `maps_constellation` | documented | [Display-maps-and-location](Display-maps-and-location) |
 | 11006 | `0x2afe` | `phone_book_sync` | documented | [Display-phone-services](Display-phone-services) |
 | 11014 | `0x2b06` | `warp_in_air` | seen | [DataX-channels](DataX-channels) |
@@ -83,10 +84,10 @@ Each row has one status:
 
 ## Every other id
 
-The firmware tables name 267 more services. Nothing more is known about them.
+The firmware tables name 266 more services. Nothing more is known about them.
 
 <details>
-<summary>Show the 267 names</summary>
+<summary>Show the 266 names</summary>
 
 | Id | Hex | Name |
 |---|---|---|
@@ -248,7 +249,6 @@ The firmware tables name 267 more services. Nothing more is known about them.
 | 10413 | `0x28ad` | `service_versioning` |
 | 10414 | `0x28ae` | `smartglasses_llm` |
 | 11000 | `0x2af8` | `companion_notification` |
-| 11001 | `0x2af9` | `partner_fulfillment_engine` |
 | 11002 | `0x2afa` | `continuous_ai_camera` |
 | 11003 | `0x2afb` | `sdb` |
 | 11005 | `0x2afd` | `partner_fulfillment_proxy` |
