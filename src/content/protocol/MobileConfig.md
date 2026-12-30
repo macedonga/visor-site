@@ -109,6 +109,7 @@ Most params apply at once. A few make the glasses' assistant restart, such as ch
 | `wearables_ai_phone_call.session_centric_air_infra` | true on some pairs | Sends English turns down the session path. See [Assistant-voice-and-languages](Assistant-voice-and-languages) |
 | `quickclips_on_xn.enabled` | from Meta | Live photos. Without it photos come without a clip |
 | `metaai_mmai_live_enabled`, `enable_mmai_live_session`, `wearables_language_tutor.enabled` | false | Live AI |
+| `sg_partner_ecosystem.sn_amazon_android_execute_tap_and_hold_on_phone` and `.sn_amazon_android_stop_rfcomm_usage` | off | Send an Amazon Music touch and hold to an Android phone. Visor turns both on for "Send to another app". See [Display-phone-services](Display-phone-services#music) |
 | `wearables_hatch.live_ai_enabled_when_hatch_is_selected` | not known | By its name, allows Live AI while `hatch_enabled` is on. Visor turns it on while it is the assistant and Muse is on. The effect is not yet confirmed on glasses |
 | `hearing_on_sn.cf_enabled` | false | Conversation focus access |
 | `hearing_on_sn.cf_geogate_allowed`, `hearing_on_sn.cf_eap_enabled` | true, false | The region check and early access for conversation focus. On one lager pair the region refusal went away with both true |

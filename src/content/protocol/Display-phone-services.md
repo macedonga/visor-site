@@ -127,6 +127,13 @@ Title and artist come over AVRCP. With an Android phone the music screen ignores
 | 8, 12 | Display to phone | Playlist requests, answered on 9 and 13 |
 | 7, 11 | Display to phone | Connect an audio app, and the notification access state |
 
+A touch and hold set to Amazon Music (`tap_and_hold_mapping` 4) reaches an Android phone as type 1 with the package `com.amazon.mp3` and the payload `EXECUTE_TAP_AND_HOLD`. By default the glasses start the music themselves and send nothing unless that fails. Two MobileConfig flags of `sg_partner_ecosystem`, both off from the factory, change it:
+
+- `sn_amazon_android_execute_tap_and_hold_on_phone` puts the payload in the request.
+- `sn_amazon_android_stop_rfcomm_usage` makes the glasses skip their own try and ask the phone at once.
+
+The glasses' assistant process reads both. This comes from the Gen 2 firmware.
+
 The phone answers on the subscription's channel, and again on every change of player or track. The cover is a JPEG of at most 300 by 300.
 
 | Player value | App |

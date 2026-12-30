@@ -100,9 +100,9 @@ A receiver declared in your manifest does not get them, because Android delivers
 
 A touch and hold on the glasses can go to your automation app. In Visor, open Settings, Controls, **Tap and hold action**, and pick **Send to another app**. Each touch and hold then sends one broadcast, `com.macedonga.visor.event.TAP_AND_HOLD`, with `time` as its only extra. The row under the setting copies that name.
 
-This needs Visor 4.3.0, and not Developer mode. In Tasker, use the event Intent Received with that name as the action.
+This needs Visor 4.4.0, and not Developer mode. In 4.3.0 the setting is there, but most glasses keep the gesture to themselves. In Tasker, use the event Intent Received with that name as the action.
 
-The glasses have no action for this, so they store Amazon Music's, which they leave to the phone. Visor remembers which of the two you picked. The choice is in Visor for Android only.
+The glasses have no action for this, so they store Amazon Music's. Visor turns on two of their switches that hand it to the phone, which takes about a minute after you pick it, and remembers which of the two you picked. The choice is in Visor for Android only.
 
 ## Live frames
 
