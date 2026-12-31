@@ -234,6 +234,7 @@ This page collects what is not known about the protocol. The first section lists
 - Unknown: whether the announcer needs other settings before it speaks chat messages from a glasses with default settings.
 - Unknown: which fields the glasses use for the sender beyond the thread name.
 - Unknown: whether the glasses need the WhatsApp, Messenger and Instagram contact namespaces for their senders.
+- Unconfirmed: whether every model takes a contact's number without a calling code.
 
 ## Assistant
 
