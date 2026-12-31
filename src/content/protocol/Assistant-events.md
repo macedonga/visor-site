@@ -25,6 +25,7 @@ The direction is from the glasses' point of view. "To glasses" means the phone s
 | 258 | LiveaiSessionDiagnosticSample | from glasses | Diagnostics. Not read | Ignored. Contents unknown |
 | 262 | LiveAiClientReceivedFirstFrame | to glasses | 1 session id, 2 i32 1, 3 i32 0 | Sent last in the bring-up session announcement |
 | 263 | ServerConnectionStatus | to glasses | 1 session id, 2 bool, 3 bool, 4 i32 1 then i32 2, 7 bool | Sent twice in the bring-up session announcement |
+| 264 | LiveAiStateUpdate | from glasses | 1 interaction id, 2 state, 3 bool | A pause and its end. See [Assistant-follow-ups-and-photos](Assistant-follow-ups-and-photos#pauses) |
 | 265 | MwaInteractionCreationSuccess | to glasses | 1 session id, 2 true, 3 false, 4 uppercase uuid, 5 host name, 6 "ble", 10 session string, 11 false, 13 true, 14 false | Sent first in the bring-up session announcement |
 | 289 | SessionModeUpdateResponse | from glasses | 1 id, 2 mode. Mode 2 is Live AI. Carries isWarpEnabled | Read. A confirmation for a turn is sent back as ev71 |
 | 302 | FrameKeepAliveEvent | to glasses | 1 i64 time, 2 i32 counter | Sent during Live AI |

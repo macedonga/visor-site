@@ -139,7 +139,42 @@ Live AI is a continuous session. The glasses stream the camera and the microphon
 5. Periodically the phone sends ev302 FrameKeepAlive and ev392 KeepWearableAirSessionAlive.
 6. The session ends on ev289 with another mode, on ev339 with state 0, on ev360 RemoteInteractionComplete, or when the link goes. The phone then stops the camera stream.
    The phone can end it too, with an ev60 whose field 1 is the Live AI interaction's own id. The glasses' firmware (75528080071300100) takes that for a normal end when the fulfillment result has no interactionResult (field 12). An ev60 for another id does nothing there. Visor sends it when the wearer asks to stop Live AI. Not yet confirmed on glasses.
-   The glasses end the session themselves when their camera service reports an error, with a spoken line such as "Glasses camera unavailable. Unable to start Live AI." ev360 field 2 then holds another result than 12.
+   The glasses can also end the session themselves. ev360 field 2 then holds another result than 12.
+
+### Pauses
+
+ev264 LiveAiStateUpdate `{1: interaction id, 2: state, 3: bool}` tells where the session is. The states are from the firmware's own names:
+
+| State | Name |
+|---|---|
+| 1 | RUNNING |
+| 2 | PAUSED |
+| 3 | RESUMED |
+| 4 | SYSTEM_INITIATED_PAUSED |
+| 5 | VIDEO_OCR_PAUSED |
+| 6 | INTERACTION_PAUSED |
+| 7 | STOPPED |
+
+For an incoming call, the glasses send state 2 and stop the camera stream with the reason "user pause" (13). They start audio and video again themselves when the session goes on. The phone must not start the camera in the meantime. In one log it did, and the session ended 4 s later with result 54. An answered call ends the session with result 48.
+
+### Why a session ended
+
+The results of ev360 that Live AI uses, by the firmware's names:
+
+| Result | Name | What the glasses say |
+|---|---|---|
+| 12 | SUCCESS | |
+| 32, 34 | HINGE_CLOSE, DOFF | |
+| 40, 41, 43 | LIVE_AI_SERVER_UNRECOVERABLE_ERROR, PAYLOAD_STALL, HEALTH_UPDATE_TIMEOUT | |
+| 42 | LIVE_AI_SERVER_INITIATION_TIMEOUT | "Glasses camera unavailable. Unable to start Live AI. Try again later." |
+| 44, 45, 46 | LOW_BATTERY, CAPTURE_LED_BLOCKED, THERMAL_THRESHOLD | |
+| 47 | CAMERA_FAILURE | A line of its own |
+| 48 | PHONE_CALL | |
+| 49, 53 | PAUSED_TIMEOUT, USER_PAUSE | |
+| 54 | HIGHER_PRIORITY_APP_LAUNCH_PREEMPT | Nothing |
+| 71, 72 | MSS_START_TIMEOUT, MSS_FAILED_TO_START | The line of 42 |
+
+The line of 42 is the general one for a session that did not get started, so it does not always mean the camera. Result 42 comes when the phone's acknowledgements (step 3) stay out, also when the camera already ran before the session. The names and the lines are read from the firmware (75528080071300100). Only 12 and 54 have been seen from glasses. An empty cell means that nobody looked for a line.
 
 ## MobileConfig switches for the assistant
 
