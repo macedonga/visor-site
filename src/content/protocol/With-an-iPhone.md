@@ -135,7 +135,7 @@ svc28 type 2025 reports the same links in DeviceState field 19: see [Device stat
 - **Replies** to texts depend on the iPhone: the glasses ask the user to turn on iMessage, or Meta AI's notifications, in the iPhone's settings.
 - **Calls** use the glasses' HFP hands-free client, with any phone. The glasses dial a contact they hold themselves, so the iPhone has nothing to confirm. From firmware 131 the phone can also hand them any number, on svc15 type 1041 `{1 number, 2 interaction id}`. They answer nothing, so the phone watches its own calls to see one start. An iPhone app in the background cannot open a `tel:` link on its own. The glasses report their battery with `AT+XAPL` and `AT+IPHONEACCEV`, so iOS shows it.
 - **Contacts and recent calls** come over PBAP, once the user lets the glasses sync contacts in the iPhone's Bluetooth settings. Meta's iPhone app also copies the contacts into `contacts_native`, as with an Android phone: see [Notifications and contacts](Notifications-and-contacts). Answer svc11006 with field 4 = 2 and no call log, and svc70 type 11 with an empty list.
-- **Music** runs over AVRCP. The glasses' Apple Media Service client is off. Meta Ray-Ban Display takes cover art over AVRCP 1.6 BIP; its music screen waits for svc9012 only with an Android phone.
+- **Music** runs over AVRCP. The glasses' Apple Media Service client is off. Meta Ray-Ban Display takes cover art over AVRCP 1.6 BIP; its music screen waits for svc9012 only with an Android phone. iOS lets no app control another's player, but from firmware 130 the glasses do it for the phone: svc15 type 1120 `{1 operation, 2 command id}` makes them press the media key over AVRCP. The operations are 1 pause, 2 resume, 5 next, 6 previous, 8 play and, from firmware 131, 14 rewind. 6 presses the previous key twice, 14 once. Shuffle and repeat (9 to 13) go through a music partner instead, and 3, 4 and 7 (like, dislike, neither) are refused.
 - **Time** comes on svc15000, as with any phone.
 
 ## Meta Ray-Ban Display apps
@@ -158,6 +158,7 @@ With platform 1:
 - Does type 1520 alone bring up the iPhone's prompt to share notifications?
 - Does Ray-Ban Meta Gen 2 act on type 1510?
 - Do the glasses dial the number of a type 1041? It is read from firmware 131, not yet tried on a pair.
+- Do the glasses press the key of a type 1120 while an answer is open? It is read from firmware 130 and 131, not yet tried on a pair.
 - Does iOS launch the 1015 app silently, with an alert, or not at all?
 - With type 10 and no iAP2, MAP or ANCS link, do features fail or fall back to the phone app?
 - Which message sets `sg_allow_mirrored_notifications`? It has no svc31 field, and Meta's iPhone app does not write it on svc31.
