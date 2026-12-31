@@ -262,6 +262,15 @@ Live AI brings no tool list. Visor offers its model the Display's own tools that
 
 Firmware `72387580112400100` adds Meta's Muse assistant, also named Hatch. While Meta AI is the assistant, the glasses refuse a custom wake word with "to enable this feature, opt in to Muse in the Meta AI app", unless the setting `hatch_enabled` is true. See [Settings-and-RLDrive](Settings-and-RLDrive).
 
+To delete the wearer's phrase, turn `hatch_enabled` off, then send ev365: 1 is 0, 2 is 1, 3 an empty string, 4 empty bytes, 5 a new id. The glasses put their own wake word back, delete the recording, and turn `custom_wake_word_enabled` off. They answer with ev368: 1 success, 2 the error.
+
+`custom_wake_word_enabled` does not stay off by itself. On firmware `75528080071300100` the glasses turn it on again in two cases:
+
+- at each start, while the recording is on them
+- when `hatch_enabled` is on, for their own "Hey Muse"
+
+The deletion was seen on a Gen 2. The order and the two cases come from the firmware's code.
+
 With `hatch_enabled` true, the glasses ask the server to voice each notification they read out. They start an interaction (field 5 is 10) and send ev15 TtsRequest:
 
 | ev15 field | Content |
