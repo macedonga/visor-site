@@ -109,10 +109,13 @@ Unconfirmed: whether the glasses build their voice name model from this list aft
 
 Each contact is an object of type `contact`. Its uri is the phone's contact id. Its data is a FlexBuffers map with these keys: `name`, `nicknames`, `relationship`, `phoneNumbers`, `contactType`, `isFavorite`, `profilePictureUri`, `shareableEncryptedChatID`, `scoreSharedAt`, `isE2EE` and `groupParticipants`. The phone writes empty values for the keys it does not fill.
 
-`phoneNumbers` holds one entry per number. Each entry has five comma-separated fields: the type, a calling code, the number, an empty field, and the label. The entries are joined by semicolons. The glasses dial the third field: with the label there, a call by name dials the label's letters as keypad digits.
+`phoneNumbers` holds one entry per number. Each entry has five comma-separated fields: the type, a calling code, the number, the extension (Visor leaves it empty), and the label. The entries are joined by semicolons. The glasses dial the third field: with the label there, a call by name dials the label's letters as keypad digits.
 
 - Types: `WORK`, `HOME`, `CELL`, and `CUSTOM` for any other number.
-- The calling code is the E.164 prefix of the number. The codes 1 and 7 have one digit. These codes have two digits: 20 27 30 31 32 33 34 36 39 40 41 43 44 45 46 47 48 49 51 52 53 54 55 56 57 58 60 61 62 63 64 65 66 81 82 84 86 90 91 92 93 94 95 98. Other codes have three digits.
+- The calling code is the E.164 prefix of the number. For a number saved without a plus, as many are on an iPhone, Visor leaves it empty. Unconfirmed: whether the glasses take such an entry on every model.
+- The codes 1 and 7 have one digit. These codes have two digits: 20 27 30 31 32 33 34 36 39 40 41 43 44 45 46 47 48 49 51 52 53 54 55 56 57 58 60 61 62 63 64 65 66 81 82 84 86 90 91 92 93 94 95 98. Other codes have three digits.
+
+With a contact here, "call Anna" stays on the glasses: they find the name and dial over the phone's hands-free link (HFP), and the phone gets no request on svc15.
 
 The sync runs as follows:
 
@@ -139,7 +142,7 @@ The glasses join the slices by id before they decode the message. Without the sp
 
 Unconfirmed: whether the glasses accept an explicit index 0 on the first slice. Their own first slice carries no index.
 
-Reference code: [GlassesNotification.kt](https://github.com/macedonga/visor/blob/main/app/src/main/kotlin/com/macedonga/visor/notify/GlassesNotification.kt), [Contacts.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/jvmMain/kotlin/com/macedonga/visor/core/settings/Contacts.kt), [RlDrive.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/commonMain/kotlin/com/macedonga/visor/core/settings/RlDrive.kt)
+Reference code: [GlassesNotification.kt](https://github.com/macedonga/visor/blob/main/app/src/main/kotlin/com/macedonga/visor/notify/GlassesNotification.kt), [Contacts.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/commonMain/kotlin/com/macedonga/visor/core/settings/Contacts.kt), [ContactSync.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/commonMain/kotlin/com/macedonga/visor/core/settings/ContactSync.kt), [RlDrive.kt](https://github.com/macedonga/visor/blob/main/core/settings/src/commonMain/kotlin/com/macedonga/visor/core/settings/RlDrive.kt)
 
 ## What the glasses do with the messages
 
