@@ -303,6 +303,7 @@ This page collects what is not known about the protocol. The first section lists
 - What the Display uses the svc11006 call log for.
 - Whether an MMS photo share reaches the recipient end to end.
 - What the Display does with the playlist answers, which the phone sends empty.
+- When a touch and hold on service 11001 comes without the app's name. The empty field is read from firmware 131; one pair of Gen 2 glasses sent such a request.
 - The meaning of the svc70 response kind, field 5 of LoadMessagesResponse.
 
 ### [Display maps and location](Display-maps-and-location)
