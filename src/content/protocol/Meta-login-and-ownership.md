@@ -38,7 +38,7 @@ The login runs on Meta's own page and ends at the redirect URI. The phone then e
 2. The user signs in on Meta's page.
 3. The login ends at the redirect URI. The phone reads `code` and `state` from that URL. The redirect page is not loaded, and the phone does not read the page content.
 4. The phone rejects a redirect whose `state` differs from the one it sent. A redirect without a `code` fails.
-5. The phone posts the code to `api.accounts.meta.com/native/oidc/token-exchange/` with the fields `mt_app_id`, `oidc_auth_code` and `redirect_uri`. The response must hold `access_token` and `user_id`. A 500 answer means the code belongs to another flow.
+5. The phone posts the code to `api.accounts.meta.com/native/oidc/token-exchange/` with the fields `mt_app_id`, `oidc_auth_code` and `redirect_uri`. The response must hold `access_token` and `user_id`. A 500 answer, `Token Exchange Failed`, comes for a code from another flow. It was also seen with a Meta account that had never finished the first steps in the Meta AI app, and stopped once they were done.
 6. The `access_token` from step 5 is the FRLA.
 
 ### Token kinds
