@@ -280,6 +280,7 @@ This page collects what is not known about the protocol. The first section lists
 
 - Whether the second ev71 for a follow-up matters. The phone sends ev71 when it takes the utterance, then again in the answer preamble.
 - Whether the early ev71 is all a session's first answer needs. It follows from one log and is not confirmed on glasses.
+- Whether the voice or the glasses decide that a session gets no ev57. In the logs of one pair all 112 sessions ran with `en_US.mai_01` and none got one.
 - What `requiresOcr` announces.
 - Which glasses send two Opus streams in one packet.
 - Whether Italian questions use the bare s0 layout on the glasses is not confirmed.
