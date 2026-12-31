@@ -49,6 +49,8 @@ Each s0 chunk holds one or more Opus packets in one of three layouts. A record t
 
 Offsets in a timed record: the Opus length is at byte 8, the range at byte 12, and the packet starts at byte 16. A bare record starts its packet at byte 4. One capture showed a bare record as `[u32 BE len][u32 range][opus]`, with `len` counting both: its packet starts at byte 8. A reader can try byte 4, then byte 8, and keep the offset that decodes.
 
+Firmware from 2024 sends the same bytes, but `len` counts only the Opus (#288). The packet starts at byte 8 and the record ends 4 bytes later than `len` says. A reader can tell by where the next length is: at `4 + len`, or at `8 + len`.
+
 In a grouped record, `len` counts the bytes after itself. The five bytes after the time are `01 00 00 00 00` in every record seen and are not decoded. The first packet length is at byte 13. The packets seen from orca are 40 bytes long and start with TOC byte `0xb8`, 20 ms of CELT wideband audio. The phone takes a record as grouped when its byte 8, read as a timed record's Opus length, does not fit the chunk.
 
 Some groups use the other byte order and carry the range: `[u32 LE len][u32 LE ms][1 byte][u32 BE rest]`, then `[u32 BE opus len][u32 BE range][opus]` up to `len` (#201). `rest` is `len` minus 9, and in a group with one packet the Opus length is `rest` minus 8. The packet starts at byte 21. The packets seen start with TOC byte `0x48`, 20 ms of SILK wideband audio. A group with `len` 9 is empty.
@@ -204,7 +206,8 @@ Reference code: [GlassesEars.kt](https://github.com/macedonga/visor/blob/main/co
 - What `requiresOcr` announces.
 - Which glasses send two Opus streams in one packet.
 - Whether Italian questions use the bare s0 layout on the glasses is not confirmed.
-- Whether a bare record carries a range before its packet, and on which firmware.
+- On which firmware a bare record carries a range that `len` counts.
+- Whether glasses on 2024 firmware speak whole answers when the VARM follows the audio.
 - The meaning of the range field in the timed record is unknown.
 - The exact effect of the chatty follow-up switches and the Live AI switches is not known.
 - Which switches need a restart to take effect, and whether writes apply without one, is not known for each switch.
