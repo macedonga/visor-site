@@ -278,12 +278,14 @@ With `hatch_enabled` true, the glasses ask the server to voice each notification
 | 1 | The text, with names and messages in braces |
 | 2 | An id |
 | 3 | Provider |
-| 4 | Language |
+| 4 | The glasses' voice, such as `en_GB.1`. Its first part is the language of the line |
 | 5 | Speed |
 | 6 | isSystemTts |
 | 7 | Content locale |
 | 8 | Source, such as `hatch_async` |
 | 9 | Voice id |
+
+The line can carry marks for the glasses' own voice, as in `instagram<@GENERIC>`. Visor leaves them out. It says the line in the language of field 4, and a message in braces in the language it is written in.
 
 With no answer, they read the notification out late, and the interaction completes with status 12 about 23 s after it started. Seen in one log of firmware `74410780093900100`.
 

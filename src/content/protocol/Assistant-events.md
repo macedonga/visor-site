@@ -6,7 +6,7 @@ The direction is from the glasses' point of view. "To glasses" means the phone s
 
 | id | Firmware name | Direction | Carries | Phone use |
 |---|---|---|---|---|
-| 15 | TtsRequest | from glasses | 1 text, 2 an id, 3 provider, 4 language, 5 speed, 6 isSystemTts, 7 content locale, 8 source, 9 voice id | A line for the phone to voice, such as a notification with Muse on. Answered with audio. See [Custom wake words and Muse](Assistant-protocol#custom-wake-words-and-muse) |
+| 15 | TtsRequest | from glasses | 1 text, 2 an id, 3 provider, 4 the glasses' voice, such as `en_GB.1`, 5 speed, 6 isSystemTts, 7 content locale, 8 source, 9 voice id | A line for the phone to voice, such as a notification with Muse on. Answered with audio. See [Custom wake words and Muse](Assistant-protocol#custom-wake-words-and-muse) |
 | 52 | FinalTranscription | to glasses | 1 transcript, 2 i32 0, 4 empty string, 7 false, 8 interaction id. Sent at tagged type 0 | Sent before every answer |
 | 53 | VoiceActionResponseMessage (VARM) | to glasses | The answer struct. Field layout in [Assistant-protocol](Assistant-protocol#the-answer) | Sent at type 1010. When depends on ev57 field 30, see [The answer order](Assistant-protocol#the-answer-order) |
 | 55 | ActionFulfillmentRequest | from glasses | The VARM's display action | Answered with ev67 |
