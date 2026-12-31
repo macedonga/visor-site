@@ -73,7 +73,7 @@ The DataX message types below ride on the svc15 channels. The full enum has 102 
 | 1036 | MESSAGE_DEVICE_MMAI_ENABLED | from glasses | Ignored. Body unknown |
 | 1037 | MESSAGE_DEVICE_ASSISTANT_READY | from glasses | Ignored. Body unknown |
 | 1038, 1039 | MESSAGE_MWA_LIVE_MODE_AIR_RESOURCES_UNAVAILABLE and _AVAILABLE | to glasses | Bring-up resources, each with a uuid in field 1 |
-| 1041 | MESSAGE_NATIVE_CALL_REQUEST | to glasses | NativeCallRequest `{1 number, 2 interaction id}`. The glasses' phone app dials the number over hands-free. No answer comes. From firmware 131; see [With-an-iPhone](With-an-iPhone#texts-calls-and-music) |
+| 1041 | MESSAGE_NATIVE_CALL_REQUEST | to glasses | NativeCallRequest `{1 number, 2 interaction id}`. The glasses' phone app dials the number over hands-free. No answer comes. From firmware 131, unconfirmed on glasses; see [With-an-iPhone](With-an-iPhone#texts-calls-and-music) |
 | 1100 | TARSyncRequest | to glasses | The timers and alarms the phone keeps. See [Timers and alarms](Assistant-protocol#timers-and-alarms) |
 | 5000, 5001 | INIT_STREAM_REQUEST and RESPONSE | both | Register s0 |
 | 5002 | STREAM_HEADER | both | From glasses: the microphone stream, with the stream id in field 1 and the interaction id in field 2. To glasses: the answer's header, with the same stream id, field 4 = 1 (audio encoding), field 7 = 1 and field 19 = 1 |
