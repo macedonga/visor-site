@@ -35,7 +35,8 @@ Values are text in the form the kind gives: `"true"`, `"3"`, `"1.5"`, or one of 
 
 `set` sends the value and returns the setting with `pending` true. The glasses take a moment, and Visor reads the
 setting back: `changes` then brings it with the new value and `pending` false. If the glasses keep the old value,
-`changes` brings the old value.
+`changes` brings the old value. A text you set to empty can come back as null, for a setting whose default Visor does
+not know: the glasses then hold nothing for it.
 
 Glasses with no settings store, such as audio-only ones, cannot report a setting back. There `value` is the firmware's
 default until an app or the person sets it, `set` returns the setting with the new value and `pending` false, and the
