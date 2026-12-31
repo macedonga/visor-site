@@ -187,11 +187,12 @@ Every turn ends with ev60, streamed answers too. Without it the glasses stay in 
 | 3 | requiresAnswer. The glasses open the next turn by themselves, without the wake word |
 | 7, 8 | The answer was already played from the stream. Both false when the glasses speak the text |
 | 11 | shouldSmartFollowUp. The glasses may listen for another question. Visor sends false when `assistant_follow_up_enabled` is off |
+| 12, 13 | interactionResult and interactionError: how the turn went. Left out, it counts as 12, success |
 | 27 | onDeviceUxMessage: a card for Meta Ray-Ban Display to draw |
 
 With field 3 or 11 set, the glasses open the next turn themselves. Its StartInteraction field 3 and its ev57 field 11 are 3 after an answer that asked something and 5 after any other.
 
-Session turns and Live AI end the whole session with ev60. The phone does not send one there.
+Session turns and Live AI end the whole session with ev60. The phone does not send one after an answer there. When the wearer asks to stop Live AI, it does: see [Live AI](Assistant-follow-ups-and-photos#live-ai).
 
 An answer that is cut off gets no ev60 either. When the glasses close the turn, or a new question comes while the answer plays, the phone stops the audio and sends only the stream end, type 6000. A stream left without its end holds the next one.
 
