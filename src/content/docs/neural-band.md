@@ -36,6 +36,9 @@ worn, and the Display ends it when another app comes to the front; Visor opens i
 Collect only while your app needs the gestures, for example while one screen is in front. With the band shared,
 the gestures come straight from it and no session is needed.
 
+Visor on an iPhone opens no such session: there the gestures come from a shared band only, and without sharing the
+stream ends with `unsupported` and the reason `not_shared`.
+
 A `Gesture`:
 
 | Field | Type | Meaning |

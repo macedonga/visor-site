@@ -17,12 +17,36 @@ In Visor, open Settings, Apps, and find **Programs and agents**:
 3. **Add a program**: give it a name and its scopes. Visor shows the program's token once; copy it then. Visor keeps
    only its hash.
 
-Remove a program to take its access back: its streams end at once.
+Tap a program to change its scopes or remove it: the streams it may no longer read end at once.
 
 A program cannot turn Visor on while the person has it [off](connection.md#when-visor-is-off).
 
 To reach the door from a computer without the local network, forward the port over adb:
 `adb forward tcp:7333 tcp:7333`.
+
+## On an iPhone
+
+From Visor 4.8.0, the iPhone app has the same door, with the same port, tokens and messages. In Visor, open Settings,
+**Programs and agents**, and turn on **Let programs connect**. That one switch opens the door to the local network,
+after Visor asks: an iPhone has no door for its own apps alone.
+
+iOS pauses an app that is not on the screen. When the person leaves Visor, the door stays open for as long as iOS
+allows, a short while, and then closes with its connections. It opens again when Visor is back on the screen, so let
+your program connect again when its connection ends. While **Programs and agents** is open in Visor, the iPhone keeps
+its screen on.
+
+An iPhone answers everything under `state`, `pairs`, `motion`, `camera`, `voice`, `assistant`, `settings`,
+`conversations` and `listening`. Of the other scopes it answers this much:
+
+| Scope | On an iPhone |
+|---|---|
+| `band` | `band.gestures` needs the band [shared with the phone](neural-band.md); without it the stream ends with `not_shared`. |
+| `inputs` | The Display's buttons, and every input of the other glasses. The Display's touchpad and the band's navigation do not come. |
+| `display` | The teleprompter, `display.prompter.*`. No layouts, videos or Briefing cards. |
+| `microphone`, `notify`, `raw` | Nothing. |
+
+There are no webhooks. A method an iPhone does not have fails with `unknown_method`: `visor.supports(...)`, or
+`methods` and `topics` in the answer to `hello`, say what there is.
 
 ## JSON-RPC over WebSocket
 

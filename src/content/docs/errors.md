@@ -32,7 +32,7 @@ Some failures carry a `reason` that says what the person can change:
 | Reason | With | What to tell the person |
 |---|---|---|
 | `not_set_up` | `unsupported` | Set the band up in Visor's band settings: only the Display holds it now. |
-| `not_shared` | `unsupported` | Turn on Visor > Settings > Neural Band > Share with the phone, for `band.motion`. |
+| `not_shared` | `unsupported` | Turn on Visor > Settings > Neural Band > Share with the phone, for `band.motion`, and on an iPhone for `band.gestures` too. |
 | `not_allowed` | `refused` | Allow the web app in Visor > Settings > Apps > the app > Visor access. |
 
 Visor adds codes and reasons over time. Treat a code you do not know as `failed`.
