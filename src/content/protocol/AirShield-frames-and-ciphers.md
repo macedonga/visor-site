@@ -58,7 +58,7 @@ The HMAC key is the direction's HMAC key, or its AES key without Multikey. The t
 
 Glasses that offer parameters 5 use a DATA frame with no header byte. The tag is at offset 0, the block count at offset 8 and the ciphertext at offset 9, so the SDU length is 9 + 16 x n. The first byte is part of the tag and can have any value, bit 7 included. There are no COMMAND frames or sub-streams to tell apart.
 
-The MAC input starts at the sequence, with no MAC word. See [Link-setup-and-AirShield](Link-setup-and-AirShield#firmware-from-2024).
+The MAC input starts at the sequence, with no MAC word. A peer that offers 3 has the header byte but no MAC word either. See [Link-setup-and-AirShield](Link-setup-and-AirShield#peers-that-offer-less).
 
 ## DATA and COMMAND frames
 

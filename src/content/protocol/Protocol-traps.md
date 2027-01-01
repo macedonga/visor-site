@@ -9,7 +9,7 @@ Most of the protocol fails silently. A wrong byte does not get an error back: th
 > **EndLinkSetup follows trust.** Sent before the svc36 exchange, it gets a stream-0 LOST and silence. See [Link-setup-and-AirShield](Link-setup-and-AirShield#why-endlinksetup-follows-trust).
 
 > [!WARNING]
-> **Follow the peer's parameters and quirks.** Against a peer that offers 27, a phone with two keys fails at the first frame. Against a QCS7 peer, both the HKDF info and the MAC word change. See [Link-setup-and-AirShield](Link-setup-and-AirShield#parameters).
+> **Follow the peer's parameters and quirks.** Against a peer that offers 27, a phone with two keys fails at the first frame. A peer that offers 5 or 3 also has other keys and frames. Against a QCS7 peer, both the HKDF info and the MAC word change. See [Link-setup-and-AirShield](Link-setup-and-AirShield#parameters).
 
 > [!WARNING]
 > **Framing is `4 + length`, not `header_len + length`.** The DataX length already counts the extension tags. See [Transport-and-framing](Transport-and-framing#datax-sdu).

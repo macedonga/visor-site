@@ -15,7 +15,7 @@ The band is a bonded LE peer, like the glasses. The phone reads the PSM over GAT
 | | Glasses | Neural Band |
 |---|---|---|
 | AirShield version, RequestEncryption field 7 | 17 | 17 (0x11) |
-| Parameters | 31 | 27, without Multikey: one HKDF key is both the AES and the HMAC key |
+| Parameters | 31 | 27, without Multikey: one HKDF key is both the AES and the HMAC key. One band offers 3. See [Link-setup-and-AirShield](Link-setup-and-AirShield#peers-that-offer-less) |
 | Key hint | One | One |
 | Its EndLinkSetup | On 0x8001 | On a channel of its own, 0x9001, with no service tag |
 | Its channel numbers | From 0x0002 | From 0x1001 |
@@ -186,4 +186,4 @@ Reference code: [Band.kt](https://github.com/macedonga/visor/blob/main/core/prot
 - The full svc41109 message table and its error codes.
 - When the Display asks for each lease type.
 - Whether the band and the Display bring up their link through a phone that is not Meta's relay, and whether the band then sends gestures on both sessions.
-- Why the band ended an iPhone's link 1 to 2 s after the svc36 identity request, in both tries of one change of owner seen on hardware, with the band bonded to a Display. To an Android phone it answers that request within 0.2 s.
+- Whether a band that offers parameters 3 takes a link that announces 3, and which firmware offers it. It ended links that announced 31 within 1 to 2 s of the svc36 identity request.
