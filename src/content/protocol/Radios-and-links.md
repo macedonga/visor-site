@@ -57,7 +57,7 @@ The PSM is the protocol service multiplexer of the L2CAP channel. The phone read
 | Glasses | 128 (0x80) |
 | Neural Band, Ray-Ban Meta Burbank Audio | 129 (0x81) |
 
-1. The value is one or two little endian 16-bit words, for example `00 00 81 00`. Meta's app reads the first as the PSM of the plain channel and the second as the PSM of the secured one. A device may send only the first, or a 0 for the one it does not have. Visor takes the first word in the range 0x80 to 0xFF. If none is there, it takes the first in 0x01 to 0x7F.
+1. The value is one or two little endian 16-bit words, for example `00 00 81 00`. Meta's app reads the first as the PSM of the plain channel and the second as the PSM of the secured one. It opens the plain one on the Neural Band and the secured one on the Display. A device may send only the first, or a 0 for the one it does not have. Visor takes the first word in the range 0x80 to 0xFF. If none is there, it takes the first in 0x01 to 0x7F.
 2. The phone opens the channel without link encryption. The AirShield layer encrypts the traffic.
 3. A GATT read on a fresh link can take several seconds. A phone can try PSM 0x80 first and read the characteristic only when the channel is refused.
 4. L2CAP keeps message boundaries on the air. The phone still reads the socket as a stream and cuts SDUs with the same length rule as RFCOMM. See [Transport-and-framing](Transport-and-framing).

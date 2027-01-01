@@ -20,7 +20,7 @@ Reading the PSM characteristic needs an encrypted link. On an iPhone, the first 
 
 A phone that subscribes to the PSM characteristic becomes the glasses' keep-alive device. When its L2CAP channel drops while LE stays up, the glasses notify on the characteristic every 10 s, until the channel is open again. Each notification is the phone's cue to reopen it.
 
-A keep-alive notification is one byte, `00`. It is not the PSM, which comes only from a read. A notification that arrives while a read waits is not the read's answer: take only a value of 4 bytes or more as the PSM. The glasses also send the byte when their own side asks for a ping (Nexus `FOA_GATT_PING`, 4296, with the all-zero UUID). An iPhone app woken in the background by it has a few seconds of run time. Ask iOS for more before the press's audio comes.
+A keep-alive notification is one byte, `00`. It is not the PSM, which comes only from a read. A notification that arrives while a read waits is not the read's answer: take only a value of 2 bytes or more as the PSM. The glasses send 4, and a Neural Band can send 2. The glasses also send the byte when their own side asks for a ping (Nexus `FOA_GATT_PING`, 4296, with the all-zero UUID). An iPhone app woken in the background by it has a few seconds of run time. Ask iOS for more before the press's audio comes.
 
 The glasses do not check who made the phone. They read the phone's Device Information and PnP ID only to log them.
 
