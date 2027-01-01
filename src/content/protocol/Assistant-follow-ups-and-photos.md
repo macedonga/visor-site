@@ -159,6 +159,8 @@ ev264 LiveAiStateUpdate `{1: interaction id, 2: state, 3: bool}` tells where the
 
 For an incoming call, the glasses send state 2 and stop the camera stream with the reason "user pause" (13). They start audio and video again themselves when the session goes on. The phone must not start the camera in the meantime. In one log it did, and the session ended 4 s later with result 54. An answered call ends the session with result 48.
 
+While a session runs, the glasses announce no calls and no messages. Their assistant drops both, with the log lines "ICA within live ai session disabled, dropping notification" and "IMA within live ai session disabled, dropping notification". The rule is read from the firmware, and one owner hears neither during a session. For calls it has a flag, `assistant_on_sn.live_ai_ica_notifications_enabled`, not tried on glasses. A dropped message is not read later, so Visor sends the messages of a session after it ends. Visor sends a message after 2 minutes at most on a Display, which also shows it.
+
 ### Why a session ended
 
 The results of ev360 that Live AI uses, by the firmware's names:
