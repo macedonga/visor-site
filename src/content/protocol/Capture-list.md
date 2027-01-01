@@ -2,7 +2,7 @@ The capture list is the list of photos, videos and live photos that the glasses 
 
 ## Messages on svc18
 
-The phone sends requests of types 1, 3, 0x80, 0x83, 0x86 and 0x88. The glasses answer with types 2 and 6 for the list, 4 and 5 for a delete, and 0x81 to 0x87 for the rest.
+The phone sends requests of types 1, 3, 0x20 to 0x27, 0x80, 0x83, 0x86 and 0x88. The glasses answer with types 2 and 6 for the list, 4 and 5 for a delete, 0x40 to 0x47 for a calibration file, and 0x81 to 0x87 for the rest.
 
 | Type | Direction | Payload | Meaning |
 |---|---|---|---|
@@ -12,6 +12,8 @@ The phone sends requests of types 1, 3, 0x80, 0x83, 0x86 and 0x88. The glasses a
 | 4 | Glasses to Phone | `<handle>` as text | Deleted |
 | 5 | Glasses to Phone | `<handle>:<reason>` as text | Not deleted. The reason `No such capture` means it is already gone |
 | 6 | Glasses to Phone | flatbuffer, see below | One capture. One message per capture |
+| 0x20 to 0x27 | Phone to Glasses | empty | Send a calibration file, see [Calibration files](#calibration-files) |
+| 0x40 to 0x47 | Glasses to Phone | the file | The calibration file asked for with the type 0x20 below |
 | 0x80 | Phone to Glasses | capture handle as text | Retry the capture. Brings back only what is pending on the current link, in practice the thumbnail |
 | 0x81 | Glasses to Phone | none | Capture found and re-queued onto airship |
 | 0x82 | Glasses to Phone | none | Capture could not be read. Usually it is no longer on the device |
@@ -66,6 +68,28 @@ The kind is the low byte of the asset's type code.
 | 4 | Frame log, file magic `SF` |
 | 9 | Seen only on kind 3076 captures. Content not known |
 
+## Calibration files
+
+The glasses hand out the files their cameras and sensors were calibrated with at the factory. Each request has an empty payload. The answer is the file as it is, on the request's type plus 0x20. When the glasses do not have the file, the answer is empty and its type is the request's type plus 0x40.
+
+| Request | Answer | File |
+|---|---|---|
+| 0x20 | 0x40 | The capture LED |
+| 0x21 | 0x41 | The ambient light sensor |
+| 0x22 | 0x42 | The audio |
+| 0x23 | 0x43 | The camera |
+| 0x24 | 0x44 | The touchpad |
+| 0x25 | 0x45 | The IMU, relative to the camera |
+| 0x26 | 0x46 | The camera's metadata, the same for every pair |
+| 0x27 | 0x47 | The IMU's timing for each camera mode |
+
+This is read from the firmware of Ray-Ban Meta Gen 2 and Meta Ray-Ban Display, and is not yet confirmed on glasses.
+
+The camera's file is JSON. `CameraCalibration` holds one entry per camera: `ImageSize` in pixels, `Projection` with a focal length and the optical center, and `Distortion` with the lens. The model `Fisheye62` has six radial and two tangential coefficients. Meta's app straightens the curved edges of a wide picture with these numbers while it imports, because the glasses deliver the picture as the lens sees it.
+
+> [!NOTE]
+> The file also holds the serial number of the glasses. Leave it out of anything shared.
+
 ## The delivered flag
 
 The glasses set bit 0x100000 on an asset once it has been handed to a phone. A 0x86 request skips the delivered assets. To get one of them again, the phone sends 0x83 for that asset. The glasses answer 0x84, and the asset comes over the next Wi-Fi session.
@@ -114,3 +138,5 @@ Reference code: [Captures.kt](https://github.com/macedonga/visor/blob/main/core/
 - The meaning of the other type-code flag bits, such as 0x40000 and some 0x14xx values, is not known.
 - Whether battery throttling holds back large Bluetooth transfers is not known. The throttling level is not read back.
 - The payload of svc18 type 2 is not known.
+- Whether the calibration files of types 0x20 to 0x27 come back as described is not confirmed on glasses. The requests are read from the firmware.
+- How the picture of a video maps onto the sensor size in the camera's calibration is not known, neither for a video the glasses steadied nor for a 3K one.

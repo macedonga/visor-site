@@ -68,7 +68,7 @@ Each `LiveSample` is a `header` and its `data`:
 | `sampleRate`, `channels` | `Int?` | On an audio config. |
 
 Each kind starts with its config, and the video then starts on a keyframe. A new config can come mid-stream, when
-the Live restarts. Visor sends the video and the audio as the glasses encode them, so you can save them, send them
+the Live restarts. A Live that starts during a call on the glasses has no audio, because the call has their microphones. Visor sends the video and the audio as the glasses encode them, so you can save them, send them
 on, or decode them:
 
 - `LiveVideoDecoder(surface)` draws each picture on a `Surface` as soon as it is decoded.

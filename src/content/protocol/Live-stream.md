@@ -219,6 +219,12 @@ Unconfirmed: which reason each other real stop carries.
 - A long press of the capture button comes as svc28 type 2032. It does not stop the stream.
 - While the camera streams, the glasses pause media players that play through them. Other audio output keeps playing.
 
+## Streaming during a call
+
+A call that plays through the glasses holds their microphones over Bluetooth. A stream started then with audio on brings no frames at all, video included. Seen on a Ray-Ban Meta Gen 2 with a WhatsApp video call: no picture within 12 seconds, and a normal start once the call's sound was on the phone. Visor asks for no audio during such a call, with enabled (field 3) of ConfigureAudioStreamRequest set to 0, as Live AI does.
+
+Unconfirmed: that the picture then comes during the call.
+
 ## Stopping from the phone
 
 1. The phone sends ControlStreamRequest with action 2 (STOP), if the link is up. The glasses answer with type 8.
@@ -242,3 +248,4 @@ Reference code: [StreamProto.kt](https://github.com/macedonga/visor/blob/main/co
 - Unknown: what the glasses do with the step-up and step-down ladders (VideoConfig fields 11 and 12).
 - Unknown: the field numbers inside StreamTelemetryEvent.
 - Unconfirmed: which stop reason the glasses send for each way a stream ends.
+- Unconfirmed: whether a stream without audio brings its picture while a call has the microphones.

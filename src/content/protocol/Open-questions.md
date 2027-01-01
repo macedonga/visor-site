@@ -1,4 +1,4 @@
-This page collects what is not known about the protocol. The first section lists the gaps that matter most. The rest copies the open questions of every page, 221 in all.
+This page collects what is not known about the protocol. The first section lists the gaps that matter most. The rest copies the open questions of every page, 224 in all.
 
 > [!NOTE]
 > Each page keeps its own list at its end. This page is rebuilt from those lists, so edit the page, not this one.
@@ -163,6 +163,8 @@ This page collects what is not known about the protocol. The first section lists
 - The meaning of the other type-code flag bits, such as 0x40000 and some 0x14xx values, is not known.
 - Whether battery throttling holds back large Bluetooth transfers is not known. The throttling level is not read back.
 - The payload of svc18 type 2 is not known.
+- Whether the calibration files of types 0x20 to 0x27 come back as described is not confirmed on glasses. The requests are read from the firmware.
+- How the picture of a video maps onto the sensor size in the camera's calibration is not known, neither for a video the glasses steadied nor for a 3K one.
 
 ### [Airship file transfer](Airship-file-transfer)
 
@@ -203,6 +205,7 @@ This page collects what is not known about the protocol. The first section lists
 - Unknown: what the glasses do with the step-up and step-down ladders (VideoConfig fields 11 and 12).
 - Unknown: the field numbers inside StreamTelemetryEvent.
 - Unconfirmed: which stop reason the glasses send for each way a stream ends.
+- Unconfirmed: whether a stream without audio brings its picture while a call has the microphones.
 
 ## Settings
 
