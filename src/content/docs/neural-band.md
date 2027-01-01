@@ -11,6 +11,8 @@ The band works with apps in one of two ways, which the person picks in Visor. Yo
 - **Shared with the phone.** The band stays connected to the phone, and the Display reaches it through the phone,
   as Meta's relay lease does. Gestures come straight from the band, a buzz goes out at once, and the band's motion
   sensors are open to apps. The person turns it on in **Visor > Settings > Neural Band > Share with the phone**.
+  The switch is there once the band is set up in Visor: **Set up** on the same page, with the band on its charger and
+  Visor logged in to Meta.
   When sharing does not work, Visor turns it off itself: the band goes back to the Display, and Visor's band
   settings say why.
 
