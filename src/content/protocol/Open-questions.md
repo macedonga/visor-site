@@ -344,7 +344,7 @@ This page collects what is not known about the protocol. The first section lists
 - The full svc41109 message table and its error codes.
 - When the Display asks for each lease type.
 - Whether the band and the Display bring up their link through a phone that is not Meta's relay, and whether the band then sends gestures on both sessions.
-- Whether the band that offers parameters 3 answers in them on a first connection, and which firmware offers 3. It ended links that announced 31. Links that announced 3 were all second connections, right after a closed one, and none worked, in pairing mode or outside it.
+- Which band firmware offers parameters 3. Whether such a band, with AirShield version 0 and no svc102, takes a manifest on svc10 and then sends gestures to the Display.
 
 ## Apps
 

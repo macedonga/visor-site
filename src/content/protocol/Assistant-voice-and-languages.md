@@ -52,7 +52,7 @@ The glasses wait 20 seconds for an answer. The phone sends ev392 while it makes 
 
 ### Glasses on 2024 firmware
 
-One pair of Ray-Ban Meta Gen 1 on 2024 firmware speaks answers this way in Italian, but not in English (#292). Eight English voices were tried. After each of 34 English answers, svc28 type 2022 (`audio_active`) went off within 50 ms. After the Italian answers it went off after 2 s or more. The request (ev57) has the same fields in both languages. Why English differs is not known.
+One pair of Ray-Ban Meta Gen 1 on 2024 firmware speaks answers this way in Italian, but not in English (#292). Eight English voices were tried. After each of 32 English answers, svc28 type 2022 (`audio_active`) went off within 50 ms. After the Italian answers it went off after 2 s or more. The request (ev57) has the same fields in both languages. Why English differs is not known.
 
 Visor watches `audio_active` after such an answer. After two answers in a row that the glasses did not speak, it speaks that language with the phone's voice.
 

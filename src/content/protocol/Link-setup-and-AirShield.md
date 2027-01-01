@@ -209,7 +209,7 @@ A phone learns the parameters only from the handshake. There are two ways to fol
 
 On firmware from 2024, svc100 answers 0xC001 and svc18 lists every asset with a size of 0. The Airship offer has the real size.
 
-Parameters 5 are confirmed on glasses. For parameters 3, Visor's implementation agrees with a separate one in both directions, but no band has answered in it yet. The one that offers 3 was only spoken to in parameters 3 on a second connection, right after the phone closed a first one that announced 31:
+Parameters 5 are confirmed on glasses, and parameters 3 on one Neural Band: it pairs, vibrates and stays connected when the phone learns what it offers on the first connection, as Meta's library does (#286). The same band did not work on a second connection, right after the phone closed a first one that announced 31:
 
 | The band | What it did on the second connection |
 |---|---|
@@ -217,8 +217,6 @@ Parameters 5 are confirmed on glasses. For parameters 3, Visor's implementation 
 | In pairing mode | Finished the handshake, ended the link 57 ms after the phone's first sealed frame |
 | In pairing mode | Ended the link about 60 ms after it opened |
 | Out of pairing mode again | Did not answer for 45 s |
-
-Parameters 3 on a first connection, as Meta's library does it, are not confirmed on a band yet.
 
 ## Quirks
 
