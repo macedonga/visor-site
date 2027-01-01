@@ -113,6 +113,7 @@ Most params apply at once. A few make the glasses' assistant restart, such as ch
 | `sg_partner_ecosystem.next_gen_music_platform_enabled` | off | Sends the touch and hold for a music app to the phone on service 11001. The two flags above then do nothing. See [Display-phone-services](Display-phone-services#music) |
 | `assistant_on_sn.live_ai_ica_notifications_enabled` | not known | By its name, lets the glasses announce calls during Live AI, which they otherwise drop. Not tried on glasses. See [Assistant-follow-ups-and-photos](Assistant-follow-ups-and-photos#pauses) |
 | `wearables_hatch.live_ai_enabled_when_hatch_is_selected` | not known | By its name, allows Live AI while `hatch_enabled` is on. Visor turns it on while it is the assistant and Muse is on. The effect is not yet confirmed on glasses |
+| `ondevicecapture.max_session_duration` | not known. 60000 in the values read so far | The longest Display recording, in milliseconds. The recorder waits that long and stops. With a value below 1 it stops at once. The code has no upper limit. Heat, a low battery, full storage, a closed hinge, a call and Live AI also end a recording. Visor sets it with "Display recording length". A value other than 60000 is not yet confirmed on a Display |
 | `hearing_on_sn.cf_enabled` | false | Conversation focus access |
 | `hearing_on_sn.cf_geogate_allowed`, `hearing_on_sn.cf_eap_enabled` | true, false | The region check and early access for conversation focus. On one lager pair the region refusal went away with both true |
 | `hearing_on_sn.cf_min_<device>_soc_version` and the `min_*_soc_version` strings | -1 | The lowest build that runs conversation focus, per model. -1 means unsupported. Newer firmware also has a string twin, `cf_min_<device>_soc_version_string`, at "-1" |
@@ -128,5 +129,6 @@ After a reset, photos came without a clip (capture kind 3073) while `quick_clips
 - Unconfirmed: which params need a restart, and which need a reboot, for every param.
 - Unconfirmed: whether the glasses apply every value in a sent pair of tables. The next bug report shows the values they hold.
 - Unconfirmed: whether a lite report has `current_timestamp.txt`, and whether every firmware writes it.
+- Unconfirmed: whether a Display records longer than 60 seconds once `ondevicecapture.max_session_duration` is higher, and whether that needs a restart.
 - Unknown: which gates protect other people or follow regional rules. The flag names are the only evidence.
 - Unknown: whether newer firmware reads the conversation focus floor `cf_min_<device>_soc_version` or its string twin `cf_min_<device>_soc_version_string`. On one lager pair, with the number at 0 and the string at "-1", focus was refused as an invalid device.

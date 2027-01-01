@@ -224,6 +224,7 @@ This page collects what is not known about the protocol. The first section lists
 - Unconfirmed: which params need a restart, and which need a reboot, for every param.
 - Unconfirmed: whether the glasses apply every value in a sent pair of tables. The next bug report shows the values they hold.
 - Unconfirmed: whether a lite report has `current_timestamp.txt`, and whether every firmware writes it.
+- Unconfirmed: whether a Display records longer than 60 seconds once `ondevicecapture.max_session_duration` is higher, and whether that needs a restart.
 - Unknown: which gates protect other people or follow regional rules. The flag names are the only evidence.
 - Unknown: whether newer firmware reads the conversation focus floor `cf_min_<device>_soc_version` or its string twin `cf_min_<device>_soc_version_string`. On one lager pair, with the number at 0 and the string at "-1", focus was refused as an invalid device.
 
