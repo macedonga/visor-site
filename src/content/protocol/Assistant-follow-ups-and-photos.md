@@ -140,7 +140,7 @@ Live AI is a continuous session. The glasses stream the camera and the microphon
 4. For each utterance, the phone sends ev71 with a new sub-interaction id and the start time, then ev52 with the text and the end time. It answers with the latest frame and speaks the answer. Visor joins what is said within 0.7 s of a pause into one utterance, for 8 s at most. A new utterance ends the sub-interaction that runs. Its stream still gets its end, type 6000, before the next one opens. No ev60 goes out for an utterance, because in Live AI it is how the session ends. See step 6.
 5. Periodically the phone sends ev302 FrameKeepAlive and ev392 KeepWearableAirSessionAlive.
 6. The session ends on ev289 with another mode, on ev339 with state 0, on ev360 RemoteInteractionComplete, or when the link goes. The phone then stops the camera stream.
-   The phone can end it too, with an ev60 whose field 1 is the Live AI interaction's own id. The glasses' firmware (75528080071300100) takes that for a normal end when the fulfillment result has no interactionResult (field 12). An ev60 for another id does nothing there. Visor sends it when the wearer asks to stop Live AI. Not yet confirmed on glasses.
+   The phone can end it too, with an ev60 whose field 1 is the Live AI interaction's own id. The glasses' firmware (75528080071300100) takes that for a normal end when the fulfillment result has no interactionResult (field 12). An ev60 for another id does nothing there. Visor sends it when the wearer asks to stop Live AI, and one owner reports that this ends the session.
    The glasses can also end the session themselves. ev360 field 2 then holds another result than 12.
 
 ### Pauses
