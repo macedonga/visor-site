@@ -177,7 +177,7 @@ A phone that keeps two keys against a peer that offers 27 fails at the first fra
 
 ## Peers that offer less
 
-Glasses on firmware from 2024 offer parameters 5 and send no AirShield version. They finish the handshake with a phone that announces 31 and version 16, and then stay silent. The phone must announce 5 and leave out field 7. About 1 s after such a handshake, the glasses send their first sealed frames.
+Glasses on firmware from 2024 offer parameters 5 and send no AirShield version. They finish the handshake with a phone that announces 31 and version 16, and then stay silent. They answer a phone that announces 5 in both of its messages and leaves out field 7. About 1 s after such a handshake, the glasses send their first sealed frames. Whether 5 in EnableEncryption alone is enough, as Meta's library sends it, is not confirmed on glasses.
 
 One Neural Band offers 3, also without a version. It finished the handshake with a phone that announced 31, and ended the link about 1.7 s after the phone's first sealed frame, which was in the format for 31.
 
@@ -207,7 +207,7 @@ A phone learns the parameters only from the handshake. There are two ways to fol
 - Meta's library sends RequestEncryption with everything it supports, waits for the peer's RequestEncryption, and then sends EnableEncryption with the parameters both sides support. One connection does for every peer. A peer built on that library sends its RequestEncryption when it gets the phone's, so neither side waits for the other. Visor does this with a Neural Band.
 - With glasses, Visor sends EnableEncryption at once and announces 31. When the peer lacks 0x02, 0x08 or 0x10, Visor closes the link and connects again, announcing what the peer offered and no version.
 
-On this firmware, svc100 answers 0xC001 and svc18 lists every asset with a size of 0. The Airship offer has the real size.
+On firmware from 2024, svc100 answers 0xC001 and svc18 lists every asset with a size of 0. The Airship offer has the real size.
 
 Parameters 5 are confirmed on glasses. For parameters 3, Visor's implementation agrees with a separate one in both directions, but no band has answered in it yet. The one that offers 3 was only spoken to in parameters 3 on a second connection, right after the phone closed a first one that announced 31:
 

@@ -16,6 +16,7 @@ The band is a bonded LE peer, like the glasses. The phone reads the PSM over GAT
 |---|---|---|
 | AirShield version, RequestEncryption field 7 | 17 | 17 (0x11) |
 | Parameters | 31 | 27, without Multikey: one HKDF key is both the AES and the HMAC key. One band offers 3. See [Link-setup-and-AirShield](Link-setup-and-AirShield#peers-that-offer-less) |
+| The phone's EnableEncryption | At once | Visor sends it after the band's RequestEncryption, as Meta's app does, with the parameters both support |
 | Key hint | One | One |
 | Its EndLinkSetup | On 0x8001 | On a channel of its own, 0x9001, with no service tag |
 | Its channel numbers | From 0x0002 | From 0x1001 |
