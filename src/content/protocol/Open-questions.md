@@ -286,7 +286,7 @@ This page collects what is not known about the protocol. The first section lists
 - Which glasses send two Opus streams in one packet.
 - Whether Italian questions use the bare s0 layout on the glasses is not confirmed.
 - On which firmware a bare record carries a range that `len` counts.
-- Whether glasses on 2024 firmware speak whole answers when the VARM follows the audio.
+- Why glasses on 2024 firmware do not speak English answers in their own voice.
 - The meaning of the range field in the timed record is unknown.
 - The exact effect of the chatty follow-up switches and the Live AI switches is not known.
 - Which switches need a restart to take effect, and whether writes apply without one, is not known for each switch.

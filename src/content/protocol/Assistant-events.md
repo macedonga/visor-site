@@ -18,7 +18,7 @@ The direction is from the glasses' point of view. "To glasses" means the phone s
 | 65 | MmaiInteractionRequest | from glasses | 1 interaction id, 2 OCR result, 3 OCR patch uuids | The glasses' own OCR of the question photo. See [Assistant-follow-ups-and-photos](Assistant-follow-ups-and-photos#text-in-the-photo) |
 | 67 | ActionFulfillmentResponse | to glasses | 1 id, 2 true | Answers ev55 |
 | 71 | StartOfUserSpeech | to glasses | 1 interaction id | Sent after ev289 once per interaction, and as the first event of every answer. For a follow-up and for a session's first question left to the phone, sent as soon as the question is heard |
-| 73 | RemoteImageCaptureRequest | to glasses | 1 false, 2 true, 3 false, 4 interaction id | Sent when a visual question has no photo yet. Unconfirmed: whether every request gets a photo back |
+| 73 | RemoteImageCaptureRequest | to glasses | 1 false, 2 true, 3 false, 4 interaction id | Sent when a visual question has no photo yet. Not every request gets a photo back: one pair of Ray-Ban Meta Gen 1 on 2024 firmware answered none of 47 |
 | 74 | RemoteImageCaptureResponse | from glasses | Body not read. The photo itself comes on airship or svc53 | Marks the pending photo as taken. Body contents unknown |
 | 107 | TtsControl | unknown | Unknown | Not sent or read by the phone |
 | 203 | PredefinedIntentRequest | to glasses | 2 intent, 4 a map of slots as JSON texts, 5 domain, 6 interaction id | Names who is calling. See [Announcing a call](Display-phone-services#announcing-a-call) |

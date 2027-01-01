@@ -200,7 +200,7 @@ An answer that is cut off gets no ev60 either. When the glasses close the turn, 
 
 The glasses report `assistant_on_sn.simplify_mwa_message_forwarding` in ev57 field 30. It is false in the firmware and true in Meta's server config, so glasses that never synced MobileConfig with Meta run with it off. See [MobileConfig](MobileConfig).
 
-Firmware from 2024 does not send field 30. In one log (#288) its glasses stopped the sound about 0.2 s after it started, which is what "false" does. Visor treats a missing field as false, except from release 131 on, which no longer has the flag. That the "false" order fixes these glasses is not confirmed on them.
+Firmware from 2024 does not send field 30. In one log (#288) its glasses stopped the sound about 0.2 s after it started, which is what "false" does. Visor treats a missing field as false, except from release 131 on, which no longer has the flag. With the "false" order the same glasses spoke whole answers from the phone's audio.
 
 | Field 30 | What the glasses do with the VARM | Order the phone uses |
 |---|---|---|

@@ -53,8 +53,8 @@ Service 28 is `smartglasses_appmanager`. The table lists the message types the g
 | 2019 | Glasses to phone | `thermal` | field 13 |
 | 2020 | Glasses to phone | `verified_session` | field 14 |
 | 2021 | Glasses to phone | `peak_power` | field 15 |
-| 2022 | Glasses to phone | `audio_active` | field 16 |
-| 2023 | Glasses to phone | `streaming_active` | field 17 |
+| 2022 | Glasses to phone | `audio_active` | field 16, a bool. Empty when it goes off. On for a turn of the assistant, until its sound ends |
+| 2023 | Glasses to phone | `streaming_active` | field 17, a bool |
 | 2024 | Glasses to phone | `hot_car` | field 18 |
 | 2025 | Glasses to phone | `bluetooth` | field 19 |
 | 2026 | Glasses to phone | `app_interrupt` | field 20 |
