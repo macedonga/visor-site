@@ -76,6 +76,13 @@ The glasses gate each provider on an app id, sent in field 5. For Messenger and 
 
 Glasses without a display get chat messages only: providers 1 to 4. Meta's app mirrors other apps' notifications (type 14, provider 8) only to device types 5 (Meta Ray-Ban Display) and 6.
 
+### Which chat apps are read out
+
+The setting `assistant_comms_provider_settings_protobuf` holds a switch per provider, as Base64 of a protobuf: field 2 repeats `{1 provider, 2 enabled, 3 announce, 4 read out, 5 reply}`. The glasses stay silent for a provider that is off, and give no error. On a Ray-Ban Meta Gen 2 with provider 3 on and no flags for provider 2, three of three native messages were read out and none of three WhatsApp messages.
+
+> [!TIP]
+> When the provider of a chat app is off and provider 3 is on, Visor sends the message as a native one, with the app's name after the sender's. Send it without a phone number, and keep the thread id apart from the SMS threads: an answer must go back through the app, not as a text.
+
 ### The phone's texts
 
 Ray-Ban Meta Gen 2 and Meta Ray-Ban Display connect Bluetooth MAP only to an iPhone. An Android phone sends each text itself, as a native message. Glasses without a display read it out when **Phone messages** is on in their messaging settings.
@@ -160,7 +167,7 @@ sequenceDiagram
 ```
 
 - The glasses accept type 14 on firmware 70523680060800100, but they do not speak it.
-- The glasses speak chat messages only from providers their announcer has enabled.
+- The glasses speak chat messages only from providers their announcer has enabled. See [Which chat apps are read out](#which-chat-apps-are-read-out).
 - The announcements depend on `assistant_detailed_logging_enabled`. It was 0 when WhatsApp and Messenger messages were announced.
 
 Unconfirmed: the exact effect of `assistant_detailed_logging_enabled`.

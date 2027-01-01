@@ -73,7 +73,7 @@ The DataX message types below ride on the svc15 channels. The full enum has 102 
 | 1036 | MESSAGE_DEVICE_MMAI_ENABLED | from glasses | Ignored. Body unknown |
 | 1037 | MESSAGE_DEVICE_ASSISTANT_READY | from glasses | Ignored. Body unknown |
 | 1038, 1039 | MESSAGE_MWA_LIVE_MODE_AIR_RESOURCES_UNAVAILABLE and _AVAILABLE | to glasses | Bring-up resources, each with a uuid in field 1 |
-| 1041 | MESSAGE_NATIVE_CALL_REQUEST | to glasses | NativeCallRequest `{1 number, 2 interaction id}`. The glasses' phone app dials the number over hands-free. No answer comes. From firmware 131, unconfirmed on glasses; see [With-an-iPhone](With-an-iPhone#texts-calls-and-music) |
+| 1041 | MESSAGE_NATIVE_CALL_REQUEST | to glasses | NativeCallRequest `{1 number, 2 interaction id}`. The glasses' phone app dials the number over hands-free. No answer comes. From firmware 131, seen on a Ray-Ban Meta Gen 3; see [With-an-iPhone](With-an-iPhone#texts-calls-and-music) |
 | 1100 | TARSyncRequest | to glasses | The timers and alarms the phone keeps. See [Timers and alarms](Assistant-protocol#timers-and-alarms) |
 | 1120 | MESSAGE_MEDIA_CONTROL | to glasses | MediaControlCommand `{1 operation, 2 command id, a uuid}`. The glasses press the media key, as their touchpad does. No answer comes. From firmware 130, unconfirmed on glasses; see [With-an-iPhone](With-an-iPhone#texts-calls-and-music) |
 | 5000, 5001 | INIT_STREAM_REQUEST and RESPONSE | both | Register s0 |

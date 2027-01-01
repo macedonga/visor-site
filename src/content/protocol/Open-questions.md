@@ -58,7 +58,6 @@ This page collects what is not known about the protocol. The first section lists
 - What do svc15 types 1512 and 8000 turn on?
 - Does type 1520 alone bring up the iPhone's prompt to share notifications?
 - Does Ray-Ban Meta Gen 2 act on type 1510?
-- Do the glasses dial the number of a type 1041? It is read from firmware 131, not yet tried on a pair.
 - Do the glasses press the key of a type 1120 while an answer is open? It is read from firmware 130 and 131, not yet tried on a pair.
 - Does iOS launch the 1015 app silently, with an alert, or not at all?
 - With type 10 and no iAP2, MAP or ANCS link, do features fail or fall back to the phone app?
