@@ -71,6 +71,7 @@ A question about what the wearer sees needs a photo. The glasses take it and sen
 The phone treats a turn as visual when one of these holds:
 
 - The glasses took a photo or have one ready in the request.
+- A photo came on svc53 after the microphone opened for this question, and the glasses sent no request of their own.
 - The request says the glasses want an image.
 - The glasses hear the question's language, and their intent ends in `DESCRIBE_IMAGE`, `CAPTION_IMAGE`, `TRANSLATE_IMAGE`, `CAPTURE_COPY_TEXT`, `CAPTURE_SHARE_TEXT` or `CAPTURE_SCAN_QR`. The phone then asks for the photo itself.
 
@@ -80,7 +81,7 @@ The request fields are: field 2 `understanding`, with field 4 `visualContext` an
 
 The phone looks for the photo in this order:
 
-1. A photo that already arrived on svc53 with the same image id.
+1. A photo that already arrived on svc53 with the same image id. A question only the phone heard has no ev57 and names no id, yet the glasses may have sent its photo 3 to 10 s before (seen on a Ray-Ban Meta Gen 2, where an ev73 then brings an ev74 and no second photo). Take the last one that came since the microphone opened, and keep it under its id, in case their own ev57 still comes.
 2. An inline image inside the ev57 request.
 3. If the glasses did not capture one, the phone sends ev73 RemoteImageCaptureRequest with field 1 false, field 2 true, field 3 false and field 4 the interaction id. If they did, the phone waits for the photo.
 4. The phone waits for the photo. It may come on svc53, or as an airship file on namespace `Sharing`, often before ev57. A phone keeps the last `Sharing` photo for a few seconds so that it can go with the next visual question.
