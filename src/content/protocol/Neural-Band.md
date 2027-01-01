@@ -186,4 +186,4 @@ Reference code: [Band.kt](https://github.com/macedonga/visor/blob/main/core/prot
 - The full svc41109 message table and its error codes.
 - When the Display asks for each lease type.
 - Whether the band and the Display bring up their link through a phone that is not Meta's relay, and whether the band then sends gestures on both sessions.
-- Whether a band that offers parameters 3 takes a link that announces 3, and which firmware offers it. It ended links that announced 31 within 1 to 2 s of the svc36 identity request.
+- Why the band that offers parameters 3 ends the link about 1.5 s after the svc36 identity request, and which firmware offers 3. It does so on links that announced 31 and on links that announced 3, outside pairing mode.
