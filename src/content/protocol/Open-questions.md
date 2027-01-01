@@ -344,7 +344,7 @@ This page collects what is not known about the protocol. The first section lists
 - The full svc41109 message table and its error codes.
 - When the Display asks for each lease type.
 - Whether the band and the Display bring up their link through a phone that is not Meta's relay, and whether the band then sends gestures on both sessions.
-- Why the band that offers parameters 3 ends the link about 1.5 s after the svc36 identity request, and which firmware offers 3. It does so on links that announced 31 and on links that announced 3, outside pairing mode.
+- Whether the band that offers parameters 3 answers in them on a first connection, and which firmware offers 3. It ended links that announced 31. Links that announced 3 were all second connections, right after a closed one, and none worked, in pairing mode or outside it.
 
 ## Apps
 

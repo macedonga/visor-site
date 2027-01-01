@@ -30,7 +30,7 @@ The phone's steps, in order:
 
 1. The phone draws an ephemeral P-256 key pair, a 16-byte challenge, a 32-byte seed, a 16-byte IV and a random 32-bit sequence start.
 2. The phone sends RequestEncryption on channel 0x8001. It is the only handshake message that carries the service tag (5).
-3. The phone sends EnableEncryption on channel 0x0001 at once. It needs only the phone's own values.
+3. The phone sends EnableEncryption on channel 0x0001 at once. It needs only the phone's own values. Meta's app, and Visor with a Neural Band, send it only after the other side's RequestEncryption. See [Peers that offer less](#peers-that-offer-less).
 4. The phone reads the glasses' messages. It matches them by message type 1 and 2, not by channel. Any DATA frame that arrives in this loop is held until the handshake ends.
 5. The phone computes the shared secret from its private key and the glasses' EnableEncryption public key.
 6. The phone derives one key set for each direction.
@@ -202,11 +202,23 @@ The frames differ too. The nonces, seeds, IVs, sequences, padding and cipher are
 
 See [AirShield-frames-and-ciphers](AirShield-frames-and-ciphers#frames-on-firmware-from-2024).
 
-A phone learns the parameters only from the handshake. Visor announces 31 first. When the peer lacks 0x02, 0x08 or 0x10, Visor closes the link and connects again, announcing what the peer offered and no version.
+A phone learns the parameters only from the handshake. There are two ways to follow them:
+
+- Meta's library sends RequestEncryption with everything it supports, waits for the peer's RequestEncryption, and then sends EnableEncryption with the parameters both sides support. One connection does for every peer. A peer built on that library sends its RequestEncryption when it gets the phone's, so neither side waits for the other. Visor does this with a Neural Band.
+- With glasses, Visor sends EnableEncryption at once and announces 31. When the peer lacks 0x02, 0x08 or 0x10, Visor closes the link and connects again, announcing what the peer offered and no version.
 
 On this firmware, svc100 answers 0xC001 and svc18 lists every asset with a size of 0. The Airship offer has the real size.
 
-Parameters 5 are confirmed on glasses. For parameters 3, Visor's implementation agrees with a separate one in both directions, but no band has answered in it yet. The one that offers 3 finishes the handshake with a phone that announces 3, and still ends the link about 1.5 s after the phone's first sealed frame. It was not in pairing mode.
+Parameters 5 are confirmed on glasses. For parameters 3, Visor's implementation agrees with a separate one in both directions, but no band has answered in it yet. The one that offers 3 was only spoken to in parameters 3 on a second connection, right after the phone closed a first one that announced 31:
+
+| The band | What it did on the second connection |
+|---|---|
+| Not in pairing mode | Finished the handshake, ended the link about 1.5 s after the phone's first sealed frame |
+| In pairing mode | Finished the handshake, ended the link 57 ms after the phone's first sealed frame |
+| In pairing mode | Ended the link about 60 ms after it opened |
+| Out of pairing mode again | Did not answer for 45 s |
+
+Parameters 3 on a first connection, as Meta's library does it, are not confirmed on a band yet.
 
 ## Quirks
 
@@ -310,7 +322,7 @@ Times count from the first handshake message.
 |---|---|---|
 | The glasses send no handshake reply, or stop answering | The phone ends the attempt | The phone's two messages, then nothing |
 | Peer key or IV has the wrong length | The phone ends the attempt | The glasses' two messages, then the phone closes the link |
-| Parameters 31 announced to a peer that offers 5 or 3 | The phone connects again and announces what the peer offered | The handshake completes, then nothing from the glasses. The band ends the link |
+| EnableEncryption with parameters 31 sent to a peer that offers 5 or 3 | The phone connects again and announces what the peer offered | The handshake completes, then nothing from the glasses. The band ends the link |
 | Parameters or quirks not followed | The phone ends the attempt | The handshake completes, then the first sealed frame fails its MAC check |
 | Trust verdict incomplete | The phone goes on to the ready phase | The glasses decide. Services answer `service_not_found` |
 | The glasses send no EndLinkSetup after the phone's | The phone ends the attempt | The phone's EndLinkSetup, then silence |
@@ -327,7 +339,7 @@ Reference code: [SecureLink.kt](https://github.com/macedonga/visor/blob/main/cor
 - Unknown: whether the glasses ever send fewer than two handshake messages.
 - Unknown: whether the glasses' fields 7 and 8 ever change the outcome.
 - Unknown: whether QCS7 changes anything besides the HKDF info and the MAC word. Setup on Ray-Ban Meta Burbank Audio with both changes is not yet confirmed.
-- Unknown: why the Neural Band that offers 3 ends a link that announces 3 about 1.5 s after the first sealed frame, whether pairing mode changes that, and which firmware offers 3.
+- Unknown: whether the Neural Band that offers 3 answers in parameters 3 on a first connection, and which firmware offers 3. No second connection to it has worked.
 - Unknown: whether a QCS7 peer needs the phone to send quirks 1 in its own messages.
 - Unknown: whether the status answer to the glasses' EndLinkSetup is the only answer they need.
 - Unknown: why EndLinkSetup must follow trust. The section above gives the likely reason.
