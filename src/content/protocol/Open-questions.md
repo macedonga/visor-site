@@ -344,6 +344,7 @@ This page collects what is not known about the protocol. The first section lists
 - The full svc41109 message table and its error codes.
 - When the Display asks for each lease type.
 - Whether the band and the Display bring up their link through a phone that is not Meta's relay, and whether the band then sends gestures on both sessions.
+- Why the band ended an iPhone's link 1 to 2 s after the svc36 identity request, in both tries of one change of owner seen on hardware, with the band bonded to a Display. To an Android phone it answers that request within 0.2 s.
 
 ## Apps
 
